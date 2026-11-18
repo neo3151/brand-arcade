@@ -835,6 +835,7 @@
     if (host) return host;
     host = doc.createElement('div');
     host.id = 'arcade-live-island';
+    host.style.setProperty('display', 'none', 'important');
     host.setAttribute('role', 'region');
     host.setAttribute('aria-label', 'Live Game Dynamic Island');
     if (typeof host.addEventListener === 'function') {

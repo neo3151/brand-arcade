@@ -2,6 +2,19 @@
    game.css — Royal Spades 4-Player Table, Cards & Trick Arena
    ========================================================================== */
 
+/* Completely hide simulated on-screen Dynamic Island */
+#arcade-live-island,
+.arcade-live-island,
+[id*="arcade-live-island"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+}
+
 .game-viewport {
   flex: 1;
   display: flex;
