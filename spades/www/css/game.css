@@ -15,24 +15,141 @@
   overflow: hidden !important;
 }
 
+/* ==========================================================================
+   Table Felt Themes (Selectable Live in Game & Menu)
+   ========================================================================== */
+.game-viewport,
+.game-viewport.theme-emerald_velvet {
+  --felt-bg: #03251c;
+  --felt-spotlight: rgba(16, 185, 129, 0.22);
+  --felt-tex-gold: rgba(245, 158, 11, 0.04);
+  --felt-tex-tint: rgba(16, 185, 129, 0.06);
+  --felt-vignette-start: #065541;
+  --felt-vignette-mid: #033c2e;
+  --felt-vignette-deep: #02241b;
+  --felt-vignette-edge: #01140e;
+  --felt-rail-border: rgba(245, 158, 11, 0.25);
+  --felt-rail-glow: rgba(251, 191, 36, 0.35);
+  --felt-topbar-start: rgba(2, 28, 22, 0.98);
+  --felt-topbar-end: rgba(2, 44, 34, 0.93);
+  --felt-topbar-border: rgba(212, 175, 55, 0.35);
+  --felt-disc-center: rgba(6, 78, 59, 0.55);
+  --felt-disc-mid: rgba(2, 36, 27, 0.85);
+  --felt-disc-deep: rgba(1, 20, 15, 0.95);
+  --felt-disc-ring: rgba(2, 36, 27, 0.9);
+  --felt-disc-border: rgba(212, 175, 55, 0.4);
+  --felt-emblem-color: rgba(0, 0, 0, 0.18);
+  --felt-accent: #34d399;
+}
+
+.game-viewport.theme-crimson_parlor {
+  --felt-bg: #200404;
+  --felt-spotlight: rgba(239, 68, 68, 0.22);
+  --felt-tex-gold: rgba(245, 158, 11, 0.05);
+  --felt-tex-tint: rgba(220, 38, 38, 0.06);
+  --felt-vignette-start: #5a0909;
+  --felt-vignette-mid: #3d0606;
+  --felt-vignette-deep: #240303;
+  --felt-vignette-edge: #120101;
+  --felt-rail-border: rgba(245, 158, 11, 0.32);
+  --felt-rail-glow: rgba(239, 68, 68, 0.4);
+  --felt-topbar-start: rgba(28, 4, 4, 0.98);
+  --felt-topbar-end: rgba(44, 6, 6, 0.93);
+  --felt-topbar-border: rgba(220, 38, 38, 0.45);
+  --felt-disc-center: rgba(120, 15, 15, 0.55);
+  --felt-disc-mid: rgba(60, 8, 8, 0.85);
+  --felt-disc-deep: rgba(30, 4, 4, 0.95);
+  --felt-disc-ring: rgba(45, 6, 6, 0.9);
+  --felt-disc-border: rgba(245, 158, 11, 0.45);
+  --felt-emblem-color: rgba(0, 0, 0, 0.28);
+  --felt-accent: #f87171;
+}
+
+.game-viewport.theme-royal_sapphire {
+  --felt-bg: #031025;
+  --felt-spotlight: rgba(59, 130, 246, 0.26);
+  --felt-tex-gold: rgba(147, 197, 253, 0.05);
+  --felt-tex-tint: rgba(59, 130, 246, 0.06);
+  --felt-vignette-start: #0a3375;
+  --felt-vignette-mid: #06204c;
+  --felt-vignette-deep: #03132e;
+  --felt-vignette-edge: #010816;
+  --felt-rail-border: rgba(96, 165, 250, 0.35);
+  --felt-rail-glow: rgba(96, 165, 250, 0.45);
+  --felt-topbar-start: rgba(4, 15, 38, 0.98);
+  --felt-topbar-end: rgba(6, 25, 60, 0.93);
+  --felt-topbar-border: rgba(59, 130, 246, 0.4);
+  --felt-disc-center: rgba(15, 65, 145, 0.55);
+  --felt-disc-mid: rgba(8, 35, 85, 0.85);
+  --felt-disc-deep: rgba(4, 18, 45, 0.95);
+  --felt-disc-ring: rgba(6, 25, 60, 0.9);
+  --felt-disc-border: rgba(96, 165, 250, 0.45);
+  --felt-emblem-color: rgba(0, 0, 0, 0.24);
+  --felt-accent: #60a5fa;
+}
+
+.game-viewport.theme-obsidian_lounge {
+  --felt-bg: #090b10;
+  --felt-spotlight: rgba(20, 184, 166, 0.2);
+  --felt-tex-gold: rgba(148, 163, 184, 0.04);
+  --felt-tex-tint: rgba(45, 212, 191, 0.05);
+  --felt-vignette-start: #182029;
+  --felt-vignette-mid: #10141c;
+  --felt-vignette-deep: #0a0d13;
+  --felt-vignette-edge: #040507;
+  --felt-rail-border: rgba(45, 212, 191, 0.3);
+  --felt-rail-glow: rgba(45, 212, 191, 0.38);
+  --felt-topbar-start: rgba(10, 13, 18, 0.98);
+  --felt-topbar-end: rgba(16, 21, 30, 0.93);
+  --felt-topbar-border: rgba(45, 212, 191, 0.38);
+  --felt-disc-center: rgba(25, 35, 45, 0.55);
+  --felt-disc-mid: rgba(15, 22, 28, 0.85);
+  --felt-disc-deep: rgba(8, 12, 16, 0.95);
+  --felt-disc-ring: rgba(15, 20, 26, 0.9);
+  --felt-disc-border: rgba(45, 212, 191, 0.4);
+  --felt-emblem-color: rgba(45, 212, 191, 0.08);
+  --felt-accent: #2dd4bf;
+}
+
+.game-viewport.theme-imperial_gold {
+  --felt-bg: #211202;
+  --felt-spotlight: rgba(245, 158, 11, 0.26);
+  --felt-tex-gold: rgba(251, 191, 36, 0.06);
+  --felt-tex-tint: rgba(217, 119, 6, 0.06);
+  --felt-vignette-start: #5a3207;
+  --felt-vignette-mid: #3e2103;
+  --felt-vignette-deep: #241301;
+  --felt-vignette-edge: #110800;
+  --felt-rail-border: rgba(251, 191, 36, 0.42);
+  --felt-rail-glow: rgba(251, 191, 36, 0.55);
+  --felt-topbar-start: rgba(35, 18, 2, 0.98);
+  --felt-topbar-end: rgba(55, 30, 4, 0.93);
+  --felt-topbar-border: rgba(245, 158, 11, 0.45);
+  --felt-disc-center: rgba(120, 75, 10, 0.55);
+  --felt-disc-mid: rgba(65, 40, 5, 0.85);
+  --felt-disc-deep: rgba(35, 20, 2, 0.95);
+  --felt-disc-ring: rgba(45, 25, 4, 0.9);
+  --felt-disc-border: rgba(251, 191, 36, 0.5);
+  --felt-emblem-color: rgba(251, 191, 36, 0.1);
+  --felt-accent: #f59e0b;
+}
+
 .game-viewport {
   flex: 1;
   display: flex;
   flex-direction: column;
   position: relative;
   overflow: hidden;
-  background-color: #03251c;
+  background-color: var(--felt-bg);
   background-image: 
-    /* Soft center spotlight illumination */
-    radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.22) 0%, transparent 68%),
-    /* Subdued woven baize felt micro-texture */
-    radial-gradient(rgba(245, 158, 11, 0.04) 1px, transparent 1px),
-    radial-gradient(rgba(16, 185, 129, 0.06) 1px, transparent 1px),
-    /* Deep Monte Carlo velvet felt vignette */
-    radial-gradient(circle at 50% 48%, #065541 0%, #033c2e 52%, #02241b 82%, #01140e 100%);
+    radial-gradient(circle at 50% 45%, var(--felt-spotlight) 0%, transparent 68%),
+    radial-gradient(var(--felt-tex-gold) 1px, transparent 1px),
+    radial-gradient(var(--felt-tex-tint) 1px, transparent 1px),
+    radial-gradient(circle at 50% 48%, var(--felt-vignette-start) 0%, var(--felt-vignette-mid) 52%, var(--felt-vignette-deep) 82%, var(--felt-vignette-edge) 100%);
   background-size: 100% 100%, 14px 14px, 14px 14px, 100% 100%;
   background-position: 0 0, 0 0, 7px 7px, 0 0;
-  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.75), inset 0 0 140px rgba(0, 15, 10, 0.6);
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.75), inset 0 0 140px rgba(0, 0, 0, 0.65);
+  transition: background-color 0.35s ease;
 }
 
 /* Padded Casino Table Rail / Armrest Bevel */
@@ -41,25 +158,27 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  border: 1px solid rgba(245, 158, 11, 0.22);
+  border: 1px solid var(--felt-rail-border);
   box-shadow: 
-    inset 0 0 25px rgba(0, 0, 0, 0.85),
-    inset 0 0 2px rgba(251, 191, 36, 0.35);
+    inset 0 0 25px rgba(0, 0, 0, 0.88),
+    inset 0 0 2px var(--felt-rail-glow);
   z-index: 10;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 /* Top HUD Scoreboard */
 .game-top-bar {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, rgba(2, 28, 22, 0.98) 0%, rgba(2, 44, 34, 0.93) 100%);
-  border-bottom: 1.5px solid rgba(212, 175, 55, 0.35);
+  background: linear-gradient(180deg, var(--felt-topbar-start) 0%, var(--felt-topbar-end) 100%);
+  border-bottom: 1.5px solid var(--felt-topbar-border);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: calc(env(safe-area-inset-top, 0px) + 0.4rem) 0.75rem 0.4rem;
   z-index: 50;
   gap: 0.25rem;
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .scoreboard-row {
@@ -334,12 +453,12 @@
   width: 140px;
   height: 140px;
   border-radius: 50%;
-  border: 2px solid rgba(212, 175, 55, 0.4);
+  border: 2px solid var(--felt-disc-border, rgba(212, 175, 55, 0.4));
   background: 
-    radial-gradient(circle at center, rgba(6, 78, 59, 0.55) 0%, rgba(2, 36, 27, 0.85) 75%, rgba(1, 20, 15, 0.95) 100%);
+    radial-gradient(circle at center, var(--felt-disc-center, rgba(6, 78, 59, 0.55)) 0%, var(--felt-disc-mid, rgba(2, 36, 27, 0.85)) 75%, var(--felt-disc-deep, rgba(1, 20, 15, 0.95)) 100%);
   box-shadow: 
-    0 0 0 3px rgba(2, 36, 27, 0.9),
-    0 0 0 4.5px rgba(212, 175, 55, 0.2),
+    0 0 0 3px var(--felt-disc-ring, rgba(2, 36, 27, 0.9)),
+    0 0 0 4.5px var(--felt-rail-border, rgba(212, 175, 55, 0.2)),
     inset 0 0 30px rgba(0, 0, 0, 0.75),
     0 4px 18px rgba(0, 0, 0, 0.5);
   position: absolute;
@@ -347,6 +466,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.35s ease;
 }
 
 /* Watermarked Gold Spade Crest in Table Center */

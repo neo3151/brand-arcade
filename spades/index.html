@@ -105,6 +105,24 @@
             </div>
           </div>
 
+          <!-- Table Felt Selector -->
+          <div class="felt-section">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+              <span class="target-label" style="margin-bottom:0;">Table Felt</span>
+              <span id="felt-name-desc" style="font-size:0.7rem;color:var(--royal-gold);font-weight:700;">♠️ Midnight Emerald</span>
+            </div>
+            <div class="felt-pills" id="felt-pills">
+              <button type="button" class="felt-pill active" data-felt="emerald_velvet" title="Midnight Emerald">♠️</button>
+              <button type="button" class="felt-pill" data-felt="crimson_parlor" title="Crimson Parlor">♥️</button>
+              <button type="button" class="felt-pill" data-felt="royal_sapphire" title="Royal Sapphire">🔷</button>
+              <button type="button" class="felt-pill" data-felt="obsidian_lounge" title="Obsidian Velvet">💎</button>
+              <button type="button" class="felt-pill" data-felt="imperial_gold" title="Imperial Gold">👑</button>
+            </div>
+            <div id="felt-desc-preview" style="font-size:0.67rem;color:#94a3b8;margin-top:0.35rem;text-align:center;">
+              Monte Carlo emerald velvet baize
+            </div>
+          </div>
+
           <!-- Main Actions -->
           <div class="menu-actions">
             <button id="continue-game-btn" class="btn btn--secondary btn--full" style="display:none;">
@@ -250,13 +268,65 @@
         });
       });
 
+      // Table Felt Selection
+      const TABLE_THEMES = [
+        { id: 'emerald_velvet', name: 'Midnight Emerald', icon: '♠️', desc: 'Monte Carlo emerald velvet baize' },
+        { id: 'crimson_parlor', name: 'Crimson Parlor', icon: '♥️', desc: 'Ruby red high-roller velvet baize' },
+        { id: 'royal_sapphire', name: 'Royal Sapphire', icon: '🔷', desc: 'Monaco blue velvet celestial baize' },
+        { id: 'obsidian_lounge', name: 'Obsidian Velvet', icon: '💎', desc: 'Midnight charcoal teal glow baize' },
+        { id: 'imperial_gold', name: 'Imperial Gold', icon: '👑', desc: 'Gilded amber sovereign baize' }
+      ];
+
+      let selectedFelt = localStorage.getItem('spades_table') || 'emerald_velvet';
+      if (!TABLE_THEMES.some(t => t.id === selectedFelt)) {
+        selectedFelt = 'emerald_velvet';
+      }
+
+      function updateFeltUI(feltId) {
+        selectedFelt = feltId;
+        localStorage.setItem('spades_table', feltId);
+        if (window.Progress && window.Progress.getInventory) {
+          try {
+            const inv = window.Progress.getInventory();
+            inv.activeTable = feltId;
+            window.Progress.saveInventory(inv);
+          } catch (e) {}
+        }
+
+        const feltPills = document.querySelectorAll('.felt-pill');
+        feltPills.forEach(p => {
+          if (p.dataset.felt === feltId) {
+            p.classList.add('active');
+          } else {
+            p.classList.remove('active');
+          }
+        });
+
+        const matched = TABLE_THEMES.find(t => t.id === feltId);
+        if (matched) {
+          const nameEl = document.getElementById('felt-name-desc');
+          if (nameEl) nameEl.textContent = `${matched.icon} ${matched.name}`;
+          const descEl = document.getElementById('felt-desc-preview');
+          if (descEl) descEl.textContent = matched.desc;
+        }
+      }
+
+      updateFeltUI(selectedFelt);
+
+      const feltPills = document.querySelectorAll('.felt-pill');
+      feltPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          updateFeltUI(pill.dataset.felt);
+        });
+      });
+
       // Check active game continue
       const activeGame = window.Progress.getActiveGame();
       const continueBtn = document.getElementById('continue-game-btn');
       if (activeGame && activeGame.phase !== 'game_over') {
         continueBtn.style.display = 'block';
         continueBtn.addEventListener('click', () => {
-          window.location.href = `game.html?mode=${activeGame.isTwosWild ? 'twos_wild' : 'classic'}&target=${activeGame.targetScore}&difficulty=${selectedDifficulty}&continue=1`;
+          window.location.href = `game.html?mode=${activeGame.isTwosWild ? 'twos_wild' : 'classic'}&target=${activeGame.targetScore}&difficulty=${selectedDifficulty}&table=${selectedFelt}&continue=1`;
         });
       }
 
@@ -282,7 +352,7 @@
 
       // Start Game
       document.getElementById('start-game-btn').addEventListener('click', () => {
-        window.location.href = `game.html?mode=${selectedMode}&target=${selectedTarget}&difficulty=${selectedDifficulty}`;
+        window.location.href = `game.html?mode=${selectedMode}&target=${selectedTarget}&difficulty=${selectedDifficulty}&table=${selectedFelt}`;
       });
 
       // Modals

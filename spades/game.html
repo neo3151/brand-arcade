@@ -90,8 +90,11 @@
                 <span>🔒 Spades Locked</span>
               </div>
 
-              <div style="display:flex;gap:0.5rem;align-items:center;">
-                <button id="diff-badge-btn" style="background:rgba(245,158,11,0.15);border:1px solid var(--royal-gold);color:var(--royal-gold-light);padding:0.2rem 0.5rem;border-radius:6px;font-size:0.7rem;font-weight:800;cursor:pointer;" title="Change Opponent Difficulty">
+              <div style="display:flex;gap:0.4rem;align-items:center;">
+                <button id="table-theme-btn" style="background:rgba(212,175,55,0.15);border:1px solid rgba(212,175,55,0.45);color:#fef08a;padding:0.2rem 0.45rem;border-radius:6px;font-size:0.7rem;font-weight:800;cursor:pointer;" title="Change Table Look">
+                  ♠️ Felt
+                </button>
+                <button id="diff-badge-btn" style="background:rgba(245,158,11,0.15);border:1px solid var(--royal-gold);color:var(--royal-gold-light);padding:0.2rem 0.45rem;border-radius:6px;font-size:0.7rem;font-weight:800;cursor:pointer;" title="Change Opponent Difficulty">
                   🦈 Lv. 3
                 </button>
                 <button id="view-last-trick-btn" style="background:none;border:none;color:#a7f3d0;font-size:0.75rem;font-weight:700;cursor:pointer;">
@@ -322,21 +325,132 @@
     </div>
   </div>
 
+  <!-- Felt Selection Modal -->
+  <div id="felt-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 style="font-family:var(--font-title);color:var(--royal-gold-light);font-size:1.15rem;margin-bottom:0.4rem;text-align:center;">
+        Table Look & Felt
+      </h3>
+      <p style="font-size:0.73rem;color:#cbd5e1;text-align:center;margin-bottom:0.85rem;">
+        Choose your casino felt styling:
+      </p>
+      <div id="felt-modal-cards" style="display:flex;flex-direction:column;gap:0.45rem;margin-bottom:1.1rem;">
+        <!-- Populated by JS -->
+      </div>
+      <button id="close-felt-modal-btn" class="btn btn--secondary btn--full">
+        Done
+      </button>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script src="js/utils.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/cards.js"></script>
   <script src="../../assets/fair-play.js" onerror="this.onerror=null;this.src='../assets/fair-play.js';"></script>
   <script src="js/progress.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/spades-engine.js"></script>
   <script src="js/ai-player.js"></script>
   <script src="js/mobile-shell.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const { mode, target, difficulty: urlDiff, continue: isContinue } = window.Utils.getQueryParams();
+      const { mode, target, difficulty: urlDiff, table: urlTable, continue: isContinue } = window.Utils.getQueryParams();
       const isReload = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
       const isTwosWild = mode === 'twos_wild';
       const targetScore = target || 500;
+
+      // Selectable Table Felts
+      const viewport = document.querySelector('.game-viewport');
+      const TABLE_THEMES = [
+        { id: 'emerald_velvet', name: 'Midnight Emerald', icon: '♠️', desc: 'Monte Carlo velvet' },
+        { id: 'crimson_parlor', name: 'Crimson Parlor', icon: '♥️', desc: 'Ruby red high-roller felt' },
+        { id: 'royal_sapphire', name: 'Royal Sapphire', icon: '🔷', desc: 'Monaco blue velvet baize' },
+        { id: 'obsidian_lounge', name: 'Obsidian Velvet', icon: '💎', desc: 'Midnight charcoal teal glow' },
+        { id: 'imperial_gold', name: 'Imperial Gold', icon: '👑', desc: 'Gilded amber sovereign baize' }
+      ];
+
+      let currentTable = urlTable || localStorage.getItem('spades_table') || 'emerald_velvet';
+
+      function applyTableTheme(tableId) {
+        if (!tableId || !TABLE_THEMES.some(t => t.id === tableId)) {
+          tableId = 'emerald_velvet';
+        }
+        currentTable = tableId;
+        localStorage.setItem('spades_table', tableId);
+        if (window.Progress && window.Progress.getInventory) {
+          try {
+            const inv = window.Progress.getInventory();
+            inv.activeTable = tableId;
+            window.Progress.saveInventory(inv);
+          } catch (e) {}
+        }
+        if (viewport) {
+          TABLE_THEMES.forEach(t => viewport.classList.remove(`theme-${t.id}`));
+          viewport.classList.add(`theme-${tableId}`);
+        }
+        const feltBtn = document.getElementById('table-theme-btn');
+        const matched = TABLE_THEMES.find(t => t.id === tableId);
+        if (feltBtn && matched) {
+          feltBtn.textContent = `${matched.icon} Felt`;
+        }
+      }
+
+      function renderFeltModalList() {
+        const container = document.getElementById('felt-modal-cards');
+        if (!container) return;
+        container.innerHTML = '';
+
+        TABLE_THEMES.forEach(theme => {
+          const isAct = (theme.id === currentTable);
+          const btn = document.createElement('button');
+          btn.style.cssText = `
+            display:flex;align-items:center;justify-content:space-between;
+            padding:0.55rem 0.75rem;border-radius:10px;cursor:pointer;text-align:left;
+            border:1.5px solid ${isAct ? 'var(--royal-gold)' : 'var(--silver-border)'};
+            background:${isAct ? 'rgba(6,78,59,0.95)' : 'rgba(2,44,34,0.7)'};
+            color:#fff;transition:all 0.15s ease;
+          `;
+          btn.innerHTML = `
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+              <span style="font-size:1.3rem;">${theme.icon}</span>
+              <div>
+                <div style="font-weight:800;font-size:0.8rem;color:${isAct ? 'var(--royal-gold)' : '#fff'};">
+                  ${theme.name}
+                </div>
+                <div style="font-size:0.65rem;color:#94a3b8;margin-top:0.15rem;">
+                  ${theme.desc}
+                </div>
+              </div>
+            </div>
+            ${isAct ? '<span style="color:var(--royal-gold);font-weight:900;font-size:0.95rem;">✓</span>' : ''}
+          `;
+          btn.addEventListener('click', () => {
+            applyTableTheme(theme.id);
+            renderFeltModalList();
+            if (window.AudioController && window.AudioController.playClick) {
+              window.AudioController.playClick();
+            }
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      const tableThemeBtn = document.getElementById('table-theme-btn');
+      if (tableThemeBtn) {
+        tableThemeBtn.addEventListener('click', () => {
+          renderFeltModalList();
+          window.Utils.openModal('felt-modal');
+        });
+      }
+      const closeFeltModalBtn = document.getElementById('close-felt-modal-btn');
+      if (closeFeltModalBtn) {
+        closeFeltModalBtn.addEventListener('click', () => {
+          window.Utils.closeModal('felt-modal');
+        });
+      }
+
+      applyTableTheme(currentTable);
 
       // Opponent Difficulty & Themed Characters
       const tiers = window.AIPlayer ? window.AIPlayer.DIFFICULTY_TIERS : {};
