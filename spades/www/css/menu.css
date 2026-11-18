@@ -163,7 +163,49 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+/* Opponent Difficulty Selector */
+.difficulty-section {
+  background: rgba(2, 44, 34, 0.6);
+  border: 1px solid var(--felt-border);
+  border-radius: 14px;
+  padding: 0.65rem 0.85rem;
   margin-bottom: 1rem;
+}
+
+.diff-pills {
+  display: flex;
+  gap: 0.3rem;
+  justify-content: space-between;
+}
+
+.diff-pill {
+  flex: 1;
+  padding: 0.35rem 0.15rem;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--silver-border);
+  background: rgba(6, 78, 59, 0.5);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all var(--anim-fast);
+  text-align: center;
+}
+
+.diff-pill:hover {
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #f1f5f9;
+}
+
+.diff-pill.active {
+  background: var(--royal-gold);
+  color: #1e1300;
+  border-color: var(--royal-gold);
+  font-weight: 800;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
 }
 
 .target-label {

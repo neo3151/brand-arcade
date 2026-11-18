@@ -32,6 +32,7 @@
       this.bids = { south: null, west: null, north: null, east: null };
       this.tricksTaken = { south: 0, west: 0, north: 0, east: 0 };
       this.currentTrick = [];
+      this.completedTricks = [];
       this.lastTrick = null;
       this.spadesBroken = false;
       this.phase = 'idle'; // 'bidding', 'playing', 'round_over', 'game_over'
@@ -189,6 +190,8 @@
       this.tricksTaken[winner]++;
 
       this.lastTrick = [...this.currentTrick];
+      if (!this.completedTricks) this.completedTricks = [];
+      this.completedTricks.push([...this.currentTrick]);
       this.currentTrick = [];
       this.leadPlayer = winner;
       this.turnPlayer = winner;
@@ -346,6 +349,7 @@
         bids: this.bids,
         tricksTaken: this.tricksTaken,
         currentTrick: this.currentTrick.map(t => ({ player: t.player, card: t.card.toJSON() })),
+        completedTricks: (this.completedTricks || []).map(trick => trick.map(t => ({ player: t.player, card: t.card.toJSON() }))),
         lastTrick: this.lastTrick ? this.lastTrick.map(t => ({ player: t.player, card: t.card.toJSON() })) : null,
         spadesBroken: this.spadesBroken,
         phase: this.phase,
@@ -392,6 +396,15 @@
           player: t.player,
           card: window.Card.fromJSON(t.card)
         }));
+      }
+
+      if (Array.isArray(data.completedTricks)) {
+        engine.completedTricks = data.completedTricks.map(trick => trick.map(t => ({
+          player: t.player,
+          card: window.Card.fromJSON(t.card)
+        })));
+      } else {
+        engine.completedTricks = [];
       }
 
       return engine;
