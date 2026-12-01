@@ -1114,6 +1114,7 @@
     renderModalContent() {
       const modal = document.getElementById('modal-passport');
       if (!modal) return;
+      if (document.body && document.body.classList.contains('ios')) return this.renderIosModalContent(modal);
       this._rendering = true;
 
       const levelInfo = this.getPlayerLevel();
@@ -1289,6 +1290,68 @@
           }
         });
       }
+      this._rendering = false;
+    }
+
+    renderIosModalContent(modal) {
+      this._rendering = true;
+      const level = this.getPlayerLevel();
+      const unlocked = this.getUnlockedCount();
+      const xp = this.state.xp || 0;
+      const tasks = this.getDailyCabinetTasks();
+      const tasksDone = tasks.filter(t => t.completed).length;
+      const store = hasArcadeStore() ? window.ArcadeStore : null;
+      const patron = ((store && store.CATALOG) || []).find(item => item.kind === 'patron') || { entitlementId: 'arcade_patron' };
+      const isPatron = !!(store && store.owns(patron.entitlementId));
+      const tier = store && typeof store.supporterTier === 'function' ? store.supporterTier() : null;
+      const row = (icon, title, sub, detail, dim) => `
+        <li><div class="ios-row" style="--sep-inset:60px;cursor:default;${dim ? 'opacity:0.55;' : ''}">
+          <span class="ios-app-icon small" style="--icon-a:${dim ? '#c7c7cc' : '#ffd60a'};--icon-b:${dim ? '#8e8e93' : '#ff9f0a'}" aria-hidden="true">${icon}</span>
+          <span class="ios-row-body"><div class="ios-row-title">${escapeHtml(title)}</div><div class="ios-row-sub" style="white-space:normal">${escapeHtml(sub)}</div></span>
+          <span class="ios-row-detail">${detail}</span>
+        </div></li>`;
+      modal.innerHTML = `
+        <div class="ios-sheet-grabber"></div>
+        <div class="ios-sheet-head"><span style="width:44px"></span><h2>Trophies${this.devUnlockBadge()}</h2><button type="button" class="ios-sheet-done" data-close="modal-passport">Done</button></div>
+        <div class="ios-sheet-body">
+          <div class="ios-card" style="padding:16px">
+            <div class="ios-eyebrow">Level ${level.level}</div>
+            <div style="font-size:22px;font-weight:700;margin:2px 0 10px">${escapeHtml(level.title)}</div>
+            <div style="height:6px;border-radius:3px;background:var(--ios-fill);overflow:hidden" role="progressbar" aria-valuenow="${level.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="Level progress">
+              <div style="width:${level.progress}%;height:100%;background:var(--ios-tint);border-radius:3px"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ios-label-2);margin-top:8px">
+              <span>${xp} XP</span><span>${level.nextXP ? (level.nextXP - xp) + ' XP to level ' + (level.level + 1) : 'Max level'}</span>
+            </div>
+          </div>
+          <div class="ios-footnote" style="margin:24px 16px 6px;text-transform:uppercase">Today's Tasks · ${tasksDone} of ${tasks.length}</div>
+          <ul class="ios-list ios-card">${tasks.map(t => `
+            <li><div class="ios-row" data-daily-task="${escapeHtml(t.id)}" style="cursor:default">
+              <span class="ios-row-body"><div class="ios-row-title">${escapeHtml(t.title)}</div><div class="ios-row-sub" style="white-space:normal">${escapeHtml(t.desc)}</div></span>
+              <span class="ios-row-detail" style="${t.completed ? 'color:var(--ios-green);font-weight:600' : ''}">${t.completed ? 'Done' : '+' + t.xp + ' XP'}</span>
+            </div></li>`).join('')}</ul>
+          <div class="ios-footnote" style="margin:24px 16px 6px;text-transform:uppercase">Trophies · ${unlocked} of ${ACHIEVEMENTS.length}</div>
+          <ul class="ios-list ios-card">${ACHIEVEMENTS.map(a => {
+            const on = this.isUnlocked(a.id);
+            return row(on ? a.icon : '🔒', a.title, a.desc, on ? '<span style="color:var(--ios-green);font-weight:600">Earned</span>' : '+' + a.xp + ' XP', !on);
+          }).join('')}</ul>
+          ${isPatron || tier ? `<div class="ios-footnote" style="margin:24px 16px 6px;text-transform:uppercase">Supporter</div><ul class="ios-list ios-card">
+            ${isPatron ? row('🏅', 'Arcade Patron', 'Thank you for supporting the arcade.', '', false) : ''}
+            ${tier ? `<li><div class="ios-row" data-supporter-stamp="${escapeHtml(tier.id)}" style="cursor:default"><span class="ios-app-icon small" aria-hidden="true">☕</span><span class="ios-row-body"><div class="ios-row-title">${escapeHtml(tier.name)}</div><div class="ios-row-sub">${tier.count} ${tier.count === 1 ? 'tip' : 'tips'}. Thank you!</div></span></div></li>` : ''}
+          </ul>` : ''}
+          <div class="ios-card" style="margin-top:24px">
+            <button type="button" class="ios-row" id="btn-export-passport" style="color:var(--ios-tint)">Copy Backup to Clipboard</button>
+            <button type="button" class="ios-row danger" id="btn-reset-passport">Reset Trophies</button>
+          </div>
+          <p class="ios-footnote">Trophies and XP are earned by playing and are never sold.</p>
+        </div>`;
+      modal.querySelectorAll('[data-close="modal-passport"]').forEach(btn => btn.addEventListener('click', () => modal.close()));
+      modal.querySelector('#btn-export-passport').addEventListener('click', () => {
+        navigator.clipboard.writeText(JSON.stringify(this.state, null, 2)).then(() => alert('Backup copied to clipboard.'));
+      });
+      modal.querySelector('#btn-reset-passport').addEventListener('click', () => {
+        if (confirm('Reset all trophies and XP?')) this.resetPassport();
+      });
       this._rendering = false;
     }
 
