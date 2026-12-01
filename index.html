@@ -123,6 +123,8 @@
           <span class="ios-switch"><input type="checkbox" id="toggle-sound"><span></span></span>
         </label>
       </div>
+      <h3 class="ios-section-title" style="margin-top:24px">Appearance</h3>
+      <div class="ios-card" id="appearance-list"></div>
       <div class="ios-card" style="margin-top:24px">
         <a class="ios-row" href="shop.html"><span class="ios-row-body ios-row-title">Shop &amp; Restore Purchases</span><svg class="ios-chevron" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
         <a class="ios-row" href="https://benchmarkappsllc.com/support" target="_blank" rel="noopener"><span class="ios-row-body ios-row-title">Support</span><svg class="ios-chevron" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
@@ -322,7 +324,40 @@
       $('btn-share-daily').addEventListener('click', shareDaily);
 
       const setup = $('modal-setup');
+      const APPEARANCE = [
+        { id: 'default', name: 'Blue', color: '#0a84ff' },
+        { id: 'gameboy', name: 'Green', color: '#34c759' },
+        { id: 'amber', name: 'Orange', color: '#ff9500' },
+        { id: 'midnight', name: 'Purple', color: '#af52de' },
+        { id: 'vectrex', name: 'Vectrex Vector', color: 'linear-gradient(135deg,#000 50%,#63e6be 50%)', entitlement: 'arcade_crt_vectrex' },
+        { id: 'c64', name: 'Commodore 64', color: 'linear-gradient(135deg,#2d2779 50%,#8fa8ff 50%)', entitlement: 'arcade_crt_c64' },
+        { id: 'tron', name: 'Tron Grid', color: 'linear-gradient(135deg,#000 50%,#00dcff 50%)', entitlement: 'arcade_crt_tron' }
+      ];
+      function renderAppearance() {
+        const P = window.ArcadePassport;
+        const host = $('appearance-list');
+        if (!P || !host) return;
+        const active = (P.state && P.state.theme) || 'default';
+        host.innerHTML = APPEARANCE.map(t => {
+          const owned = P.canUseTheme(t);
+          const tail = t.id === active ? '<span class="ios-check" aria-hidden="true">✓</span>'
+            : owned ? '' : '<span class="ios-lock">Shop</span>';
+          return '<button type="button" class="ios-row" data-theme="' + t.id + '" aria-pressed="' + (t.id === active) + '"' +
+            ' aria-label="' + t.name + (owned ? '' : ', available in the Shop') + '">' +
+            '<span class="ios-theme-dot" style="background:' + t.color + '"></span>' +
+            '<span class="ios-row-body ios-row-title">' + t.name + '</span>' + tail + '</button>';
+        }).join('');
+        host.querySelectorAll('[data-theme]').forEach(btn => btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-theme');
+          const t = APPEARANCE.find(x => x.id === id);
+          if (!P.canUseTheme(t)) { location.href = 'shop.html#shop-' + id; return; }
+          P.applyTheme(id, true);
+          haptic('LIGHT');
+          renderAppearance();
+        }));
+      }
       $('btn-open-settings').addEventListener('click', () => {
+        renderAppearance();
         haptic('LIGHT');
         $('toggle-sound').checked = STATE.sound;
         setup.showModal();

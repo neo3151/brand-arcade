@@ -33,9 +33,9 @@
   };
 
   const BLURBS = {
-    vectrex: '1982 vector-monitor phosphor lines on a dark tube.',
-    c64: '1982 breadbin blue bezel with classic light-blue phosphor.',
-    tron: 'Black glass cabinet with electric cyan and magenta grid light.',
+    vectrex: 'Mint accent on a pure black app.',
+    c64: 'Deep Commodore blue with a light-blue accent.',
+    tron: 'Black app with an electric cyan accent.',
     marble: 'Cool stone cabinet with veined marble blocks.',
     walnut: 'Dark burl wood cabinet with a warm brass hairline.',
     stainedglass: 'Leaded jewel-tone glass on a midnight grid.',
@@ -111,7 +111,7 @@
   }
 
   function groupOf(item) {
-    if (item.productId.indexOf('.arcade.crt.') !== -1) return 'Hub Themes';
+    if (item.productId.indexOf('.arcade.crt.') !== -1) return 'Color Themes';
     const match = item.productId.match(/benchmarkarcade\.([a-z0-9]+)\./);
     const key = match && match[1];
     return GROUPS[key] || 'Other';

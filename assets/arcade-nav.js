@@ -144,7 +144,9 @@
     hubBtn.setAttribute('aria-label', 'Return to Benchmark Arcade');
     hubBtn.innerHTML = '<svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Arcade</span>';
     hubBtn.addEventListener('click', function () {
-      if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(20);
+      const H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+      if (H) H.impact({ style: 'LIGHT' }).catch(() => {});
+      else if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(20);
       window.location.href = getHubUrl();
     });
     row.appendChild(hubBtn);

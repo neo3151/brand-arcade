@@ -9,8 +9,12 @@
   if (parts.length < 1) return;
   var inWww = location.pathname.includes('/www/');
   var prefix = inWww ? '../../' : '../';
+  var de = document.documentElement;
+  de.setAttribute('data-arcade-game', parts[parts.length - 1] === 'www' ? parts[parts.length - 2] : parts[parts.length - 1]);
+  de.setAttribute('data-arcade-page', (location.pathname.match(/([a-z]+)\.html$/i) || [0, 'index'])[1]);
   document.write(
     '<link rel="stylesheet" href="' + prefix + 'assets/arcade-cosmetics.css">' +
+    '<link rel="stylesheet" href="' + prefix + 'assets/arcade-ios-game.css">' +
     '<script src="' + prefix + 'assets/arcade-store-config.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-store.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-store-boot.js"><\/script>' +
@@ -60,15 +64,15 @@
       <div class="menu-brand">
         <span class="menu-brand__icon">🀄</span>
         <div>
-          <h1 class="menu-brand__title">CELESTIAL JADE</h1>
-          <div class="menu-brand__sub">IMPERIAL MAHJONG SANCTUARY</div>
+          <h1 class="menu-brand__title">Celestial Jade</h1>
+          <div class="menu-brand__sub">Mahjong Solitaire</div>
         </div>
       </div>
 
       <div style="display: flex; align-items: center; gap: var(--space-3);">
         <button id="btn-menu-mute" class="btn btn--secondary" style="padding: 0.35rem 0.6rem; font-size: 1.1rem;" title="Toggle Sound">🔊</button>
         <a href="store.html" class="emporium-badge" id="emporium-link" title="Daily Supply">
-          <span>🏛️ SUPPLY</span>
+          <span>Supply</span>
           <span id="menu-supply-total" style="color: #fff; background: #059669; padding: 0.1rem 0.45rem; border-radius: 2px; font-size: 0.75rem; font-weight: 700;">0</span>
         </a>
       </div>
@@ -76,12 +80,9 @@
 
     <!-- Sanctuary Hero -->
     <section class="sanctuary-hero">
-      <div class="hero-seal">IMPERIAL GARDEN ARCHIVE</div>
-      <h2 class="hero-title">ANCIENT TILE HARMONY</h2>
-      <p class="hero-desc">
-        Welcome to the peaceful pavilions of the Celestial Dynasty. Disassemble intricate 3D layered formations of 
-        hand-carved jade and ivory tiles. Match complementary pairs to clear the board, cultivate focus, and master the timeless art of Mahjong Solitaire.
-      </p>
+      <div class="hero-seal">How it works</div>
+      <h2 class="hero-title">Match the tiles</h2>
+      <p class="hero-desc">Match pairs of free tiles to clear the board. A tile is free when nothing covers it and one side is open.</p>
     </section>
 
     <!-- Active Game Continuity Banner -->
@@ -182,10 +183,6 @@
     </section>
 
     <!-- Footer -->
-    <footer class="sanctuary-footer">
-      <div>CELESTIAL JADE v1.0 // 100% AD-FREE IMPERIAL SOLITAIRE</div>
-      <div>PURE OFFLINE ENGINE</div>
-    </footer>
 
   </div>
 
