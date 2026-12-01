@@ -433,7 +433,7 @@
     const packs = packsFor(game);
     let html = '<section class="paid-shelf"><header class="paid-shelf__lead">' +
       '<h2>Cabinet skins</h2>' +
-      '<p>Optional looks beside the coin cosmetics. They do not change the rules. Buying stays on the Arcade Shop.</p>' +
+      '<p>Optional looks. They don\'t change the rules.</p>' +
       '</header>';
     solos.forEach(item => {
       const owned = ownsSkin(item);

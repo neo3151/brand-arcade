@@ -9,8 +9,12 @@
   if (parts.length < 1) return;
   var inWww = location.pathname.includes('/www/');
   var prefix = inWww ? '../../' : '../';
+  var de = document.documentElement;
+  de.setAttribute('data-arcade-game', parts[parts.length - 1] === 'www' ? parts[parts.length - 2] : parts[parts.length - 1]);
+  de.setAttribute('data-arcade-page', (location.pathname.match(/([a-z]+)\.html$/i) || [0, 'index'])[1]);
   document.write(
     '<link rel="stylesheet" href="' + prefix + 'assets/arcade-cosmetics.css">' +
+    '<link rel="stylesheet" href="' + prefix + 'assets/arcade-ios-game.css">' +
     '<script src="' + prefix + 'assets/arcade-store-config.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-store.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-store-boot.js"><\/script>' +
@@ -76,7 +80,7 @@
 
     <div class="menu-brand">
       <h1 class="menu-title">Word Search</h1>
-      <p class="menu-tagline">Find the words. No ads, ever.</p>
+      <p class="menu-tagline">Find every hidden word.</p>
     </div>
 
     <div class="menu-stats" aria-label="Your stats">
@@ -107,10 +111,6 @@
   </main>
 
   <!-- Footer -->
-  <footer class="menu-footer">
-    <a href="https://www.yourwebsite.com" target="_blank" rel="noopener noreferrer">www.yourwebsite.com</a>
-    <span class="menu-footer__copy">© 2026 Puzzle Labs. Free to play.</span>
-  </footer>
 
     </div><!-- /.device-screen -->
 

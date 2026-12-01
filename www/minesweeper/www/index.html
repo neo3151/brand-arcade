@@ -9,8 +9,12 @@
   if (parts.length < 1) return;
   var inWww = location.pathname.includes('/www/');
   var prefix = inWww ? '../../' : '../';
+  var de = document.documentElement;
+  de.setAttribute('data-arcade-game', parts[parts.length - 1] === 'www' ? parts[parts.length - 2] : parts[parts.length - 1]);
+  de.setAttribute('data-arcade-page', (location.pathname.match(/([a-z]+)\.html$/i) || [0, 'index'])[1]);
   document.write(
     '<link rel="stylesheet" href="' + prefix + 'assets/arcade-cosmetics.css">' +
+    '<link rel="stylesheet" href="' + prefix + 'assets/arcade-ios-game.css">' +
     '<script src="' + prefix + 'assets/arcade-store-config.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-store.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-store-boot.js"><\/script>' +
@@ -74,11 +78,9 @@
        Hero Briefing Banner
        ====================================================== -->
   <section class="briefing-banner">
-    <div class="briefing-tag">Classified Operational Dispatch</div>
-    <h2 class="briefing-heading">Hell's Gate Containment</h2>
-    <p class="briefing-text">
-      Sub-surface installations have been compromised by subsurface plasma mines. Navigate the hazard grid, calculate threat vectors, and cleanse all uncorrupted sectors. Zero tolerance for detonation.
-    </p>
+    <div class="briefing-tag">Minesweeper</div>
+    <h2 class="briefing-heading">Clear the grid</h2>
+    <p class="briefing-text">Reveal every safe square. Each number shows how many mines touch it.</p>
   </section>
 
   <!-- ======================================================
@@ -209,8 +211,8 @@
 
   <!-- Intel & Controls Strip -->
   <footer class="intel-strip">
-    <div>100% Ad-Free // Pure Tactical Gameplay</div>
-    <button class="btn btn--sm" id="rules-btn">Intel & Rules</button>
+    <div></div>
+    <button class="btn btn--sm" id="rules-btn">How to Play</button>
   </footer>
 
   <!-- ======================================================
