@@ -1,0 +1,47 @@
+demo.outcallbackend.xyz {
+	root * /var/www/outcall-demo
+	try_files {path} /index.html
+	file_server
+}
+
+requests.outcallbackend.xyz {
+	reverse_proxy 10.200.200.2:5055
+}
+
+outcallbackend.xyz {
+	@demo path /demo /demo/*
+	handle @demo {
+		uri strip_prefix /demo
+		root * /var/www/outcall-demo
+		try_files {path} /index.html
+		file_server
+	}
+	handle /mc/* {
+		reverse_proxy 127.0.0.1:8082
+	}
+
+	handle /mc {
+		redir /mc/ permanent
+	}
+
+	handle /comic/* {
+		uri strip_prefix /comic
+		root * /var/www/slicevice/web/dist
+		file_server
+		try_files {path} /index.html
+	}
+
+	handle /comic {
+		redir /comic/ permanent
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:8000 {
+			flush_interval -1
+		}
+	}
+}
+
+http://24.144.97.221 {
+	reverse_proxy 127.0.0.1:8000
+}

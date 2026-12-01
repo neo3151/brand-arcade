@@ -18,37 +18,33 @@ struct ArcadeIslandLiveActivity: Widget {
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    IslandMark(gameId: context.attributes.gameId, accent: context.state.accent)
+                    IslandBadge(gameId: context.attributes.gameId, accent: context.state.accent, surface: context.state.surface)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text(context.state.celebrate ? "Won" : context.state.primary)
-                        .font(.headline.monospacedDigit())
-                        .foregroundStyle(Color(hex: context.state.alert ? "#ff5a5a" : context.state.ink))
-                        .contentTransition(.numericText())
-                        .lineLimit(1)
+                    IslandPrimary(state: context.state)
                 }
                 DynamicIslandExpandedRegion(.center) {
-                    VStack(spacing: 1) {
-                        Text(context.attributes.gameName)
-                            .font(.caption.weight(.semibold))
-                            .lineLimit(1)
-                        if context.state.streak > 0 {
-                            Text("Daily \(context.state.streak)")
-                                .font(.caption2)
-                                .foregroundStyle(Color(hex: context.state.accent))
-                        }
-                    }
+                    IslandTitle(name: context.attributes.gameName, state: context.state)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    IslandExpanded(gameId: context.attributes.gameId, state: context.state)
+                    IslandCard(accent: context.state.accent, surface: context.state.surface) {
+                        IslandExpanded(gameId: context.attributes.gameId, state: context.state)
+                    }
                 }
             } compactLeading: {
                 IslandMark(gameId: context.attributes.gameId, accent: context.state.accent)
             } compactTrailing: {
-                Text(context.state.primary)
-                    .font(.caption.monospacedDigit().weight(.bold))
-                    .foregroundStyle(Color(hex: context.state.alert ? "#ff5a5a" : context.state.ink))
-                    .contentTransition(.numericText())
+                HStack(spacing: 3) {
+                    if context.state.alert {
+                        Circle()
+                            .fill(Color(hex: "#ff2a2a"))
+                            .frame(width: 6, height: 6)
+                    }
+                    Text(context.state.celebrate ? "Won" : context.state.primary)
+                        .font(.caption.monospacedDigit().weight(.bold))
+                        .foregroundStyle(Color(hex: context.state.alert ? "#ff5a5a" : context.state.ink))
+                        .contentTransition(.numericText())
+                }
             } minimal: {
                 IslandMark(gameId: context.attributes.gameId, accent: context.state.accent)
             }
@@ -70,21 +66,13 @@ struct IslandLockScreen: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                IslandMark(gameId: gameId, accent: state.accent)
-                Text(name)
-                    .font(.headline)
-                    .foregroundStyle(Color(hex: state.ink))
+                IslandBadge(gameId: gameId, accent: state.accent, surface: state.surface)
+                IslandTitle(name: name, state: state)
                 Spacer()
-                Text(state.celebrate ? "Won" : state.primary)
-                    .font(.title3.monospacedDigit().weight(.bold))
-                    .foregroundStyle(Color(hex: state.alert ? "#ff5a5a" : state.ink))
-                    .contentTransition(.numericText())
+                IslandPrimary(state: state, large: true)
             }
-            IslandExpanded(gameId: gameId, state: state)
-            if state.streak > 0 {
-                Text("Daily streak \(state.streak)")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Color(hex: state.accent))
+            IslandCard(accent: state.accent, surface: state.surface) {
+                IslandExpanded(gameId: gameId, state: state)
             }
         }
         .padding(14)
@@ -139,10 +127,11 @@ struct IslandExpanded: View {
 struct IslandMark: View {
     let gameId: String
     let accent: String
+    var pointSize: CGFloat = 13
 
     var body: some View {
         Image(systemName: symbol)
-            .font(.caption.weight(.bold))
+            .font(.system(size: pointSize, weight: .bold))
             .foregroundStyle(Color(hex: accent))
             .frame(width: 16, height: 16)
     }
@@ -161,6 +150,99 @@ struct IslandMark: View {
         case "spades": return "suit.club.fill"
         default: return "gamecontroller.fill"
         }
+    }
+}
+
+/// Glyph inside a rounded, surface-tinted tile with an accent keyline —
+/// the Live Activity twin of the in-game pill's mark.
+private struct IslandBadge: View {
+    let gameId: String
+    let accent: String
+    let surface: String
+
+    var body: some View {
+        IslandMark(gameId: gameId, accent: accent, pointSize: 15)
+            .frame(width: 24, height: 24)
+            .background(
+                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                    .fill(Color(hex: surface).opacity(0.9))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                    .strokeBorder(Color(hex: accent).opacity(0.8), lineWidth: 1)
+            )
+    }
+}
+
+/// Blinking-alert dot plus the game's headline number, matching the right
+/// wing of the in-game pill.
+private struct IslandPrimary: View {
+    let state: ArcadeIslandAttributes.ContentState
+    var large: Bool = false
+
+    var body: some View {
+        HStack(spacing: 4) {
+            if state.alert {
+                Circle()
+                    .fill(Color(hex: "#ff2a2a"))
+                    .frame(width: 6, height: 6)
+            }
+            Text(state.celebrate ? "Won" : state.primary)
+                .font(large ? .title3.monospacedDigit().weight(.bold) : .headline.monospacedDigit())
+                .foregroundStyle(Color(hex: state.alert ? "#ff5a5a" : state.ink))
+                .contentTransition(.numericText())
+                .lineLimit(1)
+        }
+    }
+}
+
+/// Game name plus the daily-streak flame, matching the pill's title row.
+private struct IslandTitle: View {
+    let name: String
+    let state: ArcadeIslandAttributes.ContentState
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Text(name)
+                .font(.caption.weight(.semibold))
+                .lineLimit(1)
+            if state.streak > 0 {
+                HStack(spacing: 2) {
+                    Image(systemName: "flame.fill")
+                        .font(.system(size: 9, weight: .bold))
+                    Text("\(state.streak)")
+                        .font(.caption2.monospacedDigit().weight(.bold))
+                }
+                .foregroundStyle(Color(hex: state.accent))
+            }
+        }
+    }
+}
+
+/// The pill's dark gradient panel: near-black top fading into the game's
+/// surface color, ringed by the accent keyline.
+private struct IslandCard<Content: View>: View {
+    let accent: String
+    let surface: String
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        content
+            .padding(9)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [Color(hex: "#05070c"), Color(hex: surface)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .strokeBorder(Color(hex: accent).opacity(0.85), lineWidth: 1)
+            )
     }
 }
 
@@ -475,12 +557,6 @@ private struct IslandFooter: View {
                     .foregroundStyle(Color(hex: state.ink))
                     .lineLimit(2)
             }
-            if state.supply > 0 {
-                Text("\(state.supply) left")
-                    .font(.caption2.monospacedDigit())
-                    .foregroundStyle(Color(hex: state.accent))
-                    .contentTransition(.numericText())
-            }
             IslandControls(gameId: gameId, state: state)
         }
     }
@@ -520,14 +596,33 @@ private struct IslandControls: View {
                                 .font(.caption2.weight(.bold))
                         }
                         .toggleStyle(.button)
+                        .buttonBorderShape(.capsule)
+                        .tint(Color(hex: state.accent))
                     } else {
                         Button(intent: ArcadeIslandActionIntent(gameId: gameId, action: action)) {
                             Text(IslandControls.label(action))
                                 .font(.caption2.weight(.bold))
                         }
                         .buttonStyle(.bordered)
+                        .buttonBorderShape(.capsule)
+                        .tint(Color(hex: state.accent))
                     }
                 }
+                Spacer(minLength: 0)
+                if state.supply > 0 {
+                    Text("\(state.supply) left")
+                        .font(.caption2.monospacedDigit().weight(.bold))
+                        .foregroundStyle(Color(hex: state.accent))
+                        .contentTransition(.numericText())
+                }
+            }
+        } else if state.supply > 0 {
+            HStack {
+                Spacer()
+                Text("\(state.supply) left")
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(Color(hex: state.accent))
+                    .contentTransition(.numericText())
             }
         }
     }

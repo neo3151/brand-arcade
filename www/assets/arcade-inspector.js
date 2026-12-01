@@ -12,6 +12,11 @@
   // Prevent multiple initializations
   if (window.ArcadeInspector) return;
 
+  function isNativeApp() {
+    const cap = window.Capacitor;
+    return !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+  }
+
   const Inspector = {
     isOpen: false,
     activeTab: 'telemetry',
@@ -461,7 +466,7 @@
       document.body.appendChild(drawer);
 
       // Floating Trigger Pill Button (if not already embedded)
-      if (!document.getElementById('arcade-inspector-pill')) {
+      if (!isNativeApp() && !document.getElementById('arcade-inspector-pill')) {
         const pill = document.createElement('button');
         pill.id = 'arcade-inspector-pill';
         pill.type = 'button';
@@ -492,7 +497,9 @@
 
       // Header strip button inside index.html if present
       const hubDevBtn = document.getElementById('btn-hub-dev-inspector');
-      if (hubDevBtn) {
+      if (hubDevBtn && isNativeApp()) {
+        hubDevBtn.style.display = 'none';
+      } else if (hubDevBtn) {
         hubDevBtn.addEventListener('click', () => this.open());
       }
 

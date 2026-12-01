@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "com.gamingempire.arcadehub"
+    namespace = "com.gamingempire.benchmarkarcade"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.gamingempire.arcadehub"
+        applicationId "com.gamingempire.benchmarkarcade"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

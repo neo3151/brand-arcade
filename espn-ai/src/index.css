@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#0a0a0e] text-[#e6e7ec] antialiased selection:bg-[#CC0000] selection:text-white;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(204, 0, 0, 0.05), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(217, 160, 61, 0.03), transparent);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Editorial serif display */
+.font-editorial {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+/* Hairline rules — the luxury editorial standard */
+.rule-hairline {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Small-caps kicker labels */
+.kicker {
+  @apply font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500;
+}
+
+/* Custom refined scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(204, 0, 0, 0.6);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

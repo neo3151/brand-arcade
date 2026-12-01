@@ -7,8 +7,8 @@
   var parts = location.pathname.split('/').filter(Boolean);
   if (parts.length && /\.[a-z0-9]+$/i.test(parts[parts.length - 1])) parts.pop();
   if (parts.length < 1) return;
-  var prefix = '';
-  for (var i = 0; i < parts.length; i++) prefix += '../';
+  var inWww = location.pathname.includes('/www/');
+  var prefix = inWww ? '../../' : '../';
   document.write(
     '<link rel="stylesheet" href="' + prefix + 'assets/arcade-cosmetics.css">' +
     '<script src="' + prefix + 'assets/arcade-store-config.js"><\/script>' +
@@ -84,6 +84,42 @@
             <div class="target-pills">
               <button type="button" class="target-pill" data-target="250">250 Pts</button>
               <button type="button" class="target-pill active" data-target="500">500 Pts</button>
+            </div>
+          </div>
+
+          <!-- Opponent Difficulty -->
+          <div class="difficulty-section">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+              <span class="target-label" style="margin-bottom:0;">Opponent Level</span>
+              <span id="diff-tier-desc" style="font-size:0.7rem;color:var(--royal-gold);font-weight:700;">Lv. 3 · Sharks</span>
+            </div>
+            <div class="diff-pills" id="diff-pills">
+              <button type="button" class="diff-pill" data-level="1" title="Rookies">1 🐣</button>
+              <button type="button" class="diff-pill" data-level="2" title="Hustlers">2 🤠</button>
+              <button type="button" class="diff-pill active" data-level="3" title="Card Sharks">3 🦈</button>
+              <button type="button" class="diff-pill" data-level="4" title="Syndicate">4 🎩</button>
+              <button type="button" class="diff-pill" data-level="5" title="Grandmasters">5 👑</button>
+            </div>
+            <div id="diff-opponents-preview" style="font-size:0.67rem;color:#94a3b8;margin-top:0.35rem;text-align:center;">
+              Opponents: <strong style="color:#e2e8f0;">🐆 Slick Vance</strong> & <strong style="color:#e2e8f0;">🦅 Roxy Ace</strong>
+            </div>
+          </div>
+
+          <!-- Table Felt Selector -->
+          <div class="felt-section">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+              <span class="target-label" style="margin-bottom:0;">Table Felt</span>
+              <span id="felt-name-desc" style="font-size:0.7rem;color:var(--royal-gold);font-weight:700;">♠️ Midnight Emerald</span>
+            </div>
+            <div class="felt-pills" id="felt-pills">
+              <button type="button" class="felt-pill active" data-felt="emerald_velvet" title="Midnight Emerald">♠️</button>
+              <button type="button" class="felt-pill" data-felt="crimson_parlor" title="Crimson Parlor">♥️</button>
+              <button type="button" class="felt-pill" data-felt="royal_sapphire" title="Royal Sapphire">🔷</button>
+              <button type="button" class="felt-pill" data-felt="obsidian_lounge" title="Obsidian Velvet">💎</button>
+              <button type="button" class="felt-pill" data-felt="imperial_gold" title="Imperial Gold">👑</button>
+            </div>
+            <div id="felt-desc-preview" style="font-size:0.67rem;color:#94a3b8;margin-top:0.35rem;text-align:center;">
+              Monte Carlo emerald velvet baize
             </div>
           </div>
 
@@ -183,6 +219,8 @@
   <!-- Scripts -->
   <script src="js/utils.js"></script>
   <script src="js/audio.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/ai-player.js"></script>
   <script src="../../assets/fair-play.js" onerror="this.onerror=null;this.src='../assets/fair-play.js';"></script>
   <script src="js/progress.js"></script>
   <script src="js/mobile-shell.js"></script>
@@ -190,6 +228,97 @@
     document.addEventListener('DOMContentLoaded', () => {
       let selectedMode = 'classic';
       let selectedTarget = 500;
+      let selectedDifficulty = parseInt(localStorage.getItem('spades_difficulty'), 10) || 3;
+
+      const tiers = window.AIPlayer ? window.AIPlayer.DIFFICULTY_TIERS : null;
+
+      function updateDifficultyUI(level) {
+        selectedDifficulty = level;
+        localStorage.setItem('spades_difficulty', level);
+
+        const diffPills = document.querySelectorAll('.diff-pill');
+        diffPills.forEach(p => {
+          if (parseInt(p.dataset.level, 10) === level) {
+            p.classList.add('active');
+          } else {
+            p.classList.remove('active');
+          }
+        });
+
+        if (tiers && tiers[level]) {
+          const t = tiers[level];
+          const descEl = document.getElementById('diff-tier-desc');
+          if (descEl) descEl.textContent = `Lv. ${t.level} · ${t.name}`;
+          const oppPreview = document.getElementById('diff-opponents-preview');
+          if (oppPreview) {
+            oppPreview.innerHTML = `Opponents: <strong style="color:#e2e8f0;">${t.west.avatar} ${t.west.name}</strong> & <strong style="color:#e2e8f0;">${t.east.avatar} ${t.east.name}</strong>`;
+          }
+        }
+      }
+
+      // Initialize UI with saved difficulty
+      updateDifficultyUI(selectedDifficulty);
+
+      // Diff pill event listeners
+      const diffPills = document.querySelectorAll('.diff-pill');
+      diffPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const lvl = parseInt(pill.dataset.level, 10);
+          updateDifficultyUI(lvl);
+        });
+      });
+
+      // Table Felt Selection
+      const TABLE_THEMES = [
+        { id: 'emerald_velvet', name: 'Midnight Emerald', icon: '♠️', desc: 'Monte Carlo emerald velvet baize' },
+        { id: 'crimson_parlor', name: 'Crimson Parlor', icon: '♥️', desc: 'Ruby red high-roller velvet baize' },
+        { id: 'royal_sapphire', name: 'Royal Sapphire', icon: '🔷', desc: 'Monaco blue velvet celestial baize' },
+        { id: 'obsidian_lounge', name: 'Obsidian Velvet', icon: '💎', desc: 'Midnight charcoal teal glow baize' },
+        { id: 'imperial_gold', name: 'Imperial Gold', icon: '👑', desc: 'Gilded amber sovereign baize' }
+      ];
+
+      let selectedFelt = localStorage.getItem('spades_table') || 'emerald_velvet';
+      if (!TABLE_THEMES.some(t => t.id === selectedFelt)) {
+        selectedFelt = 'emerald_velvet';
+      }
+
+      function updateFeltUI(feltId) {
+        selectedFelt = feltId;
+        localStorage.setItem('spades_table', feltId);
+        if (window.Progress && window.Progress.getInventory) {
+          try {
+            const inv = window.Progress.getInventory();
+            inv.activeTable = feltId;
+            window.Progress.saveInventory(inv);
+          } catch (e) {}
+        }
+
+        const feltPills = document.querySelectorAll('.felt-pill');
+        feltPills.forEach(p => {
+          if (p.dataset.felt === feltId) {
+            p.classList.add('active');
+          } else {
+            p.classList.remove('active');
+          }
+        });
+
+        const matched = TABLE_THEMES.find(t => t.id === feltId);
+        if (matched) {
+          const nameEl = document.getElementById('felt-name-desc');
+          if (nameEl) nameEl.textContent = `${matched.icon} ${matched.name}`;
+          const descEl = document.getElementById('felt-desc-preview');
+          if (descEl) descEl.textContent = matched.desc;
+        }
+      }
+
+      updateFeltUI(selectedFelt);
+
+      const feltPills = document.querySelectorAll('.felt-pill');
+      feltPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          updateFeltUI(pill.dataset.felt);
+        });
+      });
 
       // Check active game continue
       const activeGame = window.Progress.getActiveGame();
@@ -197,7 +326,7 @@
       if (activeGame && activeGame.phase !== 'game_over') {
         continueBtn.style.display = 'block';
         continueBtn.addEventListener('click', () => {
-          window.location.href = `game.html?mode=${activeGame.isTwosWild ? 'twos_wild' : 'classic'}&target=${activeGame.targetScore}&continue=1`;
+          window.location.href = `game.html?mode=${activeGame.isTwosWild ? 'twos_wild' : 'classic'}&target=${activeGame.targetScore}&difficulty=${selectedDifficulty}&table=${selectedFelt}&continue=1`;
         });
       }
 
@@ -223,7 +352,7 @@
 
       // Start Game
       document.getElementById('start-game-btn').addEventListener('click', () => {
-        window.location.href = `game.html?mode=${selectedMode}&target=${selectedTarget}`;
+        window.location.href = `game.html?mode=${selectedMode}&target=${selectedTarget}&difficulty=${selectedDifficulty}&table=${selectedFelt}`;
       });
 
       // Modals

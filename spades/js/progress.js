@@ -23,10 +23,10 @@
   };
 
   const defaultInventory = {
-    coins: 250,
-    activeTable: 'emerald_velvet',
+    coins: 500,
+    activeTable: localStorage.getItem('spades_table') || 'emerald_velvet',
     activeDeck: 'classic_royale',
-    unlockedTables: ['emerald_velvet'],
+    unlockedTables: ['emerald_velvet', 'crimson_parlor', 'royal_sapphire', 'obsidian_lounge', 'imperial_gold'],
     unlockedDecks: ['classic_royale']
   };
 

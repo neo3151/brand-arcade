@@ -32,12 +32,23 @@
       this.bids = { south: null, west: null, north: null, east: null };
       this.tricksTaken = { south: 0, west: 0, north: 0, east: 0 };
       this.currentTrick = [];
+      this.completedTricks = [];
       this.lastTrick = null;
       this.spadesBroken = false;
       this.phase = 'idle'; // 'bidding', 'playing', 'round_over', 'game_over'
       this.turnPlayer = null;
       this.leadPlayer = null;
       this.roundSummary = null;
+    }
+
+    // Deal 52 cards: 13 to each player
+    dealCards() {
+      this.hands = { south: [], west: [], north: [], east: [] };
+      const deck = window.shuffleDeck(window.createDeck());
+      for (let i = 0; i < 52; i++) {
+        const player = this.players[i % 4];
+        this.hands[player].push(deck[i]);
+      }
     }
 
     // Start a fresh hand deal
@@ -49,11 +60,12 @@
       this.dealerIndex = (this.dealerIndex + 1) % 4;
       const dealer = this.players[this.dealerIndex];
 
-      // Deal 52 cards: 13 to each player
-      const deck = window.shuffleDeck(window.createDeck());
-      for (let i = 0; i < 52; i++) {
-        const player = this.players[i % 4];
-        this.hands[player].push(deck[i]);
+      // Misdeal rule: redeal while any hand has no spades (trump)
+      this.redealCount = 0;
+      this.dealCards();
+      while (this.redealCount < 50 && this.players.some(p => !this.hands[p].some(c => c.isTrump(this.isTwosWild)))) {
+        this.redealCount++;
+        this.dealCards();
       }
 
       // Sort all hands
@@ -189,6 +201,8 @@
       this.tricksTaken[winner]++;
 
       this.lastTrick = [...this.currentTrick];
+      if (!this.completedTricks) this.completedTricks = [];
+      this.completedTricks.push([...this.currentTrick]);
       this.currentTrick = [];
       this.leadPlayer = winner;
       this.turnPlayer = winner;
@@ -346,6 +360,7 @@
         bids: this.bids,
         tricksTaken: this.tricksTaken,
         currentTrick: this.currentTrick.map(t => ({ player: t.player, card: t.card.toJSON() })),
+        completedTricks: (this.completedTricks || []).map(trick => trick.map(t => ({ player: t.player, card: t.card.toJSON() }))),
         lastTrick: this.lastTrick ? this.lastTrick.map(t => ({ player: t.player, card: t.card.toJSON() })) : null,
         spadesBroken: this.spadesBroken,
         phase: this.phase,
@@ -392,6 +407,15 @@
           player: t.player,
           card: window.Card.fromJSON(t.card)
         }));
+      }
+
+      if (Array.isArray(data.completedTricks)) {
+        engine.completedTricks = data.completedTricks.map(trick => trick.map(t => ({
+          player: t.player,
+          card: window.Card.fromJSON(t.card)
+        })));
+      } else {
+        engine.completedTricks = [];
       }
 
       return engine;

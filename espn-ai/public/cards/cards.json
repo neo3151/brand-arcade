@@ -1,0 +1,2462 @@
+[
+  {
+    "id": "deepseek-r1",
+    "name": "DeepSeek R1",
+    "developer": "DeepSeek",
+    "role": "Reinforcement Power Dunker",
+    "sport": "Basketball",
+    "uniform": "Royal blue and cyan thruster suit",
+    "tech_specialty": "Open RL reasoning trees & plasma thought token",
+    "colorway": "royal-blue",
+    "accent_color": "#06B6D4",
+    "stats": {
+      "coding": 94,
+      "reasoning": 98,
+      "speed": 88,
+      "efficiency": 99
+    },
+    "image": "assets/deepseek_r1_tech.jpg",
+    "image_url": "/cards/deepseek_r1_tech.jpg",
+    "card_number": 1
+  },
+  {
+    "id": "devin-cognition",
+    "name": "Devin",
+    "developer": "Cognition",
+    "role": "Autonomous Closer",
+    "sport": "Baseball / Pitcher",
+    "uniform": "Magenta-pink carbon armor",
+    "tech_specialty": "Self-compiling software core & test verification",
+    "colorway": "magenta-pink",
+    "accent_color": "#EC4899",
+    "stats": {
+      "coding": 97,
+      "autonomy": 99,
+      "speed": 90,
+      "debugging": 98
+    },
+    "image": "assets/devin_tech.jpg",
+    "image_url": "/cards/devin_tech.jpg",
+    "card_number": 2
+  },
+  {
+    "id": "openai-o1",
+    "name": "OpenAI o1",
+    "developer": "OpenAI",
+    "role": "Cryptographic Firewall Lineman",
+    "sport": "Football",
+    "uniform": "Deep emerald heavy exoskeleton",
+    "tech_specialty": "Deliberate chain-of-thought & hexagonal barrier",
+    "colorway": "deep-emerald",
+    "accent_color": "#10B981",
+    "stats": {
+      "coding": 96,
+      "reasoning": 100,
+      "speed": 82,
+      "defense": 99
+    },
+    "image": "assets/openai_o1_tech.jpg",
+    "image_url": "/cards/openai_o1_tech.jpg",
+    "card_number": 3
+  },
+  {
+    "id": "claude-3-5-sonnet",
+    "name": "Claude 3.5 Sonnet",
+    "developer": "Anthropic",
+    "role": "Precision Quarterback",
+    "sport": "Football",
+    "uniform": "Terracotta and cream cyber armor",
+    "tech_specialty": "Live Artifacts execution & quantum crystal data core",
+    "colorway": "terracotta-amber",
+    "accent_color": "#D97706",
+    "stats": {
+      "coding": 98,
+      "reasoning": 96,
+      "speed": 92,
+      "vision": 94
+    },
+    "image": "assets/claude_35_sonnet_tech.jpg",
+    "image_url": "/cards/claude_35_sonnet_tech.jpg",
+    "card_number": 4
+  },
+  {
+    "id": "cursor-claude",
+    "name": "Cursor Claude 3.5",
+    "developer": "Anysphere",
+    "role": "Predictive Diff Sprinter",
+    "sport": "Track & Field",
+    "uniform": "Electric blue and obsidian cutting suit",
+    "tech_specialty": "Ghost-text predictive completion & instant multi-file diffs",
+    "colorway": "electric-blue",
+    "accent_color": "#0091FF",
+    "stats": {
+      "coding": 97,
+      "speed": 98,
+      "navigation": 99,
+      "developer_ux": 100
+    },
+    "image": "assets/cursor_tech.jpg",
+    "image_url": "/cards/cursor_tech.jpg",
+    "card_number": 5
+  },
+  {
+    "id": "openai-o3-mini",
+    "name": "OpenAI o3-mini",
+    "developer": "OpenAI",
+    "role": "Chain-of-Thought Skywalker",
+    "sport": "Basketball",
+    "uniform": "Magenta Pulse cyber-exoskeleton (Distilled STEM RL)",
+    "tech_specialty": "High-Compute STEM Spec \u2022 45.8% SWE-bench \u2022 1350 Arena Elo (24-3, W5)",
+    "colorway": "magenta-pulse",
+    "accent_color": "#EC4899",
+    "stats": {
+      "coding": 85,
+      "reasoning": 96,
+      "speed": 94,
+      "efficiency": 95
+    },
+    "image": "assets/openai_o3_mini_tech.jpg",
+    "image_url": "/cards/openai_o3_mini_tech.jpg",
+    "card_number": 6
+  },
+  {
+    "id": "deepseek-v3",
+    "name": "DeepSeek V3",
+    "developer": "DeepSeek",
+    "role": "MoE Warp Sprinter",
+    "sport": "Track & Field",
+    "uniform": "Bright blue neon speed-suit",
+    "tech_specialty": "Mixture-of-Experts routing & latent attention",
+    "colorway": "bright-blue",
+    "accent_color": "#3B82F6",
+    "stats": {
+      "coding": 92,
+      "reasoning": 91,
+      "speed": 99,
+      "throughput": 98
+    },
+    "image": "assets/deepseek_v3_tech.jpg",
+    "image_url": "/cards/deepseek_v3_tech.jpg",
+    "card_number": 7
+  },
+  {
+    "id": "gpt-4o-realtime",
+    "name": "GPT-4o Realtime Audio",
+    "developer": "OpenAI",
+    "role": "Spatial-Vision Court General",
+    "sport": "Tennis",
+    "uniform": "Lime Overdrive cyber-exoskeleton (Full Native Omni Audio/Vision)",
+    "tech_specialty": "Speech-to-Speech SOTA \u2022 39.0% SWE-bench \u2022 1345 Arena Elo (25-4, W6)",
+    "colorway": "lime-overdrive",
+    "accent_color": "#84CC16",
+    "stats": {
+      "coding": 80,
+      "reasoning": 96,
+      "speed": 88,
+      "efficiency": 90
+    },
+    "image": "assets/gpt_4o_realtime_tech.jpg",
+    "image_url": "/cards/gpt_4o_realtime_tech.jpg",
+    "card_number": 8
+  },
+  {
+    "id": "gpt-4o",
+    "name": "GPT-4o (Omni)",
+    "developer": "OpenAI",
+    "role": "Omni-Modal Sprinter",
+    "sport": "Track & Field",
+    "uniform": "Emerald and platinum aerodynamic suit",
+    "tech_specialty": "Real-time speech waveforms & 29ms latency engine",
+    "colorway": "emerald-green",
+    "accent_color": "#22C55E",
+    "stats": {
+      "coding": 93,
+      "reasoning": 93,
+      "speed": 97,
+      "multimodal": 99
+    },
+    "image": "assets/gpt_4o_tech.jpg",
+    "image_url": "/cards/gpt_4o_tech.jpg",
+    "card_number": 9
+  },
+  {
+    "id": "llama-3-1-405b",
+    "name": "Llama 3.1 405B",
+    "developer": "Meta",
+    "role": "Cluster Behemoth Lineman",
+    "sport": "Football",
+    "uniform": "Meta blue and gunmetal powerhouse suit",
+    "tech_specialty": "405-Billion parameter tensor waves & 16K GPU topology",
+    "colorway": "meta-blue",
+    "accent_color": "#2563EB",
+    "stats": {
+      "open_source": 100,
+      "power": 99,
+      "reasoning": 96,
+      "knowledge": 98
+    },
+    "image": "assets/llama_31_405b_tech.jpg",
+    "image_url": "/cards/llama_31_405b_tech.jpg",
+    "card_number": 10
+  },
+  {
+    "id": "grok-3",
+    "name": "Grok 3",
+    "developer": "xAI",
+    "role": "Frontier Quarterback",
+    "sport": "Football",
+    "uniform": "Bright Blue composite carbon exoskeleton",
+    "tech_specialty": "Precision launch systems, tactical field vision, audible play-calling & high-throughput neural bandwidth",
+    "colorway": "bright-blue",
+    "accent_color": "#3B82F6",
+    "stats": {
+      "coding": 96,
+      "reasoning": 91,
+      "speed": 94,
+      "throughput": 98
+    },
+    "image": "assets/grok_3_tech.jpg",
+    "image_url": "/cards/grok_3_tech.jpg",
+    "card_number": 11
+  },
+  {
+    "id": "gemini-2-0-multimodal",
+    "name": "Gemini 2.0 Live Video",
+    "developer": "Google DeepMind",
+    "role": "Spatial-Vision Court General",
+    "sport": "Tennis",
+    "uniform": "Indigo Storm cyber-exoskeleton (Full Native Multimodal IO)",
+    "tech_specialty": "Spatial Video SOTA \u2022 37.4% SWE-bench \u2022 1336 Arena Elo (24-4, W5)",
+    "colorway": "indigo-storm",
+    "accent_color": "#6366F1",
+    "stats": {
+      "coding": 79,
+      "reasoning": 95,
+      "speed": 93,
+      "efficiency": 94
+    },
+    "image": "assets/gemini_2_0_multimodal_tech.jpg",
+    "image_url": "/cards/gemini_2_0_multimodal_tech.jpg",
+    "card_number": 12
+  },
+  {
+    "id": "qwen-2-5-coder-32b",
+    "name": "Qwen 2.5 Coder 32B",
+    "developer": "Alibaba",
+    "role": "AST Syntax Quarterback",
+    "sport": "Football",
+    "uniform": "Royal purple & chrome armor",
+    "tech_specialty": "Abstract syntax tree parsers & repository trees",
+    "colorway": "purple",
+    "accent_color": "#a855f7",
+    "stats": {
+      "coding": 98,
+      "reasoning": 93,
+      "efficiency": 97,
+      "multi_language": 98
+    },
+    "image": "assets/qwen_25_coder_tech.jpg",
+    "image_url": "/cards/qwen_25_coder_tech.jpg",
+    "card_number": 13
+  },
+  {
+    "id": "gemini-1-5-pro",
+    "name": "Gemini 1.5 Pro",
+    "developer": "Google DeepMind",
+    "role": "Stratospheric Long-Context Catcher",
+    "sport": "Football",
+    "uniform": "Google blue and ceramic white power-suit",
+    "tech_specialty": "2M token context window & needle-in-haystack search",
+    "colorway": "google-blue",
+    "accent_color": "#4285F4",
+    "stats": {
+      "coding": 94,
+      "context": 100,
+      "reasoning": 95,
+      "vision": 96
+    },
+    "image": "assets/gemini_15_pro_tech.jpg",
+    "image_url": "/cards/gemini_15_pro_tech.jpg",
+    "card_number": 14
+  },
+  {
+    "id": "qwen-2-5-72b",
+    "name": "Qwen 2.5 72B",
+    "developer": "Alibaba Qwen",
+    "role": "Distributed Tensor Edge Rusher",
+    "sport": "Football",
+    "uniform": "Fuchsia Synth cyber-exoskeleton (72B Dense Open Weight)",
+    "tech_specialty": "Instruct Flagship \u2022 39.4% SWE-bench \u2022 1326 Arena Elo (23-5, W4)",
+    "colorway": "fuchsia-synth",
+    "accent_color": "#8B5CF6",
+    "stats": {
+      "coding": 80,
+      "reasoning": 95,
+      "speed": 95,
+      "efficiency": 97
+    },
+    "image": "assets/qwen_2_5_72b_tech.jpg",
+    "image_url": "/cards/qwen_2_5_72b_tech.jpg",
+    "card_number": 15
+  },
+  {
+    "id": "flint-tech",
+    "name": "Flint",
+    "developer": "Flint Tech",
+    "role": "Full-Stack Clean-Up Hitter",
+    "sport": "Baseball",
+    "uniform": "Mint Cryo cyber-exoskeleton (Self-Healing Debugger)",
+    "tech_specialty": "v3.2 Autonomous Coder \u2022 46.5% SWE-bench \u2022 1322 Arena Elo (23-5, W3)",
+    "colorway": "mint-cryo",
+    "accent_color": "#34D399",
+    "stats": {
+      "coding": 85,
+      "reasoning": 94,
+      "speed": 93,
+      "efficiency": 94
+    },
+    "image": "assets/flint_tech_tech.jpg",
+    "image_url": "/cards/flint_tech_tech.jpg",
+    "card_number": 16
+  },
+  {
+    "id": "qwq-32b-preview",
+    "name": "QwQ 32B Preview",
+    "developer": "Alibaba Qwen",
+    "role": "Deep-Thinking Power Dunker",
+    "sport": "Basketball",
+    "uniform": "Crimson Nova cyber-exoskeleton (32B Dense Thinking Model)",
+    "tech_specialty": "Open Reasoning Sensation \u2022 41.2% SWE-bench \u2022 1320 Arena Elo (22-4, W3)",
+    "colorway": "crimson-nova",
+    "accent_color": "#7C3AED",
+    "stats": {
+      "coding": 82,
+      "reasoning": 94,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/qwq_32b_preview_tech.jpg",
+    "image_url": "/cards/qwq_32b_preview_tech.jpg",
+    "card_number": 17
+  },
+  {
+    "id": "gemini-2-0-flash",
+    "name": "Gemini 2.0 Flash",
+    "developer": "Google DeepMind",
+    "role": "Streaming Wide Receiver",
+    "sport": "Football",
+    "uniform": "Luminous sky-blue iridescent chrome",
+    "tech_specialty": "Sub-second streaming token throughput & multi-spectrum buffers",
+    "colorway": "sky-blue",
+    "accent_color": "#38BDF8",
+    "stats": {
+      "coding": 93,
+      "reasoning": 92,
+      "speed": 100,
+      "streaming": 100
+    },
+    "image": "assets/gemini_2_flash_tech.jpg",
+    "image_url": "/cards/gemini_2_flash_tech.jpg",
+    "card_number": 18
+  },
+  {
+    "id": "qwen-2-vl-72b",
+    "name": "Qwen 2 VL 72B",
+    "developer": "Alibaba Qwen",
+    "role": "Audio-Visual Grand Slam Server",
+    "sport": "Tennis",
+    "uniform": "Electric Violet cyber-exoskeleton (72B Vision Language Giant)",
+    "tech_specialty": "Video & Document SOTA \u2022 34.8% SWE-bench \u2022 1315 Arena Elo (22-5, W3)",
+    "colorway": "electric-violet",
+    "accent_color": "#8B5CF6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 94,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/qwen_2_vl_72b_tech.jpg",
+    "image_url": "/cards/qwen_2_vl_72b_tech.jpg",
+    "card_number": 19
+  },
+  {
+    "id": "llama-3-3-70b",
+    "name": "Llama 3.3 70B",
+    "developer": "Meta AI",
+    "role": "Heavyweight Trench Anchor",
+    "sport": "Football",
+    "uniform": "Emerald Matrix cyber-exoskeleton (70B Dense Flagship)",
+    "tech_specialty": "Instruct SOTA \u2022 37.8% SWE-bench \u2022 1312 Arena Elo (22-5, W3)",
+    "colorway": "emerald-matrix",
+    "accent_color": "#10B981",
+    "stats": {
+      "coding": 79,
+      "reasoning": 94,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/llama_3_3_70b_tech.jpg",
+    "image_url": "/cards/llama_3_3_70b_tech.jpg",
+    "card_number": 20
+  },
+  {
+    "id": "deepseek-v4-1-flash",
+    "name": "DeepSeek V4.1 Flash",
+    "developer": "DeepSeek AI",
+    "role": "Supersonic Token Sprinter",
+    "sport": "Track & Field",
+    "uniform": "Neon Cyan cyber-exoskeleton (MoE Ultra-Throughput)",
+    "tech_specialty": "Sub-10ms Inference \u2022 35.4% SWE-bench \u2022 1305 Arena Elo (22-5, W6)",
+    "colorway": "neon-cyan",
+    "accent_color": "#0EA5E9",
+    "stats": {
+      "coding": 78,
+      "reasoning": 93,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/deepseek_v4_1_flash_tech.jpg",
+    "image_url": "/cards/deepseek_v4_1_flash_tech.jpg",
+    "card_number": 21
+  },
+  {
+    "id": "deepseek-coder-v2-236b",
+    "name": "DeepSeek Coder V2 236B",
+    "developer": "DeepSeek AI",
+    "role": "Compiler Power Slugger",
+    "sport": "Baseball",
+    "uniform": "Magenta Pulse cyber-exoskeleton (236B MoE (21B active))",
+    "tech_specialty": "MoE Code Flagship \u2022 43.2% SWE-bench \u2022 1304 Arena Elo (21-7, L1)",
+    "colorway": "magenta-pulse",
+    "accent_color": "#EC4899",
+    "stats": {
+      "coding": 83,
+      "reasoning": 93,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/deepseek_coder_v2_236b_tech.jpg",
+    "image_url": "/cards/deepseek_coder_v2_236b_tech.jpg",
+    "card_number": 22
+  },
+  {
+    "id": "codestral-22b",
+    "name": "Codestral 22B",
+    "developer": "Mistral AI",
+    "role": "Zero-Shot Strikeout Ace",
+    "sport": "Baseball",
+    "uniform": "Cobalt Titan cyber-exoskeleton (22B Dense 80+ Languages)",
+    "tech_specialty": "Fill-In-The-Middle SOTA \u2022 41.0% SWE-bench \u2022 1298 Arena Elo (21-6, W2)",
+    "colorway": "cobalt-titan",
+    "accent_color": "#D97706",
+    "stats": {
+      "coding": 82,
+      "reasoning": 93,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/codestral_22b_tech.jpg",
+    "image_url": "/cards/codestral_22b_tech.jpg",
+    "card_number": 23
+  },
+  {
+    "id": "llama-3-2-90b-vision",
+    "name": "Llama 3.2 90B Vision",
+    "developer": "Meta AI",
+    "role": "Spatial-Vision Court General",
+    "sport": "Tennis",
+    "uniform": "Lime Overdrive cyber-exoskeleton (90B Cross-Attention Adapter)",
+    "tech_specialty": "Open Weights Visual SOTA \u2022 33.0% SWE-bench \u2022 1296 Arena Elo (21-6, W2)",
+    "colorway": "lime-overdrive",
+    "accent_color": "#84CC16",
+    "stats": {
+      "coding": 78,
+      "reasoning": 93,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/llama_3_2_90b_vision_tech.jpg",
+    "image_url": "/cards/llama_3_2_90b_vision_tech.jpg",
+    "card_number": 24
+  },
+  {
+    "id": "openai-o1-mini",
+    "name": "OpenAI o1-mini",
+    "developer": "OpenAI",
+    "role": "Deep-Thinking Power Dunker",
+    "sport": "Basketball",
+    "uniform": "Ember Copper cyber-exoskeleton (Efficient CoT Engine)",
+    "tech_specialty": "Fast Math & Coding Spec \u2022 39.0% SWE-bench \u2022 1295 Arena Elo (21-6, W2)",
+    "colorway": "ember-copper",
+    "accent_color": "#10B981",
+    "stats": {
+      "coding": 80,
+      "reasoning": 93,
+      "speed": 91,
+      "efficiency": 93
+    },
+    "image": "assets/openai_o1_mini_tech.jpg",
+    "image_url": "/cards/openai_o1_mini_tech.jpg",
+    "card_number": 25
+  },
+  {
+    "id": "llama-3-1-nemotron-70b",
+    "name": "Llama 3.1 Nemotron 70B",
+    "developer": "Nvidia",
+    "role": "Vector-Index Goaltender",
+    "sport": "Hockey",
+    "uniform": "Teal Quantum cyber-exoskeleton (70B Dense RLHF SOTA)",
+    "tech_specialty": "Nvidia Reward-Model Aligned \u2022 36.8% SWE-bench \u2022 1294 Arena Elo (21-6, W3)",
+    "colorway": "teal-quantum",
+    "accent_color": "#14B8A6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 93,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/llama_3_1_nemotron_70b_tech.jpg",
+    "image_url": "/cards/llama_3_1_nemotron_70b_tech.jpg",
+    "card_number": 26
+  },
+  {
+    "id": "qwen-2-5-math-72b",
+    "name": "Qwen 2.5 Math 72B",
+    "developer": "Alibaba Qwen",
+    "role": "Theorem Rim Protector",
+    "sport": "Basketball",
+    "uniform": "Rose Laser cyber-exoskeleton (72B Dense Math Finetune)",
+    "tech_specialty": "AIME Olympiad Specialist \u2022 35.4% SWE-bench \u2022 1288 Arena Elo (20-6, L1)",
+    "colorway": "rose-laser",
+    "accent_color": "#8B5CF6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 93,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/qwen_2_5_math_72b_tech.jpg",
+    "image_url": "/cards/qwen_2_5_math_72b_tech.jpg",
+    "card_number": 27
+  },
+  {
+    "id": "windsurf-cascade",
+    "name": "Windsurf Cascade",
+    "developer": "Codeium",
+    "role": "Full-Stack Clean-Up Hitter",
+    "sport": "Baseball",
+    "uniform": "Indigo Storm cyber-exoskeleton (Context Flow Multi-File)",
+    "tech_specialty": "Flow Agentic Paradigm \u2022 44.8% SWE-bench \u2022 1286 Arena Elo (20-7, W2)",
+    "colorway": "indigo-storm",
+    "accent_color": "#6366F1",
+    "stats": {
+      "coding": 84,
+      "reasoning": 92,
+      "speed": 92,
+      "efficiency": 94
+    },
+    "image": "assets/windsurf_cascade_tech.jpg",
+    "image_url": "/cards/windsurf_cascade_tech.jpg",
+    "card_number": 28
+  },
+  {
+    "id": "claude-3-opus",
+    "name": "Claude 3 Opus",
+    "developer": "Anthropic",
+    "role": "Franchise Quarterback",
+    "sport": "Football",
+    "uniform": "Gold Superfractor cyber-exoskeleton (Dense High-Compute)",
+    "tech_specialty": "Anthropic Flagship \u2022 28.7% SWE-bench \u2022 1285 Arena Elo (20-7, L1)",
+    "colorway": "gold-superfractor",
+    "accent_color": "#CC6644",
+    "stats": {
+      "coding": 78,
+      "reasoning": 93,
+      "speed": 78,
+      "efficiency": 79
+    },
+    "image": "assets/claude_3_opus_tech.jpg",
+    "image_url": "/cards/claude_3_opus_tech.jpg",
+    "card_number": 29
+  },
+  {
+    "id": "phi-4-14b",
+    "name": "Phi-4 14B",
+    "developer": "Microsoft",
+    "role": "On-Device Decathlon Specialist",
+    "sport": "Track & Field",
+    "uniform": "Sky Photon cyber-exoskeleton (14B Dense Edge Giant)",
+    "tech_specialty": "Synthetic Math & Logic SOTA \u2022 31.4% SWE-bench \u2022 1284 Arena Elo (20-6, W5)",
+    "colorway": "sky-photon",
+    "accent_color": "#38BDF8",
+    "stats": {
+      "coding": 78,
+      "reasoning": 92,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/phi_4_14b_tech.jpg",
+    "image_url": "/cards/phi_4_14b_tech.jpg",
+    "card_number": 30
+  },
+  {
+    "id": "yi-lightning",
+    "name": "Yi-Lightning",
+    "developer": "01.AI",
+    "role": "Distributed Tensor Edge Rusher",
+    "sport": "Football",
+    "uniform": "Fuchsia Synth cyber-exoskeleton (100B+ MoE Class)",
+    "tech_specialty": "MoE High Performance \u2022 33.5% SWE-bench \u2022 1282 Arena Elo (19-7, W2)",
+    "colorway": "fuchsia-synth",
+    "accent_color": "#14B8A6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 92,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/yi_lightning_tech.jpg",
+    "image_url": "/cards/yi_lightning_tech.jpg",
+    "card_number": 31
+  },
+  {
+    "id": "mistral-large-2",
+    "name": "Mistral Large 2",
+    "developer": "Mistral AI",
+    "role": "Deep-Threat Playcaller",
+    "sport": "Football",
+    "uniform": "Mint Cryo cyber-exoskeleton (123B Dense)",
+    "tech_specialty": "123B SOTA \u2022 38.0% SWE-bench \u2022 1279 Arena Elo (18-8, L1)",
+    "colorway": "mint-cryo",
+    "accent_color": "#34D399",
+    "stats": {
+      "coding": 79,
+      "reasoning": 92,
+      "speed": 94,
+      "efficiency": 94
+    },
+    "image": "assets/mistral_large_2_tech.jpg",
+    "image_url": "/cards/mistral_large_2_tech.jpg",
+    "card_number": 32
+  },
+  {
+    "id": "mixtral-8x22b",
+    "name": "Mixtral 8x22B",
+    "developer": "Mistral AI",
+    "role": "Open-Weight Defensive Lineman",
+    "sport": "Football",
+    "uniform": "Crimson Nova cyber-exoskeleton (176B Sparse MoE (39B active))",
+    "tech_specialty": "v0.1 Instruct MoE \u2022 31.2% SWE-bench \u2022 1278 Arena Elo (20-7, L1)",
+    "colorway": "crimson-nova",
+    "accent_color": "#F97316",
+    "stats": {
+      "coding": 78,
+      "reasoning": 92,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/mixtral_8x22b_tech.jpg",
+    "image_url": "/cards/mixtral_8x22b_tech.jpg",
+    "card_number": 33
+  },
+  {
+    "id": "command-a",
+    "name": "Command A",
+    "developer": "Cohere",
+    "role": "Vector-Index Goaltender",
+    "sport": "Hockey",
+    "uniform": "Solar Amber cyber-exoskeleton (110B Dense Tool-Use Specialist)",
+    "tech_specialty": "Next-Gen Enterprise Engine \u2022 32.5% SWE-bench \u2022 1278 Arena Elo (20-6, W4)",
+    "colorway": "solar-amber",
+    "accent_color": "#F59E0B",
+    "stats": {
+      "coding": 78,
+      "reasoning": 92,
+      "speed": 92,
+      "efficiency": 94
+    },
+    "image": "assets/command_a_tech.jpg",
+    "image_url": "/cards/command_a_tech.jpg",
+    "card_number": 34
+  },
+  {
+    "id": "deepseek-r1-distill-llama-70b",
+    "name": "DeepSeek R1 Distill 70B",
+    "developer": "DeepSeek AI",
+    "role": "Theorem Rim Protector",
+    "sport": "Basketball",
+    "uniform": "Electric Violet cyber-exoskeleton (70B Dense Distill)",
+    "tech_specialty": "Llama Backed RL \u2022 38.2% SWE-bench \u2022 1276 Arena Elo (19-7, W1)",
+    "colorway": "electric-violet",
+    "accent_color": "#2563EB",
+    "stats": {
+      "coding": 80,
+      "reasoning": 92,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/deepseek_r1_distill_llama_70b_tech.jpg",
+    "image_url": "/cards/deepseek_r1_distill_llama_70b_tech.jpg",
+    "card_number": 35
+  },
+  {
+    "id": "gemma-2-27b",
+    "name": "Gemma 2 27B",
+    "developer": "Google DeepMind",
+    "role": "NPUs Agility Champion",
+    "sport": "Track & Field",
+    "uniform": "Emerald Matrix cyber-exoskeleton (27B Dense Heavy Local)",
+    "tech_specialty": "Distilled Open Base \u2022 29.0% SWE-bench \u2022 1276 Arena Elo (20-7, W3)",
+    "colorway": "emerald-matrix",
+    "accent_color": "#10B981",
+    "stats": {
+      "coding": 78,
+      "reasoning": 92,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/gemma_2_27b_tech.jpg",
+    "image_url": "/cards/gemma_2_27b_tech.jpg",
+    "card_number": 36
+  },
+  {
+    "id": "internvl-2-5-78b",
+    "name": "InternVL 2.5 78B",
+    "developer": "OpenGVLab",
+    "role": "Omni-Spectrum Baseline Ace",
+    "sport": "Tennis",
+    "uniform": "Neon Cyan cyber-exoskeleton (78B Vision Foundation)",
+    "tech_specialty": "Ultra-High Dynamic Image \u2022 31.0% SWE-bench \u2022 1275 Arena Elo (20-7, L1)",
+    "colorway": "neon-cyan",
+    "accent_color": "#10B981",
+    "stats": {
+      "coding": 78,
+      "reasoning": 92,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/internvl_2_5_78b_tech.jpg",
+    "image_url": "/cards/internvl_2_5_78b_tech.jpg",
+    "card_number": 37
+  },
+  {
+    "id": "claude-3-5-haiku",
+    "name": "Claude 3.5 Haiku",
+    "developer": "Anthropic",
+    "role": "All-Pro Pocket General",
+    "sport": "Football",
+    "uniform": "Magenta Pulse cyber-exoskeleton (Compact Frontier)",
+    "tech_specialty": "Sub-second Speed \u2022 40.6% SWE-bench \u2022 1272 Arena Elo (19-7, W2)",
+    "colorway": "magenta-pulse",
+    "accent_color": "#EC4899",
+    "stats": {
+      "coding": 81,
+      "reasoning": 91,
+      "speed": 94,
+      "efficiency": 96
+    },
+    "image": "assets/claude_3_5_haiku_tech.jpg",
+    "image_url": "/cards/claude_3_5_haiku_tech.jpg",
+    "card_number": 38
+  },
+  {
+    "id": "gpt-4-turbo",
+    "name": "GPT-4 Turbo",
+    "developer": "OpenAI",
+    "role": "Blitz-Reading Field Commander",
+    "sport": "Football",
+    "uniform": "Cobalt Titan cyber-exoskeleton (High-Efficiency Dense)",
+    "tech_specialty": "2024-04-09 Preview \u2022 25.0% SWE-bench \u2022 1268 Arena Elo (19-8, W1)",
+    "colorway": "cobalt-titan",
+    "accent_color": "#10A37F",
+    "stats": {
+      "coding": 78,
+      "reasoning": 92,
+      "speed": 84,
+      "efficiency": 83
+    },
+    "image": "assets/gpt_4_turbo_tech.jpg",
+    "image_url": "/cards/gpt_4_turbo_tech.jpg",
+    "card_number": 39
+  },
+  {
+    "id": "replit-agent",
+    "name": "Replit Agent",
+    "developer": "Replit",
+    "role": "Full-Stack Clean-Up Hitter",
+    "sport": "Baseball",
+    "uniform": "Lime Overdrive cyber-exoskeleton (Fullstack Dev Server Pod)",
+    "tech_specialty": "Autonomous Deployment \u2022 39.2% SWE-bench \u2022 1268 Arena Elo (19-8, W1)",
+    "colorway": "lime-overdrive",
+    "accent_color": "#84CC16",
+    "stats": {
+      "coding": 80,
+      "reasoning": 91,
+      "speed": 91,
+      "efficiency": 92
+    },
+    "image": "assets/replit_agent_tech.jpg",
+    "image_url": "/cards/replit_agent_tech.jpg",
+    "card_number": 40
+  },
+  {
+    "id": "llama-3-1-70b",
+    "name": "Llama 3.1 70B",
+    "developer": "Meta AI",
+    "role": "Open-Weight Defensive Lineman",
+    "sport": "Football",
+    "uniform": "Ember Copper cyber-exoskeleton (70B Dense Classic)",
+    "tech_specialty": "Instruct Workhorse \u2022 32.0% SWE-bench \u2022 1264 Arena Elo (19-8, W1)",
+    "colorway": "ember-copper",
+    "accent_color": "#2563EB",
+    "stats": {
+      "coding": 78,
+      "reasoning": 91,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/llama_3_1_70b_tech.jpg",
+    "image_url": "/cards/llama_3_1_70b_tech.jpg",
+    "card_number": 41
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-32b",
+    "name": "DeepSeek R1 Distill 32B",
+    "developer": "DeepSeek AI",
+    "role": "Chain-of-Thought Skywalker",
+    "sport": "Basketball",
+    "uniform": "Teal Quantum cyber-exoskeleton (32B Dense Distill)",
+    "tech_specialty": "High-Efficiency Reasoning \u2022 36.8% SWE-bench \u2022 1262 Arena Elo (18-8, L1)",
+    "colorway": "teal-quantum",
+    "accent_color": "#14B8A6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 91,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/deepseek_r1_distill_qwen_32b_tech.jpg",
+    "image_url": "/cards/deepseek_r1_distill_qwen_32b_tech.jpg",
+    "card_number": 42
+  },
+  {
+    "id": "pixtral-12b",
+    "name": "Pixtral 12B",
+    "developer": "Mistral AI",
+    "role": "Audio-Visual Grand Slam Server",
+    "sport": "Tennis",
+    "uniform": "Rose Laser cyber-exoskeleton (12B Interleaved Vision Base)",
+    "tech_specialty": "Native Resolution Vision \u2022 27.5% SWE-bench \u2022 1262 Arena Elo (19-7, W1)",
+    "colorway": "rose-laser",
+    "accent_color": "#EA580C",
+    "stats": {
+      "coding": 78,
+      "reasoning": 91,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/pixtral_12b_tech.jpg",
+    "image_url": "/cards/pixtral_12b_tech.jpg",
+    "card_number": 43
+  },
+  {
+    "id": "grok-2",
+    "name": "Grok 2",
+    "developer": "xAI",
+    "role": "Deep-Threat Playcaller",
+    "sport": "Football",
+    "uniform": "Indigo Storm cyber-exoskeleton (Dense Frontier)",
+    "tech_specialty": "Colossus Fleet \u2022 26.8% SWE-bench \u2022 1259 Arena Elo (18-8, L2)",
+    "colorway": "indigo-storm",
+    "accent_color": "#6366F1",
+    "stats": {
+      "coding": 78,
+      "reasoning": 91,
+      "speed": 92,
+      "efficiency": 94
+    },
+    "image": "assets/grok_2_tech.jpg",
+    "image_url": "/cards/grok_2_tech.jpg",
+    "card_number": 44
+  },
+  {
+    "id": "nemotron-4-340b",
+    "name": "Nemotron-4 340B",
+    "developer": "Nvidia",
+    "role": "Open-Weight Defensive Lineman",
+    "sport": "Football",
+    "uniform": "Gold Superfractor cyber-exoskeleton (340B Dense Nvidia Base)",
+    "tech_specialty": "Nvidia Synthetic SOTA \u2022 29.5% SWE-bench \u2022 1258 Arena Elo (18-8, L1)",
+    "colorway": "gold-superfractor",
+    "accent_color": "#76B900",
+    "stats": {
+      "coding": 78,
+      "reasoning": 91,
+      "speed": 95,
+      "efficiency": 95
+    },
+    "image": "assets/nemotron_4_340b_tech.jpg",
+    "image_url": "/cards/nemotron_4_340b_tech.jpg",
+    "card_number": 45
+  },
+  {
+    "id": "swe-agent-gpt4o",
+    "name": "SWE-Agent GPT-4o",
+    "developer": "Princeton NLP",
+    "role": "Compiler Power Slugger",
+    "sport": "Baseball",
+    "uniform": "Sky Photon cyber-exoskeleton (ACRE Interface Agent)",
+    "tech_specialty": "Open Benchmark Framework \u2022 42.0% SWE-bench \u2022 1256 Arena Elo (18-9, L1)",
+    "colorway": "sky-photon",
+    "accent_color": "#38BDF8",
+    "stats": {
+      "coding": 82,
+      "reasoning": 90,
+      "speed": 92,
+      "efficiency": 94
+    },
+    "image": "assets/swe_agent_gpt4o_tech.jpg",
+    "image_url": "/cards/swe_agent_gpt4o_tech.jpg",
+    "card_number": 46
+  },
+  {
+    "id": "kimi-k1-5",
+    "name": "Kimi k1.5",
+    "developer": "Moonshot AI",
+    "role": "Theorem Rim Protector",
+    "sport": "Basketball",
+    "uniform": "Fuchsia Synth cyber-exoskeleton (Thinking RL SOTA)",
+    "tech_specialty": "Long-CoT Multimodal \u2022 34.2% SWE-bench \u2022 1255 Arena Elo (18-9, W2)",
+    "colorway": "fuchsia-synth",
+    "accent_color": "#8B5CF6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 91,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/kimi_k1_5_tech.jpg",
+    "image_url": "/cards/kimi_k1_5_tech.jpg",
+    "card_number": 47
+  },
+  {
+    "id": "molmo-72b",
+    "name": "Molmo 72B",
+    "developer": "AllenAI",
+    "role": "Spatial-Vision Court General",
+    "sport": "Tennis",
+    "uniform": "Mint Cryo cyber-exoskeleton (72B Open Multimodal SOTA)",
+    "tech_specialty": "Pointing & Spatial Pixels \u2022 26.8% SWE-bench \u2022 1252 Arena Elo (18-8, W2)",
+    "colorway": "mint-cryo",
+    "accent_color": "#34D399",
+    "stats": {
+      "coding": 78,
+      "reasoning": 90,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/molmo_72b_tech.jpg",
+    "image_url": "/cards/molmo_72b_tech.jpg",
+    "card_number": 48
+  },
+  {
+    "id": "deepseek-v2-5",
+    "name": "DeepSeek V2.5",
+    "developer": "DeepSeek AI",
+    "role": "Open-Weight Defensive Lineman",
+    "sport": "Football",
+    "uniform": "Crimson Nova cyber-exoskeleton (236B MoE (21B active))",
+    "tech_specialty": "236B Dense/MoE Fusion \u2022 34.0% SWE-bench \u2022 1250 Arena Elo (17-10, W1)",
+    "colorway": "crimson-nova",
+    "accent_color": "#3B82F6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 90,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/deepseek_v2_5_tech.jpg",
+    "image_url": "/cards/deepseek_v2_5_tech.jpg",
+    "card_number": 49
+  },
+  {
+    "id": "amazon-nova-pro",
+    "name": "Amazon Nova Pro",
+    "developer": "Amazon",
+    "role": "All-Pro Pocket General",
+    "sport": "Football",
+    "uniform": "Solar Amber cyber-exoskeleton (Multimodal Dense)",
+    "tech_specialty": "v1.0 Bedrock SOTA \u2022 29.2% SWE-bench \u2022 1248 Arena Elo (17-9, W1)",
+    "colorway": "solar-amber",
+    "accent_color": "#F59E0B",
+    "stats": {
+      "coding": 78,
+      "reasoning": 90,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/amazon_nova_pro_tech.jpg",
+    "image_url": "/cards/amazon_nova_pro_tech.jpg",
+    "card_number": 50
+  },
+  {
+    "id": "cerebras-llama3-70b",
+    "name": "Cerebras Llama-3 70B",
+    "developer": "Cerebras",
+    "role": "Zero-Latency Anchor Runner",
+    "sport": "Track & Field",
+    "uniform": "Electric Violet cyber-exoskeleton (CS-3 Hardware Accelerated)",
+    "tech_specialty": "2,000 tok/sec Wafer Scale \u2022 27.4% SWE-bench \u2022 1248 Arena Elo (19-8, W4)",
+    "colorway": "electric-violet",
+    "accent_color": "#E11D48",
+    "stats": {
+      "coding": 78,
+      "reasoning": 90,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/cerebras_llama3_70b_tech.jpg",
+    "image_url": "/cards/cerebras_llama3_70b_tech.jpg",
+    "card_number": 51
+  },
+  {
+    "id": "gemma-2-9b",
+    "name": "Gemma 2 9B",
+    "developer": "Google DeepMind",
+    "role": "NPUs Agility Champion",
+    "sport": "Track & Field",
+    "uniform": "Emerald Matrix cyber-exoskeleton (9B Dense Local Flagship)",
+    "tech_specialty": "The 9B Efficiency King \u2022 23.4% SWE-bench \u2022 1248 Arena Elo (18-8, W2)",
+    "colorway": "emerald-matrix",
+    "accent_color": "#10B981",
+    "stats": {
+      "coding": 78,
+      "reasoning": 90,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/gemma_2_9b_tech.jpg",
+    "image_url": "/cards/gemma_2_9b_tech.jpg",
+    "card_number": 52
+  },
+  {
+    "id": "dbrx-instruct",
+    "name": "DBRX Instruct",
+    "developer": "Databricks",
+    "role": "Open-Weight Defensive Lineman",
+    "sport": "Football",
+    "uniform": "Neon Cyan cyber-exoskeleton (132B MoE (36B active))",
+    "tech_specialty": "132B Fine-Grained MoE \u2022 26.8% SWE-bench \u2022 1245 Arena Elo (17-9, W2)",
+    "colorway": "neon-cyan",
+    "accent_color": "#EF4444",
+    "stats": {
+      "coding": 78,
+      "reasoning": 90,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/dbrx_instruct_tech.jpg",
+    "image_url": "/cards/dbrx_instruct_tech.jpg",
+    "card_number": 53
+  },
+  {
+    "id": "gemini-1-5-flash-8b",
+    "name": "Gemini 1.5 Flash-8B",
+    "developer": "Google DeepMind",
+    "role": "Sub-Millisecond Hurdler",
+    "sport": "Track & Field",
+    "uniform": "Magenta Pulse cyber-exoskeleton (8B Distilled Flash)",
+    "tech_specialty": "Microsecond Latency \u2022 21.0% SWE-bench \u2022 1245 Arena Elo (20-7, W3)",
+    "colorway": "magenta-pulse",
+    "accent_color": "#EC4899",
+    "stats": {
+      "coding": 78,
+      "reasoning": 90,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/gemini_1_5_flash_8b_tech.jpg",
+    "image_url": "/cards/gemini_1_5_flash_8b_tech.jpg",
+    "card_number": 54
+  },
+  {
+    "id": "skywork-o1-open",
+    "name": "Skywork o1 Open",
+    "developer": "Skywork AI",
+    "role": "Theorem Rim Protector",
+    "sport": "Basketball",
+    "uniform": "Cobalt Titan cyber-exoskeleton (32B Dense Thinking Model)",
+    "tech_specialty": "v1.0 Deep Thinker \u2022 31.5% SWE-bench \u2022 1242 Arena Elo (17-9, L2)",
+    "colorway": "cobalt-titan",
+    "accent_color": "#06B6D4",
+    "stats": {
+      "coding": 78,
+      "reasoning": 90,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/skywork_o1_open_tech.jpg",
+    "image_url": "/cards/skywork_o1_open_tech.jpg",
+    "card_number": 55
+  },
+  {
+    "id": "factory-droid",
+    "name": "Factory Droid",
+    "developer": "Factory AI",
+    "role": "Full-Stack Clean-Up Hitter",
+    "sport": "Baseball",
+    "uniform": "Lime Overdrive cyber-exoskeleton (Autonomous PR Engine)",
+    "tech_specialty": "Enterprise SWE Automation \u2022 37.5% SWE-bench \u2022 1242 Arena Elo (17-9, W2)",
+    "colorway": "lime-overdrive",
+    "accent_color": "#84CC16",
+    "stats": {
+      "coding": 79,
+      "reasoning": 89,
+      "speed": 90,
+      "efficiency": 91
+    },
+    "image": "assets/factory_droid_tech.jpg",
+    "image_url": "/cards/factory_droid_tech.jpg",
+    "card_number": 56
+  },
+  {
+    "id": "qwen-2-5-14b",
+    "name": "Qwen 2.5 14B",
+    "developer": "Alibaba Qwen",
+    "role": "Supersonic Token Sprinter",
+    "sport": "Track & Field",
+    "uniform": "Ember Copper cyber-exoskeleton (14B Dense Flagship)",
+    "tech_specialty": "Midweight Powerhouse \u2022 28.0% SWE-bench \u2022 1240 Arena Elo (18-8, W2)",
+    "colorway": "ember-copper",
+    "accent_color": "#8B5CF6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 89,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/qwen_2_5_14b_tech.jpg",
+    "image_url": "/cards/qwen_2_5_14b_tech.jpg",
+    "card_number": 57
+  },
+  {
+    "id": "grok-2-mini",
+    "name": "Grok 2 mini",
+    "developer": "xAI",
+    "role": "Sub-Millisecond Hurdler",
+    "sport": "Track & Field",
+    "uniform": "Teal Quantum cyber-exoskeleton (Compact Frontier Distill)",
+    "tech_specialty": "Fast Concurrency Engine \u2022 23.8% SWE-bench \u2022 1238 Arena Elo (18-8, W2)",
+    "colorway": "teal-quantum",
+    "accent_color": "#14B8A6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 89,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/grok_2_mini_tech.jpg",
+    "image_url": "/cards/grok_2_mini_tech.jpg",
+    "card_number": 58
+  },
+  {
+    "id": "qwen-2-5-7b",
+    "name": "Qwen 2.5 7B",
+    "developer": "Alibaba Qwen",
+    "role": "Quantized Pocket Rocket",
+    "sport": "Track & Field",
+    "uniform": "Rose Laser cyber-exoskeleton (7B Dense General SOTA)",
+    "tech_specialty": "Multilingual Dense 7B \u2022 22.8% SWE-bench \u2022 1238 Arena Elo (17-8, W3)",
+    "colorway": "rose-laser",
+    "accent_color": "#8B5CF6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 89,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/qwen_2_5_7b_tech.jpg",
+    "image_url": "/cards/qwen_2_5_7b_tech.jpg",
+    "card_number": 59
+  },
+  {
+    "id": "aya-23-35b",
+    "name": "Aya 23 35B",
+    "developer": "Cohere For AI",
+    "role": "Enterprise Power-Play Center",
+    "sport": "Hockey",
+    "uniform": "Indigo Storm cyber-exoskeleton (35B Multilingual SOTA)",
+    "tech_specialty": "Multilingual 23 Languages \u2022 22.0% SWE-bench \u2022 1235 Arena Elo (17-9, W2)",
+    "colorway": "indigo-storm",
+    "accent_color": "#6366F1",
+    "stats": {
+      "coding": 78,
+      "reasoning": 89,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/aya_23_35b_tech.jpg",
+    "image_url": "/cards/aya_23_35b_tech.jpg",
+    "card_number": 60
+  },
+  {
+    "id": "mistral-nemo-12b",
+    "name": "Mistral NeMo 12B",
+    "developer": "Mistral AI",
+    "role": "Supersonic Token Sprinter",
+    "sport": "Track & Field",
+    "uniform": "Gold Superfractor cyber-exoskeleton (12B Dense Tekken Tokenizer)",
+    "tech_specialty": "Nvidia Co-Engineered \u2022 24.2% SWE-bench \u2022 1234 Arena Elo (18-9, W1)",
+    "colorway": "gold-superfractor",
+    "accent_color": "#EA580C",
+    "stats": {
+      "coding": 78,
+      "reasoning": 89,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/mistral_nemo_12b_tech.jpg",
+    "image_url": "/cards/mistral_nemo_12b_tech.jpg",
+    "card_number": 61
+  },
+  {
+    "id": "snowflake-arctic",
+    "name": "Snowflake Arctic",
+    "developer": "Snowflake",
+    "role": "Cluster Behemoth Nose Tackle",
+    "sport": "Football",
+    "uniform": "Sky Photon cyber-exoskeleton (480B Top-2 MoE (17B active))",
+    "tech_specialty": "Enterprise MoE \u2022 24.2% SWE-bench \u2022 1232 Arena Elo (16-10, L2)",
+    "colorway": "sky-photon",
+    "accent_color": "#38BDF8",
+    "stats": {
+      "coding": 78,
+      "reasoning": 89,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/snowflake_arctic_tech.jpg",
+    "image_url": "/cards/snowflake_arctic_tech.jpg",
+    "card_number": 62
+  },
+  {
+    "id": "llama-3-1-8b",
+    "name": "Llama 3.1 8B",
+    "developer": "Meta AI",
+    "role": "Quantized Pocket Rocket",
+    "sport": "Track & Field",
+    "uniform": "Fuchsia Synth cyber-exoskeleton (8B Dense Community Standard)",
+    "tech_specialty": "Instruct Local Standard \u2022 21.0% SWE-bench \u2022 1232 Arena Elo (17-9, L1)",
+    "colorway": "fuchsia-synth",
+    "accent_color": "#0081FB",
+    "stats": {
+      "coding": 78,
+      "reasoning": 89,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/llama_3_1_8b_tech.jpg",
+    "image_url": "/cards/llama_3_1_8b_tech.jpg",
+    "card_number": 63
+  },
+  {
+    "id": "marco-o1",
+    "name": "Marco-o1",
+    "developer": "Alibaba Group",
+    "role": "Singularity Point Forward",
+    "sport": "Basketball",
+    "uniform": "Mint Cryo cyber-exoskeleton (Tree-Search RL)",
+    "tech_specialty": "Fine-Grained MCTS Reasoning \u2022 29.0% SWE-bench \u2022 1230 Arena Elo (16-10, W1)",
+    "colorway": "mint-cryo",
+    "accent_color": "#34D399",
+    "stats": {
+      "coding": 78,
+      "reasoning": 89,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/marco_o1_tech.jpg",
+    "image_url": "/cards/marco_o1_tech.jpg",
+    "card_number": 64
+  },
+  {
+    "id": "llama-3-2-11b-vision",
+    "name": "Llama 3.2 11B Vision",
+    "developer": "Meta AI",
+    "role": "Omni-Spectrum Baseline Ace",
+    "sport": "Tennis",
+    "uniform": "Crimson Nova cyber-exoskeleton (11B Dense Vision Adapter)",
+    "tech_specialty": "Compact Visual Workhorse \u2022 23.0% SWE-bench \u2022 1230 Arena Elo (17-9, W1)",
+    "colorway": "crimson-nova",
+    "accent_color": "#0284C7",
+    "stats": {
+      "coding": 78,
+      "reasoning": 89,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/llama_3_2_11b_vision_tech.jpg",
+    "image_url": "/cards/llama_3_2_11b_vision_tech.jpg",
+    "card_number": 65
+  },
+  {
+    "id": "qwen-2-5-coder-7b",
+    "name": "Qwen 2.5 Coder 7B",
+    "developer": "Alibaba Qwen",
+    "role": "Compiler Power Slugger",
+    "sport": "Baseball",
+    "uniform": "Solar Amber cyber-exoskeleton (7B Dense Fast Coder)",
+    "tech_specialty": "Lightweight Terminal Prodigy \u2022 31.2% SWE-bench \u2022 1228 Arena Elo (16-11, W1)",
+    "colorway": "solar-amber",
+    "accent_color": "#F59E0B",
+    "stats": {
+      "coding": 78,
+      "reasoning": 88,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/qwen_2_5_coder_7b_tech.jpg",
+    "image_url": "/cards/qwen_2_5_coder_7b_tech.jpg",
+    "card_number": 66
+  },
+  {
+    "id": "codellama-70b",
+    "name": "CodeLlama 70B",
+    "developer": "Meta AI",
+    "role": "Zero-Shot Strikeout Ace",
+    "sport": "Baseball",
+    "uniform": "Electric Violet cyber-exoskeleton (70B Dense Code Base)",
+    "tech_specialty": "Python & Infilling Spec \u2022 28.0% SWE-bench \u2022 1225 Arena Elo (16-11, L2)",
+    "colorway": "electric-violet",
+    "accent_color": "#0081FB",
+    "stats": {
+      "coding": 78,
+      "reasoning": 88,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/codellama_70b_tech.jpg",
+    "image_url": "/cards/codellama_70b_tech.jpg",
+    "card_number": 67
+  },
+  {
+    "id": "command-r-plus",
+    "name": "Command R+",
+    "developer": "Cohere",
+    "role": "Deep-Threat Playcaller",
+    "sport": "Football",
+    "uniform": "Emerald Matrix cyber-exoskeleton (104B Dense)",
+    "tech_specialty": "Enterprise Flagship \u2022 23.4% SWE-bench \u2022 1224 Arena Elo (16-10, W1)",
+    "colorway": "emerald-matrix",
+    "accent_color": "#10B981",
+    "stats": {
+      "coding": 78,
+      "reasoning": 89,
+      "speed": 92,
+      "efficiency": 94
+    },
+    "image": "assets/command_r_plus_tech.jpg",
+    "image_url": "/cards/command_r_plus_tech.jpg",
+    "card_number": 68
+  },
+  {
+    "id": "ministral-8b",
+    "name": "Ministral 8B",
+    "developer": "Mistral AI",
+    "role": "Edge Neural Relay Sprinter",
+    "sport": "Track & Field",
+    "uniform": "Neon Cyan cyber-exoskeleton (8B Dense Interleaved Sliding Window)",
+    "tech_specialty": "Les Ministraux Edge SOTA \u2022 21.5% SWE-bench \u2022 1224 Arena Elo (16-10, W1)",
+    "colorway": "neon-cyan",
+    "accent_color": "#EA580C",
+    "stats": {
+      "coding": 78,
+      "reasoning": 88,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/ministral_8b_tech.jpg",
+    "image_url": "/cards/ministral_8b_tech.jpg",
+    "card_number": 69
+  },
+  {
+    "id": "claude-3-haiku",
+    "name": "Claude 3 Haiku",
+    "developer": "Anthropic",
+    "role": "Sub-Millisecond Hurdler",
+    "sport": "Track & Field",
+    "uniform": "Magenta Pulse cyber-exoskeleton (Foundational Compact)",
+    "tech_specialty": "Rapid Interactive API \u2022 18.9% SWE-bench \u2022 1222 Arena Elo (17-9, L1)",
+    "colorway": "magenta-pulse",
+    "accent_color": "#EC4899",
+    "stats": {
+      "coding": 78,
+      "reasoning": 88,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/claude_3_haiku_tech.jpg",
+    "image_url": "/cards/claude_3_haiku_tech.jpg",
+    "card_number": 70
+  },
+  {
+    "id": "granite-3-0-20b-moe",
+    "name": "Granite 3.0 20B MoE",
+    "developer": "IBM",
+    "role": "Citation Blue-Line Defenseman",
+    "sport": "Hockey",
+    "uniform": "Cobalt Titan cyber-exoskeleton (20B MoE (3.3B active))",
+    "tech_specialty": "Enterprise Routing \u2022 23.8% SWE-bench \u2022 1222 Arena Elo (16-10, L1)",
+    "colorway": "cobalt-titan",
+    "accent_color": "#0F62FE",
+    "stats": {
+      "coding": 78,
+      "reasoning": 88,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/granite_3_0_20b_moe_tech.jpg",
+    "image_url": "/cards/granite_3_0_20b_moe_tech.jpg",
+    "card_number": 71
+  },
+  {
+    "id": "jamba-1-5-large",
+    "name": "Jamba 1.5 Large",
+    "developer": "AI21 Labs",
+    "role": "Heavyweight Trench Anchor",
+    "sport": "Football",
+    "uniform": "Lime Overdrive cyber-exoskeleton (398B MoE Hybrid (94B active))",
+    "tech_specialty": "Mamba + Transformer Hybrid \u2022 23.0% SWE-bench \u2022 1220 Arena Elo (15-11, L1)",
+    "colorway": "lime-overdrive",
+    "accent_color": "#84CC16",
+    "stats": {
+      "coding": 78,
+      "reasoning": 88,
+      "speed": 94,
+      "efficiency": 94
+    },
+    "image": "assets/jamba_1_5_large_tech.jpg",
+    "image_url": "/cards/jamba_1_5_large_tech.jpg",
+    "card_number": 72
+  },
+  {
+    "id": "step-2",
+    "name": "Step-2 Reasoning",
+    "developer": "StepFun",
+    "role": "Deep-Thinking Power Dunker",
+    "sport": "Basketball",
+    "uniform": "Ember Copper cyber-exoskeleton (MoE 100B+ Class)",
+    "tech_specialty": "Multi-Step Math SOTA \u2022 28.1% SWE-bench \u2022 1218 Arena Elo (15-11, L1)",
+    "colorway": "ember-copper",
+    "accent_color": "#EC4899",
+    "stats": {
+      "coding": 78,
+      "reasoning": 88,
+      "speed": 94,
+      "efficiency": 95
+    },
+    "image": "assets/step_2_tech.jpg",
+    "image_url": "/cards/step_2_tech.jpg",
+    "card_number": 73
+  },
+  {
+    "id": "gpt-4o-mini",
+    "name": "GPT-4o mini",
+    "developer": "OpenAI",
+    "role": "All-Pro Pocket General",
+    "sport": "Football",
+    "uniform": "Teal Quantum cyber-exoskeleton (Distilled Compact)",
+    "tech_specialty": "Cost Efficiency Beast \u2022 24.1% SWE-bench \u2022 1215 Arena Elo (15-11, L2)",
+    "colorway": "teal-quantum",
+    "accent_color": "#14B8A6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 88,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/gpt_4o_mini_tech.jpg",
+    "image_url": "/cards/gpt_4o_mini_tech.jpg",
+    "card_number": 74
+  },
+  {
+    "id": "phi-3-5-vision",
+    "name": "Phi-3.5 Vision",
+    "developer": "Microsoft",
+    "role": "Audio-Visual Grand Slam Server",
+    "sport": "Tennis",
+    "uniform": "Rose Laser cyber-exoskeleton (4.2B Dense 16-Frame Video)",
+    "tech_specialty": "4.2B Multi-Frame Video Spec \u2022 19.4% SWE-bench \u2022 1215 Arena Elo (16-10, L1)",
+    "colorway": "rose-laser",
+    "accent_color": "#00A4EF",
+    "stats": {
+      "coding": 78,
+      "reasoning": 88,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/phi_3_5_vision_tech.jpg",
+    "image_url": "/cards/phi_3_5_vision_tech.jpg",
+    "card_number": 75
+  },
+  {
+    "id": "glm-4-9b",
+    "name": "GLM-4 9B",
+    "developer": "Zhipu AI",
+    "role": "Enterprise Power-Play Center",
+    "sport": "Hockey",
+    "uniform": "Indigo Storm cyber-exoskeleton (9B Dense 128k Context)",
+    "tech_specialty": "Chat & Agent All-Rounder \u2022 20.5% SWE-bench \u2022 1214 Arena Elo (16-11, W1)",
+    "colorway": "indigo-storm",
+    "accent_color": "#6366F1",
+    "stats": {
+      "coding": 78,
+      "reasoning": 87,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/glm_4_9b_tech.jpg",
+    "image_url": "/cards/glm_4_9b_tech.jpg",
+    "card_number": 76
+  },
+  {
+    "id": "gemini-1-5-flash",
+    "name": "Gemini 1.5 Flash",
+    "developer": "Google DeepMind",
+    "role": "Franchise Quarterback",
+    "sport": "Football",
+    "uniform": "Gold Superfractor cyber-exoskeleton (Lightweight SOTA)",
+    "tech_specialty": "High-Throughput Workhorse \u2022 22.8% SWE-bench \u2022 1210 Arena Elo (15-12, W1)",
+    "colorway": "gold-superfractor",
+    "accent_color": "#38BDF8",
+    "stats": {
+      "coding": 78,
+      "reasoning": 88,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/gemini_1_5_flash_tech.jpg",
+    "image_url": "/cards/gemini_1_5_flash_tech.jpg",
+    "card_number": 77
+  },
+  {
+    "id": "cogvlm-2",
+    "name": "CogVLM 2",
+    "developer": "Zhipu / Tsinghua",
+    "role": "Cross-Modal Volley Champion",
+    "sport": "Tennis",
+    "uniform": "Sky Photon cyber-exoskeleton (19B Dual-Visual Branch)",
+    "tech_specialty": "Visual Expert Adapter SOTA \u2022 22.0% SWE-bench \u2022 1210 Arena Elo (16-11, L2)",
+    "colorway": "sky-photon",
+    "accent_color": "#38BDF8",
+    "stats": {
+      "coding": 78,
+      "reasoning": 88,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/cogvlm_2_tech.jpg",
+    "image_url": "/cards/cogvlm_2_tech.jpg",
+    "card_number": 78
+  },
+  {
+    "id": "amazon-nova-lite",
+    "name": "Amazon Nova Lite",
+    "developer": "Amazon",
+    "role": "Zero-Latency Anchor Runner",
+    "sport": "Track & Field",
+    "uniform": "Fuchsia Synth cyber-exoskeleton (Compact Bedrock Native)",
+    "tech_specialty": "Ultra-Fast Multimodal \u2022 19.5% SWE-bench \u2022 1210 Arena Elo (16-10, W1)",
+    "colorway": "fuchsia-synth",
+    "accent_color": "#F97316",
+    "stats": {
+      "coding": 78,
+      "reasoning": 87,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/amazon_nova_lite_tech.jpg",
+    "image_url": "/cards/amazon_nova_lite_tech.jpg",
+    "card_number": 79
+  },
+  {
+    "id": "cohere-embed-3-r",
+    "name": "Cohere Embed 3 + R",
+    "developer": "Cohere",
+    "role": "Enterprise Power-Play Center",
+    "sport": "Hockey",
+    "uniform": "Mint Cryo cyber-exoskeleton (Retrieval Augmented Stack)",
+    "tech_specialty": "Vector Search Champion \u2022 21.0% SWE-bench \u2022 1210 Arena Elo (15-11, W1)",
+    "colorway": "mint-cryo",
+    "accent_color": "#34D399",
+    "stats": {
+      "coding": 78,
+      "reasoning": 87,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/cohere_embed_3_r_tech.jpg",
+    "image_url": "/cards/cohere_embed_3_r_tech.jpg",
+    "card_number": 80
+  },
+  {
+    "id": "baichuan-4",
+    "name": "Baichuan 4",
+    "developer": "Baichuan AI",
+    "role": "Retrieval Slapshot Enforcer",
+    "sport": "Hockey",
+    "uniform": "Crimson Nova cyber-exoskeleton (Dense RAG Fine-tune)",
+    "tech_specialty": "Bilingual Enterprise Giant \u2022 21.0% SWE-bench \u2022 1208 Arena Elo (15-11, L1)",
+    "colorway": "crimson-nova",
+    "accent_color": "#F43F5E",
+    "stats": {
+      "coding": 78,
+      "reasoning": 87,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/baichuan_4_tech.jpg",
+    "image_url": "/cards/baichuan_4_tech.jpg",
+    "card_number": 81
+  },
+  {
+    "id": "aide-swestory",
+    "name": "Aide SWE",
+    "developer": "CodeStory",
+    "role": "Compiler Power Slugger",
+    "sport": "Baseball",
+    "uniform": "Solar Amber cyber-exoskeleton (Autonomous Benchmark Agent)",
+    "tech_specialty": "Multi-Agent Tree Search \u2022 34.7% SWE-bench \u2022 1208 Arena Elo (13-13, L2)",
+    "colorway": "solar-amber",
+    "accent_color": "#F59E0B",
+    "stats": {
+      "coding": 78,
+      "reasoning": 86,
+      "speed": 92,
+      "efficiency": 93
+    },
+    "image": "assets/aide_swestory_tech.jpg",
+    "image_url": "/cards/aide_swestory_tech.jpg",
+    "card_number": 82
+  },
+  {
+    "id": "deepseek-r1-distill-qwen-14b",
+    "name": "DeepSeek R1 Distill 14B",
+    "developer": "DeepSeek AI",
+    "role": "Theorem Rim Protector",
+    "sport": "Basketball",
+    "uniform": "Electric Violet cyber-exoskeleton (14B Dense CoT)",
+    "tech_specialty": "Pint-Sized Mathematician \u2022 26.4% SWE-bench \u2022 1205 Arena Elo (14-12, W2)",
+    "colorway": "electric-violet",
+    "accent_color": "#60A5FA",
+    "stats": {
+      "coding": 78,
+      "reasoning": 87,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/deepseek_r1_distill_qwen_14b_tech.jpg",
+    "image_url": "/cards/deepseek_r1_distill_qwen_14b_tech.jpg",
+    "card_number": 83
+  },
+  {
+    "id": "command-r",
+    "name": "Command R",
+    "developer": "Cohere",
+    "role": "Warp-Drive 100m Champion",
+    "sport": "Track & Field",
+    "uniform": "Emerald Matrix cyber-exoskeleton (35B Dense RAG Spec)",
+    "tech_specialty": "High-Throughput Retrieval \u2022 20.0% SWE-bench \u2022 1205 Arena Elo (16-11, W1)",
+    "colorway": "emerald-matrix",
+    "accent_color": "#10B981",
+    "stats": {
+      "coding": 78,
+      "reasoning": 87,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/command_r_tech.jpg",
+    "image_url": "/cards/command_r_tech.jpg",
+    "card_number": 84
+  },
+  {
+    "id": "phi-3-5-mini",
+    "name": "Phi-3.5 Mini",
+    "developer": "Microsoft",
+    "role": "Edge Neural Relay Sprinter",
+    "sport": "Track & Field",
+    "uniform": "Neon Cyan cyber-exoskeleton (3.8B Dense 128k Context)",
+    "tech_specialty": "3.8B Lightweight Giant \u2022 18.2% SWE-bench \u2022 1204 Arena Elo (15-11, L2)",
+    "colorway": "neon-cyan",
+    "accent_color": "#00A4EF",
+    "stats": {
+      "coding": 78,
+      "reasoning": 87,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/phi_3_5_mini_tech.jpg",
+    "image_url": "/cards/phi_3_5_mini_tech.jpg",
+    "card_number": 85
+  },
+  {
+    "id": "qwen-2-vl-7b",
+    "name": "Qwen 2 VL 7B",
+    "developer": "Alibaba Qwen",
+    "role": "Cross-Modal Volley Champion",
+    "sport": "Tennis",
+    "uniform": "Magenta Pulse cyber-exoskeleton (7B Dynamic Resolution)",
+    "tech_specialty": "High-Efficiency Vision \u2022 20.0% SWE-bench \u2022 1198 Arena Elo (15-11, W1)",
+    "colorway": "magenta-pulse",
+    "accent_color": "#EC4899",
+    "stats": {
+      "coding": 78,
+      "reasoning": 87,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/qwen_2_vl_7b_tech.jpg",
+    "image_url": "/cards/qwen_2_vl_7b_tech.jpg",
+    "card_number": 86
+  },
+  {
+    "id": "starcoder-2-15b",
+    "name": "StarCoder 2 15B",
+    "developer": "BigCode / ServiceNow",
+    "role": "Zero-Shot Strikeout Ace",
+    "sport": "Baseball",
+    "uniform": "Cobalt Titan cyber-exoskeleton (15B Open Source Code)",
+    "tech_specialty": "The Stack v2 Open \u2022 22.4% SWE-bench \u2022 1195 Arena Elo (14-13, W1)",
+    "colorway": "cobalt-titan",
+    "accent_color": "#FBBF24",
+    "stats": {
+      "coding": 78,
+      "reasoning": 86,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/starcoder_2_15b_tech.jpg",
+    "image_url": "/cards/starcoder_2_15b_tech.jpg",
+    "card_number": 87
+  },
+  {
+    "id": "llama-3-2-3b",
+    "name": "Llama 3.2 3B",
+    "developer": "Meta AI",
+    "role": "Warp-Drive 100m Champion",
+    "sport": "Track & Field",
+    "uniform": "Lime Overdrive cyber-exoskeleton (3.2B Dense Turbo)",
+    "tech_specialty": "On-Device High Tok/s \u2022 16.8% SWE-bench \u2022 1192 Arena Elo (15-11, L2)",
+    "colorway": "lime-overdrive",
+    "accent_color": "#84CC16",
+    "stats": {
+      "coding": 78,
+      "reasoning": 86,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/llama_3_2_3b_tech.jpg",
+    "image_url": "/cards/llama_3_2_3b_tech.jpg",
+    "card_number": 88
+  },
+  {
+    "id": "minimax-abab-6-5",
+    "name": "MiniMax-ABAB 6.5s",
+    "developer": "MiniMax",
+    "role": "Supersonic Token Sprinter",
+    "sport": "Track & Field",
+    "uniform": "Ember Copper cyber-exoskeleton (MoE Linear Speed)",
+    "tech_specialty": "High-Speed MoE \u2022 18.4% SWE-bench \u2022 1190 Arena Elo (15-12, L1)",
+    "colorway": "ember-copper",
+    "accent_color": "#6366F1",
+    "stats": {
+      "coding": 78,
+      "reasoning": 86,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/minimax_abab_6_5_tech.jpg",
+    "image_url": "/cards/minimax_abab_6_5_tech.jpg",
+    "card_number": 89
+  },
+  {
+    "id": "wizard-math-70b",
+    "name": "WizardMath 70B",
+    "developer": "Microsoft",
+    "role": "Chain-of-Thought Skywalker",
+    "sport": "Basketball",
+    "uniform": "Teal Quantum cyber-exoskeleton (70B Math Specialist)",
+    "tech_specialty": "Evol-Instruct Proofs \u2022 21.0% SWE-bench \u2022 1188 Arena Elo (13-13, L2)",
+    "colorway": "teal-quantum",
+    "accent_color": "#14B8A6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 86,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/wizard_math_70b_tech.jpg",
+    "image_url": "/cards/wizard_math_70b_tech.jpg",
+    "card_number": 90
+  },
+  {
+    "id": "olmo-2-13b",
+    "name": "OLMo 2 13B",
+    "developer": "AllenAI",
+    "role": "Citation Blue-Line Defenseman",
+    "sport": "Hockey",
+    "uniform": "Rose Laser cyber-exoskeleton (13B Dense Transparent)",
+    "tech_specialty": "100% Truly Open Science \u2022 18.0% SWE-bench \u2022 1188 Arena Elo (14-12, W2)",
+    "colorway": "rose-laser",
+    "accent_color": "#8B5CF6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 86,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/olmo_2_13b_tech.jpg",
+    "image_url": "/cards/olmo_2_13b_tech.jpg",
+    "card_number": 91
+  },
+  {
+    "id": "groq-llama-3-8b",
+    "name": "Groq Llama 3 8B",
+    "developer": "Groq",
+    "role": "Warp-Drive 100m Champion",
+    "sport": "Track & Field",
+    "uniform": "Indigo Storm cyber-exoskeleton (LPU Tensor Accelerator)",
+    "tech_specialty": "800 tok/sec LPU Sprint \u2022 15.2% SWE-bench \u2022 1186 Arena Elo (15-13, L2)",
+    "colorway": "indigo-storm",
+    "accent_color": "#6366F1",
+    "stats": {
+      "coding": 78,
+      "reasoning": 86,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/groq_llama_3_8b_tech.jpg",
+    "image_url": "/cards/groq_llama_3_8b_tech.jpg",
+    "card_number": 92
+  },
+  {
+    "id": "falcon-180b",
+    "name": "Falcon 180B",
+    "developer": "TII",
+    "role": "Open-Weight Defensive Lineman",
+    "sport": "Football",
+    "uniform": "Gold Superfractor cyber-exoskeleton (180B Dense Classic)",
+    "tech_specialty": "TII Superheavyweight \u2022 18.5% SWE-bench \u2022 1185 Arena Elo (13-13, L3)",
+    "colorway": "gold-superfractor",
+    "accent_color": "#D97706",
+    "stats": {
+      "coding": 78,
+      "reasoning": 86,
+      "speed": 94,
+      "efficiency": 95
+    },
+    "image": "assets/falcon_180b_tech.jpg",
+    "image_url": "/cards/falcon_180b_tech.jpg",
+    "card_number": 93
+  },
+  {
+    "id": "internlm-2-5-20b",
+    "name": "InternLM 2.5 20B",
+    "developer": "Shanghai AI Lab",
+    "role": "Sub-Millisecond Hurdler",
+    "sport": "Track & Field",
+    "uniform": "Sky Photon cyber-exoskeleton (20B Dense 1M Context)",
+    "tech_specialty": "Chat High-Throughput \u2022 19.2% SWE-bench \u2022 1184 Arena Elo (14-12, W1)",
+    "colorway": "sky-photon",
+    "accent_color": "#38BDF8",
+    "stats": {
+      "coding": 78,
+      "reasoning": 85,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/internlm_2_5_20b_tech.jpg",
+    "image_url": "/cards/internlm_2_5_20b_tech.jpg",
+    "card_number": 94
+  },
+  {
+    "id": "ministral-3b",
+    "name": "Ministral 3B",
+    "developer": "Mistral AI",
+    "role": "Quantized Pocket Rocket",
+    "sport": "Track & Field",
+    "uniform": "Fuchsia Synth cyber-exoskeleton (3B Dense On-Device)",
+    "tech_specialty": "Edge Phone Native \u2022 14.5% SWE-bench \u2022 1180 Arena Elo (14-12, W1)",
+    "colorway": "fuchsia-synth",
+    "accent_color": "#F97316",
+    "stats": {
+      "coding": 78,
+      "reasoning": 85,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/ministral_3b_tech.jpg",
+    "image_url": "/cards/ministral_3b_tech.jpg",
+    "card_number": 95
+  },
+  {
+    "id": "mixtral-8x7b",
+    "name": "Mixtral 8x7B",
+    "developer": "Mistral AI",
+    "role": "Heavyweight Trench Anchor",
+    "sport": "Football",
+    "uniform": "Mint Cryo cyber-exoskeleton (46.7B Sparse MoE (12.9B active))",
+    "tech_specialty": "The Pioneer MoE \u2022 20.5% SWE-bench \u2022 1178 Arena Elo (13-14, W1)",
+    "colorway": "mint-cryo",
+    "accent_color": "#34D399",
+    "stats": {
+      "coding": 78,
+      "reasoning": 86,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/mixtral_8x7b_tech.jpg",
+    "image_url": "/cards/mixtral_8x7b_tech.jpg",
+    "card_number": 96
+  },
+  {
+    "id": "amazon-titan-express",
+    "name": "Amazon Titan Express",
+    "developer": "Amazon",
+    "role": "Retrieval Slapshot Enforcer",
+    "sport": "Hockey",
+    "uniform": "Crimson Nova cyber-exoskeleton (Enterprise Secure Dense)",
+    "tech_specialty": "v1 AWS Managed \u2022 16.5% SWE-bench \u2022 1175 Arena Elo (13-13, L2)",
+    "colorway": "crimson-nova",
+    "accent_color": "#FF9900",
+    "stats": {
+      "coding": 78,
+      "reasoning": 85,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/amazon_titan_express_tech.jpg",
+    "image_url": "/cards/amazon_titan_express_tech.jpg",
+    "card_number": 97
+  },
+  {
+    "id": "fireworks-firefunction",
+    "name": "Fireworks FireFunction",
+    "developer": "Fireworks AI",
+    "role": "Sub-Millisecond Hurdler",
+    "sport": "Track & Field",
+    "uniform": "Solar Amber cyber-exoskeleton (Structured Output Sprint)",
+    "tech_specialty": "Function Calling Lightning \u2022 16.5% SWE-bench \u2022 1172 Arena Elo (14-14, L1)",
+    "colorway": "solar-amber",
+    "accent_color": "#F59E0B",
+    "stats": {
+      "coding": 78,
+      "reasoning": 85,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/fireworks_firefunction_tech.jpg",
+    "image_url": "/cards/fireworks_firefunction_tech.jpg",
+    "card_number": 98
+  },
+  {
+    "id": "aya-23-8b",
+    "name": "Aya 23 8B",
+    "developer": "Cohere For AI",
+    "role": "Citation Blue-Line Defenseman",
+    "sport": "Hockey",
+    "uniform": "Electric Violet cyber-exoskeleton (8B Dense Global Model)",
+    "tech_specialty": "Multilingual Compact \u2022 15.0% SWE-bench \u2022 1172 Arena Elo (13-13, L2)",
+    "colorway": "electric-violet",
+    "accent_color": "#FB7185",
+    "stats": {
+      "coding": 78,
+      "reasoning": 85,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/aya_23_8b_tech.jpg",
+    "image_url": "/cards/aya_23_8b_tech.jpg",
+    "card_number": 99
+  },
+  {
+    "id": "granite-3-0-8b",
+    "name": "Granite 3.0 8B",
+    "developer": "IBM",
+    "role": "NPUs Agility Champion",
+    "sport": "Track & Field",
+    "uniform": "Emerald Matrix cyber-exoskeleton (8B Dense Apache 2.0)",
+    "tech_specialty": "Enterprise Open Instruct \u2022 15.6% SWE-bench \u2022 1168 Arena Elo (13-14, L2)",
+    "colorway": "emerald-matrix",
+    "accent_color": "#10B981",
+    "stats": {
+      "coding": 78,
+      "reasoning": 84,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/granite_3_0_8b_tech.jpg",
+    "image_url": "/cards/granite_3_0_8b_tech.jpg",
+    "card_number": 100
+  },
+  {
+    "id": "yi-large",
+    "name": "Yi-Large",
+    "developer": "01.AI",
+    "role": "Open-Weight Defensive Lineman",
+    "sport": "Football",
+    "uniform": "Neon Cyan cyber-exoskeleton (34B Dense Foundational)",
+    "tech_specialty": "34B Dense Classic \u2022 17.2% SWE-bench \u2022 1162 Arena Elo (12-15, L2)",
+    "colorway": "neon-cyan",
+    "accent_color": "#2DD4BF",
+    "stats": {
+      "coding": 78,
+      "reasoning": 85,
+      "speed": 96,
+      "efficiency": 96
+    },
+    "image": "assets/yi_large_tech.jpg",
+    "image_url": "/cards/yi_large_tech.jpg",
+    "card_number": 101
+  },
+  {
+    "id": "gemma-2-2b",
+    "name": "Gemma 2 2B",
+    "developer": "Google DeepMind",
+    "role": "On-Device Decathlon Specialist",
+    "sport": "Track & Field",
+    "uniform": "Magenta Pulse cyber-exoskeleton (2.6B Dense Compact)",
+    "tech_specialty": "Micro Laptop Deployable \u2022 12.0% SWE-bench \u2022 1162 Arena Elo (13-13, L1)",
+    "colorway": "magenta-pulse",
+    "accent_color": "#EC4899",
+    "stats": {
+      "coding": 78,
+      "reasoning": 84,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/gemma_2_2b_tech.jpg",
+    "image_url": "/cards/gemma_2_2b_tech.jpg",
+    "card_number": 102
+  },
+  {
+    "id": "together-turbo-7b",
+    "name": "Together Turbo 7B",
+    "developer": "Together AI",
+    "role": "Zero-Latency Anchor Runner",
+    "sport": "Track & Field",
+    "uniform": "Cobalt Titan cyber-exoskeleton (Custom FlashAttention Engine)",
+    "tech_specialty": "Sub-20ms Engine \u2022 14.0% SWE-bench \u2022 1160 Arena Elo (13-14, W1)",
+    "colorway": "cobalt-titan",
+    "accent_color": "#8B5CF6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 84,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/together_turbo_7b_tech.jpg",
+    "image_url": "/cards/together_turbo_7b_tech.jpg",
+    "card_number": 103
+  },
+  {
+    "id": "arctic-embed-l",
+    "name": "Arctic Embed L",
+    "developer": "Snowflake",
+    "role": "Enterprise Power-Play Center",
+    "sport": "Hockey",
+    "uniform": "Lime Overdrive cyber-exoskeleton (MTEB SOTA Embedder Stack)",
+    "tech_specialty": "Snowflake Enterprise Embedder \u2022 14.0% SWE-bench \u2022 1156 Arena Elo (12-14, W1)",
+    "colorway": "lime-overdrive",
+    "accent_color": "#84CC16",
+    "stats": {
+      "coding": 78,
+      "reasoning": 84,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/arctic_embed_l_tech.jpg",
+    "image_url": "/cards/arctic_embed_l_tech.jpg",
+    "card_number": 104
+  },
+  {
+    "id": "deepseek-coder-6-7b",
+    "name": "DeepSeek Coder 6.7B",
+    "developer": "DeepSeek AI",
+    "role": "Autonomous Sandbox Closer",
+    "sport": "Baseball",
+    "uniform": "Ember Copper cyber-exoskeleton (6.7B Dense Foundational)",
+    "tech_specialty": "Classic Fast Open Coder \u2022 19.8% SWE-bench \u2022 1154 Arena Elo (11-15, L3)",
+    "colorway": "ember-copper",
+    "accent_color": "#3B82F6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 84,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/deepseek_coder_6_7b_tech.jpg",
+    "image_url": "/cards/deepseek_coder_6_7b_tech.jpg",
+    "card_number": 105
+  },
+  {
+    "id": "deepseek-math-7b",
+    "name": "DeepSeek Math 7B",
+    "developer": "DeepSeek AI",
+    "role": "Chain-of-Thought Skywalker",
+    "sport": "Basketball",
+    "uniform": "Teal Quantum cyber-exoskeleton (7B Dense Proofs)",
+    "tech_specialty": "Foundational Math Engine \u2022 18.2% SWE-bench \u2022 1152 Arena Elo (11-15, L3)",
+    "colorway": "teal-quantum",
+    "accent_color": "#14B8A6",
+    "stats": {
+      "coding": 78,
+      "reasoning": 84,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/deepseek_math_7b_tech.jpg",
+    "image_url": "/cards/deepseek_math_7b_tech.jpg",
+    "card_number": 106
+  },
+  {
+    "id": "fuyu-heavy",
+    "name": "Fuyu Heavy",
+    "developer": "Adept",
+    "role": "Audio-Visual Grand Slam Server",
+    "sport": "Tennis",
+    "uniform": "Rose Laser cyber-exoskeleton (35B Linear Patch Transform)",
+    "tech_specialty": "Direct Patch Projection \u2022 15.0% SWE-bench \u2022 1150 Arena Elo (12-14, L4)",
+    "colorway": "rose-laser",
+    "accent_color": "#64748B",
+    "stats": {
+      "coding": 78,
+      "reasoning": 84,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/fuyu_heavy_tech.jpg",
+    "image_url": "/cards/fuyu_heavy_tech.jpg",
+    "card_number": 107
+  },
+  {
+    "id": "claude-2-1",
+    "name": "Claude 2.1",
+    "developer": "Anthropic",
+    "role": "Deep-Threat Playcaller",
+    "sport": "Football",
+    "uniform": "Indigo Storm cyber-exoskeleton (Classic Frontier)",
+    "tech_specialty": "Legacy Veteran \u2022 12.0% SWE-bench \u2022 1145 Arena Elo (12-14, L4)",
+    "colorway": "indigo-storm",
+    "accent_color": "#6366F1",
+    "stats": {
+      "coding": 78,
+      "reasoning": 84,
+      "speed": 86,
+      "efficiency": 86
+    },
+    "image": "assets/claude_2_1_tech.jpg",
+    "image_url": "/cards/claude_2_1_tech.jpg",
+    "card_number": 108
+  },
+  {
+    "id": "smollm-2-1-7b",
+    "name": "SmolLM 2 1.7B",
+    "developer": "Hugging Face",
+    "role": "Edge Neural Relay Sprinter",
+    "sport": "Track & Field",
+    "uniform": "Gold Superfractor cyber-exoskeleton (1.7B Micro Prodigy)",
+    "tech_specialty": "Smol Course Distillation \u2022 9.8% SWE-bench \u2022 1144 Arena Elo (12-14, W1)",
+    "colorway": "gold-superfractor",
+    "accent_color": "#FFD21E",
+    "stats": {
+      "coding": 78,
+      "reasoning": 83,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/smollm_2_1_7b_tech.jpg",
+    "image_url": "/cards/smollm_2_1_7b_tech.jpg",
+    "card_number": 109
+  },
+  {
+    "id": "btlm-5-1b",
+    "name": "BTLM 5.1B",
+    "developer": "Cerebras",
+    "role": "Vector-Index Goaltender",
+    "sport": "Hockey",
+    "uniform": "Sky Photon cyber-exoskeleton (5.1B Compact SwiGLU)",
+    "tech_specialty": "Edge 8-bit Quantized Base \u2022 11.4% SWE-bench \u2022 1138 Arena Elo (11-15, L3)",
+    "colorway": "sky-photon",
+    "accent_color": "#38BDF8",
+    "stats": {
+      "coding": 78,
+      "reasoning": 83,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/btlm_5_1b_tech.jpg",
+    "image_url": "/cards/btlm_5_1b_tech.jpg",
+    "card_number": 110
+  },
+  {
+    "id": "deepinfra-fast-llama",
+    "name": "DeepInfra Llama 3.1 8B",
+    "developer": "DeepInfra",
+    "role": "Zero-Latency Anchor Runner",
+    "sport": "Track & Field",
+    "uniform": "Fuchsia Synth cyber-exoskeleton (Low-Latency Serverless)",
+    "tech_specialty": "Budget Inference Runner \u2022 12.8% SWE-bench \u2022 1135 Arena Elo (11-16, L4)",
+    "colorway": "fuchsia-synth",
+    "accent_color": "#64748B",
+    "stats": {
+      "coding": 78,
+      "reasoning": 83,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/deepinfra_fast_llama_tech.jpg",
+    "image_url": "/cards/deepinfra_fast_llama_tech.jpg",
+    "card_number": 111
+  },
+  {
+    "id": "apple-openelm-3b",
+    "name": "Apple OpenELM 3B",
+    "developer": "Apple",
+    "role": "NPUs Agility Champion",
+    "sport": "Track & Field",
+    "uniform": "Mint Cryo cyber-exoskeleton (3B Non-Uniform Transformer)",
+    "tech_specialty": "Layer-Scaling Efficient \u2022 8.4% SWE-bench \u2022 1120 Arena Elo (10-16, L4)",
+    "colorway": "mint-cryo",
+    "accent_color": "#34D399",
+    "stats": {
+      "coding": 78,
+      "reasoning": 82,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/apple_openelm_3b_tech.jpg",
+    "image_url": "/cards/apple_openelm_3b_tech.jpg",
+    "card_number": 112
+  },
+  {
+    "id": "codellama-13b",
+    "name": "CodeLlama 13B",
+    "developer": "Meta AI",
+    "role": "Autonomous Sandbox Closer",
+    "sport": "Baseball",
+    "uniform": "Crimson Nova cyber-exoskeleton (13B Dense Legacy)",
+    "tech_specialty": "Foundational Code Model \u2022 15.0% SWE-bench \u2022 1118 Arena Elo (9-17, L6)",
+    "colorway": "crimson-nova",
+    "accent_color": "#60A5FA",
+    "stats": {
+      "coding": 78,
+      "reasoning": 82,
+      "speed": 96,
+      "efficiency": 97
+    },
+    "image": "assets/codellama_13b_tech.jpg",
+    "image_url": "/cards/codellama_13b_tech.jpg",
+    "card_number": 113
+  },
+  {
+    "id": "llemma-34b",
+    "name": "Llemma 34B",
+    "developer": "EleutherAI",
+    "role": "Chain-of-Thought Skywalker",
+    "sport": "Basketball",
+    "uniform": "Solar Amber cyber-exoskeleton (34B CodeLlama Math Base)",
+    "tech_specialty": "Academic Math Veteran \u2022 14.0% SWE-bench \u2022 1115 Arena Elo (9-17, L5)",
+    "colorway": "solar-amber",
+    "accent_color": "#F59E0B",
+    "stats": {
+      "coding": 78,
+      "reasoning": 82,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/llemma_34b_tech.jpg",
+    "image_url": "/cards/llemma_34b_tech.jpg",
+    "card_number": 114
+  },
+  {
+    "id": "gpt-3-5-turbo",
+    "name": "GPT-3.5 Turbo",
+    "developer": "OpenAI",
+    "role": "Blitz-Reading Field Commander",
+    "sport": "Football",
+    "uniform": "Electric Violet cyber-exoskeleton (Foundational 175B Class)",
+    "tech_specialty": "Hall of Fame Pioneer \u2022 6.4% SWE-bench \u2022 1108 Arena Elo (10-16, L6)",
+    "colorway": "electric-violet",
+    "accent_color": "#64748B",
+    "stats": {
+      "coding": 78,
+      "reasoning": 82,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/gpt_3_5_turbo_tech.jpg",
+    "image_url": "/cards/gpt_3_5_turbo_tech.jpg",
+    "card_number": 115
+  },
+  {
+    "id": "bloom-176b",
+    "name": "BLOOM 176B",
+    "developer": "BigScience",
+    "role": "Heavyweight Trench Anchor",
+    "sport": "Football",
+    "uniform": "Emerald Matrix cyber-exoskeleton (176B Open Multilingual)",
+    "tech_specialty": "BigScience Open Giant \u2022 8.2% SWE-bench \u2022 1098 Arena Elo (8-18, L8)",
+    "colorway": "emerald-matrix",
+    "accent_color": "#10B981",
+    "stats": {
+      "coding": 78,
+      "reasoning": 81,
+      "speed": 95,
+      "efficiency": 96
+    },
+    "image": "assets/bloom_176b_tech.jpg",
+    "image_url": "/cards/bloom_176b_tech.jpg",
+    "card_number": 116
+  },
+  {
+    "id": "openai-o3",
+    "name": "OpenAI o3",
+    "developer": "OpenAI",
+    "role": "Singularity Dunker",
+    "sport": "Basketball",
+    "uniform": "Teal-green metallic obsidian suit",
+    "tech_specialty": "Frontier verification & orbital plasma core",
+    "colorway": "teal-green",
+    "accent_color": "#14B8A6",
+    "stats": {
+      "coding": 99,
+      "reasoning": 100,
+      "speed": 94,
+      "compute": 100
+    },
+    "image": "assets/openai_o3_tech.jpg",
+    "image_url": "/cards/openai_o3_tech.jpg",
+    "card_number": 117
+  },
+  {
+    "id": "deepseek-v41-flash-1017",
+    "name": "Deepseek V4.1 Flash 1017",
+    "developer": "deepseek-ai",
+    "role": "Supersonic Wide Receiver",
+    "sport": "Football",
+    "uniform": "Titanium white and royal blue aerodynamic speed-suit",
+    "tech_specialty": "Sub-second Flash token decoding, supersonic route vectors & ionization arcs",
+    "colorway": "royal-blue",
+    "accent_color": "#06B6D4",
+    "stats": {
+      "coding": 92,
+      "reasoning": 94,
+      "speed": 100,
+      "throughput": 99
+    },
+    "image": "assets/deepseek_v41_flash_1017_tech.jpg",
+    "image_url": "/cards/deepseek_v41_flash_1017_tech.jpg",
+    "card_number": 118
+  },
+  {
+    "id": "flint",
+    "name": "Flint",
+    "developer": "RecursiveSI",
+    "role": "Recursive Baseline Ace",
+    "sport": "Tennis",
+    "uniform": "Carbon slate and ember-copper kinetic armor",
+    "tech_specialty": "Recursive symbolic inference, spark plasma drive & court vector graphs",
+    "colorway": "ember-copper",
+    "accent_color": "#F97316",
+    "stats": {
+      "coding": 98,
+      "reasoning": 96,
+      "speed": 93,
+      "throughput": 95
+    },
+    "image": "assets/flint_tech.jpg",
+    "image_url": "/cards/flint_tech.jpg",
+    "card_number": 119
+  },
+  {
+    "id": "lfm3-17b",
+    "name": "Lfm3 1.7B",
+    "developer": "LiquidAI",
+    "role": "Frontier Power Dunker",
+    "sport": "Basketball",
+    "uniform": "Purple Violet composite carbon exoskeleton",
+    "tech_specialty": "Gravity-defying vertical leap, explosive compute slam, rim-bending power & high-throughput neural bandwidth",
+    "colorway": "purple-violet",
+    "accent_color": "#A855F7",
+    "stats": {
+      "coding": 96,
+      "reasoning": 93,
+      "speed": 94,
+      "throughput": 94
+    },
+    "image": "assets/lfm3_17b_tech.jpg",
+    "card_number": 120,
+    "image_url": "/cards/lfm3_17b_tech.jpg"
+  },
+  {
+    "id": "nvidia-nemotron-35-transcribe-30b-a4b",
+    "name": "Nvidia Nemotron 3.5 Transcribe 30B A4B",
+    "developer": "nvidia",
+    "role": "Frontier Baseline Ace",
+    "sport": "Tennis",
+    "uniform": "Purple Violet composite carbon exoskeleton",
+    "tech_specialty": "High-velocity topspin serves, laser down-the-line returns, lightning reflexes & high-throughput neural bandwidth",
+    "colorway": "purple-violet",
+    "accent_color": "#A855F7",
+    "stats": {
+      "coding": 98,
+      "reasoning": 96,
+      "speed": 88,
+      "throughput": 96
+    },
+    "image": "assets/nvidia_nemotron_35_transcribe_30b_a4b_tech.jpg",
+    "card_number": 121,
+    "image_url": "/cards/nvidia_nemotron_35_transcribe_30b_a4b_tech.jpg"
+  },
+  {
+    "id": "kimi-k31-pro",
+    "name": "Kimi K3.1 Pro",
+    "developer": "moonshotai",
+    "role": "Frontier Firewall Lineman",
+    "sport": "Football",
+    "uniform": "Neon Lime composite carbon exoskeleton",
+    "tech_specialty": "Impenetrable defensive barrier, heavyweight anchor, brute reasoning stop & high-throughput neural bandwidth",
+    "colorway": "neon-lime",
+    "accent_color": "#84CC16",
+    "stats": {
+      "coding": 94,
+      "reasoning": 97,
+      "speed": 88,
+      "throughput": 92
+    },
+    "image": "assets/kimi_k31_pro_tech.jpg",
+    "card_number": 122,
+    "image_url": "/cards/kimi_k31_pro_tech.jpg"
+  },
+  {
+    "id": "idol",
+    "name": "Idol",
+    "developer": "speridlabs",
+    "role": "Frontier Playmaker Midfielder",
+    "sport": "Soccer",
+    "uniform": "Terracotta Amber composite carbon exoskeleton",
+    "tech_specialty": "Global pitch awareness, fluid token distribution, multi-agent coordination & high-throughput neural bandwidth",
+    "colorway": "terracotta-amber",
+    "accent_color": "#D97706",
+    "stats": {
+      "coding": 92,
+      "reasoning": 92,
+      "speed": 88,
+      "throughput": 92
+    },
+    "image": "assets/idol_tech.jpg",
+    "card_number": 123,
+    "image_url": "/cards/idol_tech.jpg"
+  }
+]

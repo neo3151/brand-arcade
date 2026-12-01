@@ -99,6 +99,11 @@
     return targetHash ? prefix + '#' + targetHash : prefix;
   }
 
+  function isNativeApp() {
+    var cap = window.Capacitor;
+    return !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+  }
+
   function makeBtn(tag, className) {
     var el = document.createElement(tag);
     el.className = 'arcade-nav-btn' + (className ? ' ' + className : '');
@@ -176,10 +181,11 @@
       row.appendChild(passportBtn);
     }
 
-    row.appendChild(devBtn);
+    var nativeApp = isNativeApp();
+    if (!nativeApp) row.appendChild(devBtn);
     if (phone) {
-      var anchor = soundBtn || devBtn;
-      anchor.style.marginLeft = 'auto';
+      var anchor = soundBtn || (nativeApp ? null : devBtn);
+      if (anchor) anchor.style.marginLeft = 'auto';
     }
 
     document.body.appendChild(container);

@@ -43,7 +43,8 @@
     const urlParams = new URLSearchParams(window.location.search);
     dealNumber = parseInt(urlParams.get('deal') || '1', 10);
     drawMode = parseInt(urlParams.get('mode') || '1', 10);
-    isContinuing = urlParams.get('continue') === '1';
+    isContinuing = urlParams.get('continue') === '1' ||
+      (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
 
     const curated = window.CuratedDeals && window.CuratedDeals.contains(dealNumber);
     if (curated) {

@@ -48,12 +48,12 @@ const State = {
 // ---------------------------------------------------------------------------
 function initGame() {
   const params = window.Utils.getParams();
-  State.difficulty = params.difficulty || 'beginner';
-  State.level      = parseInt(params.level, 10) || 1;
-  State.mistakeLimit = MISTAKE_LIMITS[State.difficulty] || 3;
-
-  const isContinue = params.continue === '1' || params.continue === 'true';
+  const isContinue = params.continue === '1' || params.continue === 'true' ||
+    (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
   const active = isContinue ? window.Progress.getActiveGame() : null;
+  State.difficulty = params.difficulty || (active && active.difficulty) || 'beginner';
+  State.level      = parseInt(params.level, 10) || (active && active.level) || 1;
+  State.mistakeLimit = MISTAKE_LIMITS[State.difficulty] || 3;
 
   let puzzle, solution;
   let initialElapsed = 0;

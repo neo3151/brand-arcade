@@ -16,6 +16,7 @@ if (!fs.existsSync(destDir)) {
 
 function copyRecursive(src, dest) {
   if (!fs.existsSync(src)) return;
+  if (/\.bak(-|$)/.test(path.basename(src))) return;
   const stat = fs.statSync(src);
   if (stat.isDirectory()) {
     if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });

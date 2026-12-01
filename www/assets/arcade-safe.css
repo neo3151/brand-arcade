@@ -293,31 +293,9 @@ body:has(#btn-hub-dev-inspector) #arcade-inspector-pill {
   }
 }
 
-/* In-Game Live Dynamic Island HUD (always visible right below the hardware cutout during gameplay) */
+/* In-Game Live Dynamic Island HUD (Simulated overlay removed in favor of native iOS Live Activity) */
 #arcade-live-island {
-  position: fixed;
-  top: calc(var(--safe-top, env(safe-area-inset-top, 0px)) + 4px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1000010;
-  background: #000000;
-  color: var(--island-ink, #f6e7c1);
-  border: 1.5px solid var(--island-accent, #e6b325);
-  border-radius: 999px;
-  min-height: 44px;
-  width: min(268px, calc(100vw - 124px));
-  padding: 4px 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 14px rgba(0, 0, 0, 0.55);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.22s ease, background-color 0.22s ease, padding 0.22s ease;
-  box-sizing: border-box;
-  pointer-events: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: none !important;
 }
 
 /* When the live Dynamic Island is on screen during gameplay, make the left/right nav buttons compact 44pt circles so the Island has full center stage */

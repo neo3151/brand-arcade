@@ -1,4 +1,4 @@
-package com.gamingempire.arcadehub;
+package com.gamingempire.benchmarkarcade;
 
 import com.getcapacitor.BridgeActivity;
 

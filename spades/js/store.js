@@ -20,8 +20,16 @@
       name: 'Crimson Parlor',
       desc: 'Luxurious ruby red felt favored by high rollers.',
       price: 150,
-      previewBg: 'radial-gradient(circle, #7f1d1d 0%, #450a0a 100%)',
+      previewBg: 'radial-gradient(circle, #580a0a 0%, #220303 100%)',
       previewIcon: '♥️'
+    },
+    {
+      id: 'royal_sapphire',
+      name: 'Royal Sapphire',
+      desc: 'Monaco blue velvet baize with celestial spotlight.',
+      price: 200,
+      previewBg: 'radial-gradient(circle, #092f6b 0%, #03122c 100%)',
+      previewIcon: '🔷'
     },
     {
       id: 'obsidian_lounge',
@@ -59,6 +67,7 @@
       if (inv.unlockedTables.includes(tableId)) {
         inv.activeTable = tableId;
         window.Progress.saveInventory(inv);
+        localStorage.setItem('spades_table', tableId);
         return { success: true, active: true, msg: `${table.name} equipped!` };
       }
 
@@ -67,11 +76,13 @@
         inv.unlockedTables.push(tableId);
         inv.activeTable = tableId;
         window.Progress.saveInventory(inv);
+        localStorage.setItem('spades_table', tableId);
         return { success: true, active: true, msg: `Unlocked & equipped ${table.name}!` };
       }
 
       return { success: false, msg: 'Not enough coins!' };
-    }
+    },
+    TABLES: TABLES
   };
 
   window.Store = Store;

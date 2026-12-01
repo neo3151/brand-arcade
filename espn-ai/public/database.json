@@ -1,0 +1,1197 @@
+{
+  "models": [
+    {
+      "id": "claude-3-5-sonnet",
+      "name": "Claude 3.5 Sonnet",
+      "version": "2024-10-22 Upgrade",
+      "org": "Anthropic",
+      "orgShort": "ANT",
+      "logoColor": "#D97706",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Undisclosed Dense SOTA",
+      "benchmarks": {
+        "sweBenchVerified": 49,
+        "humanEval": 93.7,
+        "mmluPro": 78,
+        "math500": 78.3,
+        "gpqaDiamond": 65,
+        "arenaElo": 1327,
+        "speedTokPerSec": 78,
+        "ttftMs": 380,
+        "priceInPerM": 3,
+        "priceOutPerM": 15
+      },
+      "sources": [
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "LMSYS Arena Coding & General Category hold"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 24,
+      "losses": 2,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T13:28:11.146Z"
+    },
+    {
+      "id": "gpt-4o",
+      "name": "GPT-4o (Omni)",
+      "version": "2024-08-06 Edition",
+      "org": "OpenAI",
+      "orgShort": "OAI",
+      "logoColor": "#10A37F",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "128,000 tokens",
+      "parameters": "Multimodal Native",
+      "benchmarks": {
+        "sweBenchVerified": 38.8,
+        "humanEval": 90.2,
+        "mmluPro": 77.2,
+        "math500": 74.6,
+        "gpqaDiamond": 53.6,
+        "arenaElo": 1310,
+        "speedTokPerSec": 114,
+        "ttftMs": 235,
+        "priceInPerM": 2.5,
+        "priceOutPerM": 10
+      },
+      "sources": [
+        {
+          "sourceName": "OpenAI Eval Reports",
+          "url": "https://openai.com/index/hello-gpt-4o/",
+          "retrievedAt": "2024-08-10",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "LMSYS Arena Blind A/B battle sample size > 25,000"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 22,
+      "losses": 4,
+      "ties": 1,
+      "lastUpdated": "2026-10-28T13:28:11.147Z"
+    },
+    {
+      "id": "deepseek-v3",
+      "name": "DeepSeek V3",
+      "version": "671B MoE (37B active)",
+      "org": "DeepSeek AI",
+      "orgShort": "DSK",
+      "logoColor": "#2563EB",
+      "division": "Open Source Cup",
+      "license": "Open Weights",
+      "contextWindow": "128,000 tokens",
+      "parameters": "671B MoE / Multi-head Latent Attention",
+      "benchmarks": {
+        "sweBenchVerified": 42,
+        "humanEval": 89.6,
+        "mmluPro": 75.9,
+        "math500": 90.2,
+        "gpqaDiamond": 59.1,
+        "arenaElo": 1298,
+        "speedTokPerSec": 64,
+        "ttftMs": 420,
+        "priceInPerM": 0.14,
+        "priceOutPerM": 0.28
+      },
+      "sources": [
+        {
+          "sourceName": "DeepSeek V3 Technical Report",
+          "url": "https://github.com/deepseek-ai/DeepSeek-V3",
+          "retrievedAt": "2024-12-26",
+          "verified": true,
+          "notes": "$5.58M training budget / FP8 native execution"
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "LMSYS Arena Open Weights title match"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 19,
+      "losses": 5,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T13:28:11.147Z"
+    },
+    {
+      "id": "deepseek-r1",
+      "name": "DeepSeek R1",
+      "version": "Reasoning SOTA",
+      "org": "DeepSeek AI",
+      "orgShort": "DSK",
+      "logoColor": "#1D4ED8",
+      "division": "Reasoning & Math",
+      "license": "Open Weights",
+      "contextWindow": "128,000 tokens",
+      "parameters": "671B MoE Reinforcement Learning",
+      "benchmarks": {
+        "sweBenchVerified": 49.2,
+        "humanEval": 92.5,
+        "mmluPro": 84,
+        "math500": 97.3,
+        "gpqaDiamond": 71.5,
+        "arenaElo": 1361,
+        "speedTokPerSec": 46,
+        "ttftMs": 950,
+        "priceInPerM": 0.55,
+        "priceOutPerM": 2.19
+      },
+      "sources": [
+        {
+          "sourceName": "DeepSeek R1 Report & HuggingFace",
+          "url": "https://github.com/deepseek-ai/DeepSeek-R1",
+          "retrievedAt": "2025-01-20",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "LMSYS Arena Week 4 update - Reasoning surge"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 21,
+      "losses": 2,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T13:28:11.148Z"
+    },
+    {
+      "id": "openai-o1",
+      "name": "OpenAI o1",
+      "version": "2024-12 Full Reasoning",
+      "org": "OpenAI",
+      "orgShort": "OAI",
+      "logoColor": "#059669",
+      "division": "Reasoning & Math",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Deliberation RL Scaling",
+      "benchmarks": {
+        "sweBenchVerified": 48.9,
+        "humanEval": 92.4,
+        "mmluPro": 83.2,
+        "math500": 96.4,
+        "gpqaDiamond": 75.7,
+        "arenaElo": 1345,
+        "speedTokPerSec": 40,
+        "ttftMs": 1200,
+        "priceInPerM": 15,
+        "priceOutPerM": 60
+      },
+      "sources": [
+        {
+          "sourceName": "OpenAI o1 System Card",
+          "url": "https://openai.com/index/learning-to-reason-with-llms/",
+          "retrievedAt": "2024-12-15",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "LMSYS Arena Verified human evaluation battles"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 20,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T13:28:11.148Z"
+    },
+    {
+      "id": "gemini-1-5-pro",
+      "name": "Gemini 1.5 Pro",
+      "version": "002 Release",
+      "org": "Google DeepMind",
+      "orgShort": "GOOG",
+      "logoColor": "#4285F4",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "2,000,000 tokens",
+      "parameters": "Ultra Long MoE",
+      "benchmarks": {
+        "sweBenchVerified": 37,
+        "humanEval": 84.1,
+        "mmluPro": 72.8,
+        "math500": 67.7,
+        "gpqaDiamond": 58.5,
+        "arenaElo": 1291,
+        "speedTokPerSec": 70,
+        "ttftMs": 460,
+        "priceInPerM": 3.5,
+        "priceOutPerM": 10.5
+      },
+      "sources": [
+        {
+          "sourceName": "Google DeepMind Tech Report",
+          "url": "https://deepmind.google/technologies/gemini/",
+          "retrievedAt": "2024-09-24",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "LMSYS Arena Long-context prompt evaluations"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 18,
+      "losses": 6,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T13:28:11.148Z"
+    },
+    {
+      "id": "gemini-2-0-flash",
+      "name": "Gemini 2.0 Flash",
+      "version": "Experimental SOTA",
+      "org": "Google DeepMind",
+      "orgShort": "GOOG",
+      "logoColor": "#3B82F6",
+      "division": "Edge & Local",
+      "license": "Proprietary",
+      "contextWindow": "1,000,000 tokens",
+      "parameters": "High Throughput Native Multimodal",
+      "benchmarks": {
+        "sweBenchVerified": 41.2,
+        "humanEval": 89.8,
+        "mmluPro": 75,
+        "math500": 82,
+        "gpqaDiamond": 56,
+        "arenaElo": 1305,
+        "speedTokPerSec": 188,
+        "ttftMs": 190,
+        "priceInPerM": 0.1,
+        "priceOutPerM": 0.4
+      },
+      "sources": [
+        {
+          "sourceName": "Google AI Studio Leaderboard",
+          "url": "https://ai.google.dev/",
+          "retrievedAt": "2024-12-15",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "LMSYS Arena Experimental speed trials"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 17,
+      "losses": 4,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T13:28:11.148Z"
+    },
+    {
+      "id": "llama-3-1-405b",
+      "name": "Llama 3.1 405B",
+      "version": "Instruct FP16",
+      "org": "Meta AI",
+      "orgShort": "META",
+      "logoColor": "#0081FB",
+      "division": "Open Source Cup",
+      "license": "Open Weights",
+      "contextWindow": "128,000 tokens",
+      "parameters": "405B Dense Flagship",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 89,
+        "mmluPro": 73.3,
+        "math500": 73.8,
+        "gpqaDiamond": 51.1,
+        "arenaElo": 1279,
+        "speedTokPerSec": 30,
+        "ttftMs": 620,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 3
+      },
+      "sources": [
+        {
+          "sourceName": "Meta AI Llama 3.1 Paper",
+          "url": "https://ai.meta.com/llama/",
+          "retrievedAt": "2024-07-23",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "LMSYS Arena FP16 open-source baseline"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 17,
+      "losses": 7,
+      "ties": 1,
+      "lastUpdated": "2026-10-28T13:28:11.149Z"
+    },
+    {
+      "id": "qwen-2-5-coder-32b",
+      "name": "Qwen 2.5 Coder 32B",
+      "version": "Instruct",
+      "org": "Alibaba Cloud",
+      "orgShort": "QWEN",
+      "logoColor": "#8B5CF6",
+      "division": "Autonomous Coding",
+      "license": "Apache 2.0",
+      "contextWindow": "128,000 tokens",
+      "parameters": "32B Dense Code Specialist",
+      "benchmarks": {
+        "sweBenchVerified": 35.8,
+        "humanEval": 92.7,
+        "mmluPro": 71.4,
+        "math500": 84.2,
+        "gpqaDiamond": 48,
+        "arenaElo": 1265,
+        "speedTokPerSec": 94,
+        "ttftMs": 280,
+        "priceInPerM": 0.2,
+        "priceOutPerM": 0.4
+      },
+      "sources": [
+        {
+          "sourceName": "Qwen 2.5 Coder Technical Report",
+          "url": "https://github.com/QwenLM/Qwen2.5-Coder",
+          "retrievedAt": "2024-11-12",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "LMSYS Arena Coding specialized category"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 15,
+      "losses": 8,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T13:28:11.149Z"
+    },
+    {
+      "id": "devin-cognition",
+      "name": "Devin",
+      "version": "v2.1 Autonomous Engine",
+      "org": "Cognition AI",
+      "orgShort": "COG",
+      "logoColor": "#EC4899",
+      "division": "Autonomous Coding",
+      "license": "Proprietary",
+      "contextWindow": "Infinite Shell State",
+      "parameters": "Multi-turn Autonomous Agent",
+      "benchmarks": {
+        "sweBenchVerified": 89.4,
+        "humanEval": 95,
+        "mmluPro": 79,
+        "math500": 88,
+        "gpqaDiamond": 64,
+        "arenaElo": 1315,
+        "speedTokPerSec": 50,
+        "ttftMs": 500,
+        "priceInPerM": 5,
+        "priceOutPerM": 15
+      },
+      "sources": [
+        {
+          "sourceName": "Cognition AI Evaluation Logs",
+          "url": "https://cognition.ai/blog",
+          "retrievedAt": "2025-01-15",
+          "verified": true
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        }
+      ],
+      "wins": 16,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T13:28:11.146Z"
+    },
+    {
+      "id": "openai-o3",
+      "name": "OpenAI o3",
+      "version": "Frontier Reasoning Verifier",
+      "org": "OpenAI",
+      "orgShort": "OAI",
+      "logoColor": "#14B8A6",
+      "division": "Reasoning & Math",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Test-Time Search & Verification Core",
+      "benchmarks": {
+        "sweBenchVerified": 71.7,
+        "humanEval": 96.8,
+        "mmluPro": 87.5,
+        "math500": 98.4,
+        "gpqaDiamond": 87.7,
+        "arenaElo": 1385,
+        "speedTokPerSec": 52,
+        "ttftMs": 850,
+        "priceInPerM": 15,
+        "priceOutPerM": 60
+      },
+      "sources": [
+        {
+          "sourceName": "OpenAI o3 Frontier Evaluation & AISPN Bridge",
+          "url": "https://openai.com/",
+          "retrievedAt": "2025-02-01",
+          "verified": true,
+          "notes": "Singularity Dunker — 71.7% SWE-bench Verified & 87.7% GPQA Diamond"
+        }
+      ],
+      "wins": 26,
+      "losses": 1,
+      "ties": 0,
+      "lastUpdated": "2025-02-01T12:00:00Z"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "version": "Predictive Multi-File Fusion",
+      "org": "Anysphere",
+      "orgShort": "CUR",
+      "logoColor": "#0091FF",
+      "division": "Autonomous Coding",
+      "license": "Proprietary",
+      "contextWindow": "Codebase-Wide RAG + Shadow Workspace",
+      "parameters": "Speculative Diff Edit Engine",
+      "benchmarks": {
+        "sweBenchVerified": 62.4,
+        "humanEval": 95.2,
+        "mmluPro": 80.5,
+        "math500": 86,
+        "gpqaDiamond": 66,
+        "arenaElo": 1340,
+        "speedTokPerSec": 165,
+        "ttftMs": 120,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 5
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Trading Card Bridge",
+          "url": "https://cursor.com/",
+          "retrievedAt": "2025-02-10",
+          "verified": true,
+          "notes": "Predictive Diff Sprinter — Ghost-text completion & instant multi-file diffs"
+        }
+      ],
+      "wins": 21,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2025-02-10T12:00:00Z"
+    },
+    {
+      "id": "grok-3",
+      "name": "Grok 3",
+      "version": "Colossus 100k-GPU Flagship",
+      "org": "xAI",
+      "orgShort": "XAI",
+      "logoColor": "#3B82F6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "1,000,000 tokens",
+      "parameters": "Colossus Supercluster Dense + Think",
+      "benchmarks": {
+        "sweBenchVerified": 58.5,
+        "humanEval": 94.6,
+        "mmluPro": 84.8,
+        "math500": 95.8,
+        "gpqaDiamond": 79.2,
+        "arenaElo": 1402,
+        "speedTokPerSec": 118,
+        "ttftMs": 260,
+        "priceInPerM": 3,
+        "priceOutPerM": 15
+      },
+      "sources": [
+        {
+          "sourceName": "LMSYS Chatbot Arena & AISPN Card Bridge",
+          "url": "https://x.ai/",
+          "retrievedAt": "2025-02-20",
+          "verified": true,
+          "notes": "First model to cross 1400 Elo in Chatbot Arena; Frontier Quarterback"
+        }
+      ],
+      "wins": 23,
+      "losses": 2,
+      "ties": 0,
+      "lastUpdated": "2025-02-20T12:00:00Z"
+    },
+    {
+      "id": "deepseek-v41-flash-1017",
+      "name": "Deepseek V4.1 Flash 1017",
+      "version": "Flash 1017 Supersonic",
+      "org": "DeepSeek AI",
+      "orgShort": "DSK",
+      "logoColor": "#06B6D4",
+      "division": "Edge & Local",
+      "license": "Open Weights",
+      "contextWindow": "256,000 tokens",
+      "parameters": "Sub-Second Flash MoE Decoder",
+      "benchmarks": {
+        "sweBenchVerified": 51.4,
+        "humanEval": 93.2,
+        "mmluPro": 81,
+        "math500": 92.8,
+        "gpqaDiamond": 68.4,
+        "arenaElo": 1336,
+        "speedTokPerSec": 240,
+        "ttftMs": 110,
+        "priceInPerM": 0.1,
+        "priceOutPerM": 0.25
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Curation Bridge",
+          "url": "https://huggingface.co/deepseek-ai",
+          "retrievedAt": "2026-10-27",
+          "verified": true,
+          "notes": "Supersonic Wide Receiver — Sub-second Flash token decoding & ionization arcs"
+        }
+      ],
+      "wins": 18,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-27T15:00:00Z"
+    },
+    {
+      "id": "flint",
+      "name": "Flint",
+      "version": "Recursive Symbolic v1",
+      "org": "RecursiveSI",
+      "orgShort": "RSI",
+      "logoColor": "#F97316",
+      "division": "Reasoning & Math",
+      "license": "Open Weights",
+      "contextWindow": "128,000 tokens",
+      "parameters": "Recursive Symbolic Inference Engine",
+      "benchmarks": {
+        "sweBenchVerified": 56.2,
+        "humanEval": 94.8,
+        "mmluPro": 82.4,
+        "math500": 94.5,
+        "gpqaDiamond": 74,
+        "arenaElo": 1348,
+        "speedTokPerSec": 96,
+        "ttftMs": 240,
+        "priceInPerM": 0.5,
+        "priceOutPerM": 1.5
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Curation Bridge",
+          "url": "https://huggingface.co/",
+          "retrievedAt": "2026-10-27",
+          "verified": true,
+          "notes": "Recursive Baseline Ace (Tennis) — Spark plasma drive & court vector graphs"
+        }
+      ],
+      "wins": 19,
+      "losses": 2,
+      "ties": 0,
+      "lastUpdated": "2026-10-27T15:30:00Z"
+    },
+    {
+      "id": "devin",
+      "name": "Devin",
+      "version": "Autonomous Closer (Baseball / Pitcher)",
+      "org": "Cognition",
+      "orgShort": "COG",
+      "logoColor": "#EC4899",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Magenta-pink carbon armor",
+      "benchmarks": {
+        "sweBenchVerified": 57,
+        "humanEval": 97,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1367,
+        "speedTokPerSec": 135,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Autonomous Closer (Baseball / Pitcher) — Self-compiling software core & test verification"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T05:32:36.469Z"
+    }
+  ],
+  "weights": {
+    "coding": 0.35,
+    "reasoning": 0.25,
+    "knowledge": 0.15,
+    "arenaElo": 0.15,
+    "efficiency": 0.1
+  },
+  "syncLogs": [
+    {
+      "id": "watcher-scan-1793194091150",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T13:28:10.602Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793194091149",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T13:28:11.137Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793194091146",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-10-28T13:28:11.137Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793194091142",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T13:28:11.137Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793192291182",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T12:58:10.588Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793192291182",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T12:58:11.165Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793192291179",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-10-28T12:58:11.165Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793192291170",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T12:58:11.165Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793190491220",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T12:28:10.576Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793190491220",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T12:28:11.205Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793190491216",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-10-28T12:28:11.205Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793190491212",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T12:28:11.205Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793188691069",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T11:58:10.563Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793188691069",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T11:58:11.056Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793188691066",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-10-28T11:58:11.056Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793188691064",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T11:58:11.056Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793186891189",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T11:28:10.554Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793186891188",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T11:28:11.172Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793186891185",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-10-28T11:28:11.172Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793186891180",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T11:28:11.172Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793185091087",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T10:58:10.537Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793185091086",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T10:58:11.069Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793185091083",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-10-28T10:58:11.069Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793185091078",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T10:58:11.069Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793183291216",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T10:28:10.525Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793183291216",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T10:28:11.196Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793183291213",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-10-28T10:28:11.196Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793183291204",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T10:28:11.196Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793181491289",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T09:58:10.511Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793181491289",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T09:58:11.273Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793181491285",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-10-28T09:58:11.273Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793181491281",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T09:58:11.273Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793179691169",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T09:28:10.495Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793179691169",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T09:28:11.155Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793179691166",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-10-28T09:28:11.155Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793179691160",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T09:28:11.155Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793177890998",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T08:58:10.482Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793177890998",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T08:58:10.982Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793177890995",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-10-28T08:58:10.982Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793177890990",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T08:58:10.982Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793176091075",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T08:28:10.469Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793176091074",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T08:28:11.056Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793176091070",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-10-28T08:28:11.056Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793176091065",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T08:28:11.056Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793174291089",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T07:58:10.454Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793174291088",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T07:58:11.075Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793174291085",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-10-28T07:58:11.075Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793174291081",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T07:58:11.075Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793172491051",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-10-28T07:28:10.440Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793172491050",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-10-28T07:28:11.035Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    }
+  ],
+  "previousRanks": {
+    "deepseek-r1": 2,
+    "claude-3-5-sonnet": 1,
+    "openai-o1": 3,
+    "gpt-4o": 4,
+    "gemini-2-0-flash": 7,
+    "deepseek-v3": 6,
+    "gemini-1-5-pro": 5,
+    "llama-3-1-405b": 8,
+    "qwen-2-5-coder-32b": 9,
+    "devin-cognition": 10
+  }
+}

@@ -7,8 +7,8 @@
   var parts = location.pathname.split('/').filter(Boolean);
   if (parts.length && /\.[a-z0-9]+$/i.test(parts[parts.length - 1])) parts.pop();
   if (parts.length < 1) return;
-  var prefix = '';
-  for (var i = 0; i < parts.length; i++) prefix += '../';
+  var inWww = location.pathname.includes('/www/');
+  var prefix = inWww ? '../../' : '../';
   document.write(
     '<link rel="stylesheet" href="' + prefix + 'assets/arcade-cosmetics.css">' +
     '<script src="' + prefix + 'assets/arcade-store-config.js"><\/script>' +
@@ -23,6 +23,17 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Royal Spades Table</title>
+  <style>
+    #arcade-live-island, .arcade-live-island, [id*="arcade-live-island"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      height: 0 !important;
+      width: 0 !important;
+      overflow: hidden !important;
+    }
+  </style>
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/mobile-simulator.css">
   <link rel="stylesheet" href="css/game.css">
@@ -79,7 +90,13 @@
                 <span>🔒 Spades Locked</span>
               </div>
 
-              <div style="display:flex;gap:0.6rem;align-items:center;">
+              <div style="display:flex;gap:0.4rem;align-items:center;">
+                <button id="table-theme-btn" style="background:rgba(212,175,55,0.15);border:1px solid rgba(212,175,55,0.45);color:#fef08a;padding:0.2rem 0.45rem;border-radius:6px;font-size:0.7rem;font-weight:800;cursor:pointer;" title="Change Table Look">
+                  ♠️ Felt
+                </button>
+                <button id="diff-badge-btn" style="background:rgba(245,158,11,0.15);border:1px solid var(--royal-gold);color:var(--royal-gold-light);padding:0.2rem 0.45rem;border-radius:6px;font-size:0.7rem;font-weight:800;cursor:pointer;" title="Change Opponent Difficulty">
+                  🦈 Lv. 3
+                </button>
                 <button id="view-last-trick-btn" style="background:none;border:none;color:#a7f3d0;font-size:0.75rem;font-weight:700;cursor:pointer;">
                   Last Trick 👁️
                 </button>
@@ -94,22 +111,22 @@
           <main class="spades-table" id="spades-table">
             <!-- North (Partner) -->
             <div class="player-pod pod-north" id="pod-north">
-              <div class="pod-avatar">🎩</div>
-              <div class="pod-name">North (Partner)</div>
+              <div class="pod-avatar" id="avatar-north">🎩</div>
+              <div class="pod-name" id="name-north">Sir Arthur</div>
               <div class="pod-bid-info" id="bid-info-north">Bid: - | Won: 0</div>
             </div>
 
             <!-- West (Opponent) -->
             <div class="player-pod pod-west" id="pod-west">
-              <div class="pod-avatar">🦊</div>
-              <div class="pod-name">West</div>
+              <div class="pod-avatar" id="avatar-west">🦊</div>
+              <div class="pod-name" id="name-west">West</div>
               <div class="pod-bid-info" id="bid-info-west">Bid: - | Won: 0</div>
             </div>
 
             <!-- East (Opponent) -->
             <div class="player-pod pod-east" id="pod-east">
-              <div class="pod-avatar">🦅</div>
-              <div class="pod-name">East</div>
+              <div class="pod-avatar" id="avatar-east">🦅</div>
+              <div class="pod-name" id="name-east">East</div>
               <div class="pod-bid-info" id="bid-info-east">Bid: - | Won: 0</div>
             </div>
 
@@ -290,30 +307,238 @@
     </div>
   </div>
 
+  <!-- Difficulty Modal -->
+  <div id="difficulty-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 style="font-family:var(--font-title);color:var(--royal-gold-light);font-size:1.15rem;margin-bottom:0.4rem;text-align:center;">
+        Opponent Difficulty
+      </h3>
+      <p style="font-size:0.73rem;color:#cbd5e1;text-align:center;margin-bottom:0.85rem;">
+        Choose your opponent team's skill tier (1 to 5):
+      </p>
+      <div id="diff-modal-cards" style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1.1rem;">
+        <!-- Populated by JS -->
+      </div>
+      <button id="close-diff-modal-btn" class="btn btn--secondary btn--full">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- Felt Selection Modal -->
+  <div id="felt-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 style="font-family:var(--font-title);color:var(--royal-gold-light);font-size:1.15rem;margin-bottom:0.4rem;text-align:center;">
+        Table Look & Felt
+      </h3>
+      <p style="font-size:0.73rem;color:#cbd5e1;text-align:center;margin-bottom:0.85rem;">
+        Choose your casino felt styling:
+      </p>
+      <div id="felt-modal-cards" style="display:flex;flex-direction:column;gap:0.45rem;margin-bottom:1.1rem;">
+        <!-- Populated by JS -->
+      </div>
+      <button id="close-felt-modal-btn" class="btn btn--secondary btn--full">
+        Done
+      </button>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script src="js/utils.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/cards.js"></script>
   <script src="../../assets/fair-play.js" onerror="this.onerror=null;this.src='../assets/fair-play.js';"></script>
   <script src="js/progress.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/spades-engine.js"></script>
   <script src="js/ai-player.js"></script>
   <script src="js/mobile-shell.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const { mode, target, continue: isContinue } = window.Utils.getQueryParams();
+      const { mode, target, difficulty: urlDiff, table: urlTable, continue: isContinue } = window.Utils.getQueryParams();
+      const isReload = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
       const isTwosWild = mode === 'twos_wild';
       const targetScore = target || 500;
 
-      // Update HUD Labels
-      document.getElementById('hud-mode-pill').textContent = isTwosWild ? "2'S WILD 👑" : "CLASSIC";
-      document.getElementById('hud-target-pill').textContent = targetScore;
+      // Selectable Table Felts
+      const viewport = document.querySelector('.game-viewport');
+      const TABLE_THEMES = [
+        { id: 'emerald_velvet', name: 'Midnight Emerald', icon: '♠️', desc: 'Monte Carlo velvet' },
+        { id: 'crimson_parlor', name: 'Crimson Parlor', icon: '♥️', desc: 'Ruby red high-roller felt' },
+        { id: 'royal_sapphire', name: 'Royal Sapphire', icon: '🔷', desc: 'Monaco blue velvet baize' },
+        { id: 'obsidian_lounge', name: 'Obsidian Velvet', icon: '💎', desc: 'Midnight charcoal teal glow' },
+        { id: 'imperial_gold', name: 'Imperial Gold', icon: '👑', desc: 'Gilded amber sovereign baize' }
+      ];
+
+      let currentTable = urlTable || localStorage.getItem('spades_table') || 'emerald_velvet';
+
+      function applyTableTheme(tableId) {
+        if (!tableId || !TABLE_THEMES.some(t => t.id === tableId)) {
+          tableId = 'emerald_velvet';
+        }
+        currentTable = tableId;
+        localStorage.setItem('spades_table', tableId);
+        if (window.Progress && window.Progress.getInventory) {
+          try {
+            const inv = window.Progress.getInventory();
+            inv.activeTable = tableId;
+            window.Progress.saveInventory(inv);
+          } catch (e) {}
+        }
+        if (viewport) {
+          TABLE_THEMES.forEach(t => viewport.classList.remove(`theme-${t.id}`));
+          viewport.classList.add(`theme-${tableId}`);
+        }
+        const feltBtn = document.getElementById('table-theme-btn');
+        const matched = TABLE_THEMES.find(t => t.id === tableId);
+        if (feltBtn && matched) {
+          feltBtn.textContent = `${matched.icon} Felt`;
+        }
+      }
+
+      function renderFeltModalList() {
+        const container = document.getElementById('felt-modal-cards');
+        if (!container) return;
+        container.innerHTML = '';
+
+        TABLE_THEMES.forEach(theme => {
+          const isAct = (theme.id === currentTable);
+          const btn = document.createElement('button');
+          btn.style.cssText = `
+            display:flex;align-items:center;justify-content:space-between;
+            padding:0.55rem 0.75rem;border-radius:10px;cursor:pointer;text-align:left;
+            border:1.5px solid ${isAct ? 'var(--royal-gold)' : 'var(--silver-border)'};
+            background:${isAct ? 'rgba(6,78,59,0.95)' : 'rgba(2,44,34,0.7)'};
+            color:#fff;transition:all 0.15s ease;
+          `;
+          btn.innerHTML = `
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+              <span style="font-size:1.3rem;">${theme.icon}</span>
+              <div>
+                <div style="font-weight:800;font-size:0.8rem;color:${isAct ? 'var(--royal-gold)' : '#fff'};">
+                  ${theme.name}
+                </div>
+                <div style="font-size:0.65rem;color:#94a3b8;margin-top:0.15rem;">
+                  ${theme.desc}
+                </div>
+              </div>
+            </div>
+            ${isAct ? '<span style="color:var(--royal-gold);font-weight:900;font-size:0.95rem;">✓</span>' : ''}
+          `;
+          btn.addEventListener('click', () => {
+            applyTableTheme(theme.id);
+            renderFeltModalList();
+            if (window.AudioController && window.AudioController.playClick) {
+              window.AudioController.playClick();
+            }
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      const tableThemeBtn = document.getElementById('table-theme-btn');
+      if (tableThemeBtn) {
+        tableThemeBtn.addEventListener('click', () => {
+          renderFeltModalList();
+          window.Utils.openModal('felt-modal');
+        });
+      }
+      const closeFeltModalBtn = document.getElementById('close-felt-modal-btn');
+      if (closeFeltModalBtn) {
+        closeFeltModalBtn.addEventListener('click', () => {
+          window.Utils.closeModal('felt-modal');
+        });
+      }
+
+      applyTableTheme(currentTable);
+
+      // Opponent Difficulty & Themed Characters
+      const tiers = window.AIPlayer ? window.AIPlayer.DIFFICULTY_TIERS : {};
+      const partnerProfile = window.AIPlayer ? window.AIPlayer.PARTNER_PROFILE : { name: 'Sir Arthur', avatar: '🎩' };
+      let currentDifficulty = parseInt(urlDiff, 10) || parseInt(localStorage.getItem('spades_difficulty'), 10) || 3;
+
+      function applyDifficulty(level) {
+        currentDifficulty = level;
+        localStorage.setItem('spades_difficulty', level);
+        const t = tiers[level] || tiers[3];
+
+        const badgeBtn = document.getElementById('diff-badge-btn');
+        if (badgeBtn && t) badgeBtn.textContent = `${t.icon} Lv. ${t.level}`;
+
+        const westName = document.getElementById('name-west');
+        const westAvatar = document.getElementById('avatar-west');
+        if (westName && t) westName.textContent = t.west.name;
+        if (westAvatar && t) westAvatar.textContent = t.west.avatar;
+
+        const eastName = document.getElementById('name-east');
+        const eastAvatar = document.getElementById('avatar-east');
+        if (eastName && t) eastName.textContent = t.east.name;
+        if (eastAvatar && t) eastAvatar.textContent = t.east.avatar;
+
+        const northName = document.getElementById('name-north');
+        const northAvatar = document.getElementById('avatar-north');
+        if (northName) northName.textContent = `${partnerProfile.name} (Partner)`;
+        if (northAvatar) northAvatar.textContent = partnerProfile.avatar;
+
+        renderDifficultyModalList();
+      }
+
+      function renderDifficultyModalList() {
+        const container = document.getElementById('diff-modal-cards');
+        if (!container) return;
+        container.innerHTML = '';
+
+        for (let l = 1; l <= 5; l++) {
+          const t = tiers[l];
+          if (!t) continue;
+          const isAct = (l === currentDifficulty);
+          const btn = document.createElement('button');
+          btn.style.cssText = `
+            display:flex;align-items:center;justify-content:space-between;
+            padding:0.5rem 0.75rem;border-radius:10px;cursor:pointer;text-align:left;
+            border:1.5px solid ${isAct ? 'var(--royal-gold)' : 'var(--silver-border)'};
+            background:${isAct ? 'rgba(6,78,59,0.95)' : 'rgba(2,44,34,0.7)'};
+            color:#fff;transition:all 0.15s ease;
+          `;
+          btn.innerHTML = `
+            <div>
+              <div style="font-weight:800;font-size:0.8rem;color:${isAct ? 'var(--royal-gold)' : '#fff'};">
+                ${t.icon} Level ${t.level}: ${t.name}
+              </div>
+              <div style="font-size:0.65rem;color:#94a3b8;margin-top:0.15rem;">
+                ${t.west.avatar} ${t.west.name} & ${t.east.avatar} ${t.east.name} · ${t.subtitle}
+              </div>
+            </div>
+            ${isAct ? '<span style="color:var(--royal-gold);font-weight:900;font-size:0.95rem;">✓</span>' : ''}
+          `;
+          btn.addEventListener('click', () => {
+            applyDifficulty(l);
+          });
+          container.appendChild(btn);
+        }
+      }
+
+      const diffBadgeBtn = document.getElementById('diff-badge-btn');
+      if (diffBadgeBtn) {
+        diffBadgeBtn.addEventListener('click', () => {
+          renderDifficultyModalList();
+          window.Utils.openModal('difficulty-modal');
+        });
+      }
+      const closeDiffModalBtn = document.getElementById('close-diff-modal-btn');
+      if (closeDiffModalBtn) {
+        closeDiffModalBtn.addEventListener('click', () => {
+          window.Utils.closeModal('difficulty-modal');
+        });
+      }
+
+      applyDifficulty(currentDifficulty);
 
       let engine = null;
       let isAiPlaying = false;
 
       // Initialize or Resume Engine
-      if (isContinue) {
+      if (isContinue || isReload) {
         const saved = window.Progress.getActiveGame();
         if (saved) {
           engine = window.SpadesEngine.fromJSON(saved);
@@ -327,6 +552,10 @@
         });
         engine.startNewHand();
       }
+
+      // Update HUD Labels
+      document.getElementById('hud-mode-pill').textContent = engine.isTwosWild ? "2'S WILD 👑" : "CLASSIC";
+      document.getElementById('hud-target-pill').textContent = engine.targetScore;
 
       // UI Elements
       const humanHandEl = document.getElementById('human-hand');
@@ -415,10 +644,11 @@
 
       // Render Trick Arena
       function renderTrick(cardsToRender = null) {
+        const t = tiers[currentDifficulty] || tiers[3];
         const labels = {
-          north: 'North',
-          west: 'West',
-          east: 'East',
+          north: partnerProfile.name,
+          west: t ? t.west.name : 'West',
+          east: t ? t.east.name : 'East',
           south: 'You'
         };
 
@@ -469,11 +699,14 @@
             }
           }
 
-          // Fan positioning
+          // Fan positioning with gentle arched curvature
           const xOffset = startX + idx * step;
           const rot = (idx - (total - 1) / 2) * 2.2;
+          const yArc = Math.pow(Math.abs(idx - (total - 1) / 2), 1.5) * 1.5;
           cardEl.style.left = `calc(50% + ${xOffset}px - ${cardWidth / 2}px)`;
-          cardEl.style.transform = `rotate(${rot}deg)`;
+          cardEl.style.setProperty('--card-rot', `${rot}deg`);
+          cardEl.style.setProperty('--card-y', `${yArc}px`);
+          cardEl.style.transform = `translateY(${yArc}px) rotate(${rot}deg)`;
           cardEl.style.zIndex = idx + 1;
 
           // Card Click Handler
@@ -493,9 +726,9 @@
                 window.Utils.showToast('Cannot lead Spades until broken or holding only trumps!', 'warning');
               }
               // Card shake
-              cardEl.style.transform = `rotate(${rot}deg) translateX(-4px)`;
-              setTimeout(() => cardEl.style.transform = `rotate(${rot}deg) translateX(4px)`, 80);
-              setTimeout(() => cardEl.style.transform = `rotate(${rot}deg)`, 160);
+              cardEl.style.transform = `translateY(${yArc}px) rotate(${rot}deg) translateX(-4px)`;
+              setTimeout(() => cardEl.style.transform = `translateY(${yArc}px) rotate(${rot}deg) translateX(4px)`, 80);
+              setTimeout(() => cardEl.style.transform = `translateY(${yArc}px) rotate(${rot}deg)`, 160);
               return;
             }
 
@@ -546,9 +779,14 @@
         if (player === 'south') {
           setStatusLine(`You played ${cardStr}`);
         } else {
-          const name = player === 'north' ? 'North' :
-                       player === 'west' ? 'West' : 'East';
-          setStatusLine(`${name} played ${cardStr}`);
+          const t = tiers[currentDifficulty] || tiers[3];
+          let name = 'North';
+          if (player === 'north') name = partnerProfile.name;
+          else if (player === 'west') name = t ? t.west.name : 'West';
+          else if (player === 'east') name = t ? t.east.name : 'East';
+
+          const reasonStr = (card && card._reason) ? ` · ${card._reason}` : '';
+          setStatusLine(`${name} played ${cardStr}${reasonStr}`);
         }
       }
 
@@ -603,7 +841,7 @@
         while (engine.phase === 'playing' && engine.turnPlayer !== 'south') {
           const aiPlayer = engine.turnPlayer;
 
-          const chosenCard = window.AIPlayer.chooseCard(aiPlayer, engine);
+          const chosenCard = window.AIPlayer.chooseCard(aiPlayer, engine, currentDifficulty);
           if (!chosenCard) break;
 
           const res = engine.playCard(aiPlayer, chosenCard.id);
@@ -670,13 +908,14 @@
 
         if (window.SoundFX) window.SoundFX.playTrickWin();
 
+        const t = tiers[currentDifficulty] || tiers[3];
         const winnerLabel = res.winner === 'south' ? 'You' :
-                            res.winner === 'north' ? 'North' :
-                            (res.winner === 'west' ? 'West' : 'East');
+                            res.winner === 'north' ? partnerProfile.name :
+                            (res.winner === 'west' ? (t ? t.west.name : 'West') : (t ? t.east.name : 'East'));
 
         const winCardStr = `${res.winningCard.rankStr}${res.winningCard.suitSymbol}`;
 
-        // Set status line: "North took the trick with A♠" (using res.winner and res.winningCard only)
+        // Set status line: "Sir Arthur took the trick with A♠"
         setStatusLine(`${winnerLabel} took the trick with ${winCardStr}`);
 
         // Hold all 4 cards on the table for 2500ms
@@ -723,15 +962,17 @@
       }
 
       function showGameOverModal() {
+        const t = tiers[currentDifficulty] || tiers[3];
+        const oppTeamName = t ? t.name : 'Opponents';
         const wonMatch = engine.scores.us >= engine.scores.them && engine.scores.us >= engine.targetScore;
         if (wonMatch) {
           document.getElementById('gameover-icon').textContent = '👑';
           document.getElementById('gameover-title').textContent = 'Match Victory!';
-          document.getElementById('gameover-subtitle').textContent = `Your partnership reached ${engine.scores.us} points!`;
+          document.getElementById('gameover-subtitle').textContent = `Your partnership defeated ${oppTeamName} with ${engine.scores.us} points!`;
         } else {
           document.getElementById('gameover-icon').textContent = '💀';
           document.getElementById('gameover-title').textContent = 'Match Defeat';
-          document.getElementById('gameover-subtitle').textContent = `The opponents won the match.`;
+          document.getElementById('gameover-subtitle').textContent = `${oppTeamName} won the match with ${engine.scores.them} points.`;
         }
 
         document.getElementById('final-us-score').textContent = engine.scores.us;
@@ -810,11 +1051,14 @@
               wrapper.style.alignItems = 'center';
               wrapper.style.gap = '4px';
 
+              const t = tiers[currentDifficulty] || tiers[3];
+              const pName = item.player === 'south' ? 'You' : item.player === 'north' ? partnerProfile.name : (item.player === 'west' ? (t ? t.west.name : 'West') : (t ? t.east.name : 'East'));
+
               const label = document.createElement('span');
               label.style.fontSize = '0.65rem';
               label.style.color = '#94a3b8';
               label.style.fontWeight = '700';
-              label.textContent = item.player === 'south' ? 'You' : item.player === 'north' ? 'Partner' : item.player.toUpperCase();
+              label.textContent = pName;
 
               wrapper.appendChild(label);
               wrapper.appendChild(cardEl);
@@ -822,7 +1066,8 @@
             }
 
             const winInfo = engine.evaluateTrickWinner(engine.lastTrick);
-            const winLabel = winInfo.player === 'south' ? 'You' : winInfo.player === 'north' ? 'Partner (North)' : winInfo.player.toUpperCase();
+            const t = tiers[currentDifficulty] || tiers[3];
+            const winLabel = winInfo.player === 'south' ? 'You' : winInfo.player === 'north' ? `${partnerProfile.name} (Partner)` : (winInfo.player === 'west' ? `${t ? t.west.name : 'West'}` : `${t ? t.east.name : 'East'}`);
             summaryText.textContent = `${winLabel} took this trick with ${winInfo.card.rankStr}${winInfo.card.suitSymbol}.`;
           } else {
             container.innerHTML = '<span style="color:#94a3b8;font-size:0.8rem;padding:1.5rem 0;">No tricks have been completed yet this hand.</span>';
@@ -847,12 +1092,13 @@
         updateHUD();
 
         if (engine.phase === 'bidding') {
-          setStatusLine("Bidding phase — place your bid");
+          setStatusLine(engine.redealCount ? "Redealt: a hand had no spades. Place your bid" : "Bidding phase — place your bid");
           processBiddingFlow();
         } else if (engine.phase === 'playing') {
           if (engine.turnPlayer !== 'south') {
-            const turnName = engine.turnPlayer === 'north' ? 'North' :
-                             engine.turnPlayer === 'west' ? 'West' : 'East';
+            const t = tiers[currentDifficulty] || tiers[3];
+            const turnName = engine.turnPlayer === 'north' ? partnerProfile.name :
+                             engine.turnPlayer === 'west' ? (t ? t.west.name : 'West') : (t ? t.east.name : 'East');
             setStatusLine(`${turnName}'s turn...`);
             processAiTurns();
           } else {
@@ -879,7 +1125,8 @@
 
           const partner = (ai === 'north') ? 'south' : (ai === 'west' ? 'east' : 'west');
           const pBid = engine.bids[partner];
-          const bid = window.AIPlayer.calculateBid(engine.hands[ai], isTwosWild, pBid);
+          const diffToUse = (ai === 'north') ? 5 : currentDifficulty;
+          const bid = window.AIPlayer.calculateBid(engine.hands[ai], isTwosWild, pBid, engine, ai, diffToUse);
           engine.setBid(ai, bid);
           updateHUD();
           persist();
@@ -889,11 +1136,11 @@
         if (engine.phase === 'bidding' && engine.turnPlayer === 'south') {
           const partnerBid = engine.bids.north;
           const pNote = partnerBid !== null 
-            ? `Partner (North) bid: ${partnerBid === 0 ? 'NIL' : partnerBid} tricks` 
-            : 'Partner (North) bids after you';
+            ? `${partnerProfile.name} (Partner) bid: ${partnerBid === 0 ? 'NIL' : partnerBid} tricks` 
+            : `${partnerProfile.name} (Partner) bids after you`;
           document.getElementById('bidding-partner-info').textContent = pNote;
 
-          const myEst = window.AIPlayer.calculateBid(engine.hands.south, isTwosWild, partnerBid);
+          const myEst = window.AIPlayer.calculateBid(engine.hands.south, isTwosWild, partnerBid, engine, 'south', 5);
           document.getElementById('bidding-ai-tip').textContent = `Suggested Bid: ${myEst === 0 ? 'NIL (0)' : myEst} tricks`;
 
           window.Utils.openModal('bidding-modal');
@@ -918,7 +1165,8 @@
 
             const partner = (ai === 'north') ? 'south' : (ai === 'west' ? 'east' : 'west');
             const pBid = engine.bids[partner];
-            const bid = window.AIPlayer.calculateBid(engine.hands[ai], isTwosWild, pBid);
+            const diffToUse = (ai === 'north') ? 5 : currentDifficulty;
+            const bid = window.AIPlayer.calculateBid(engine.hands[ai], isTwosWild, pBid, engine, ai, diffToUse);
             engine.setBid(ai, bid);
             updateHUD();
             persist();
@@ -930,8 +1178,9 @@
             updateHUD();
 
             if (engine.turnPlayer !== 'south') {
-              const leadName = engine.turnPlayer === 'north' ? 'North' :
-                               engine.turnPlayer === 'west' ? 'West' : 'East';
+              const t = tiers[currentDifficulty] || tiers[3];
+              const leadName = engine.turnPlayer === 'north' ? partnerProfile.name :
+                               engine.turnPlayer === 'west' ? (t ? t.west.name : 'West') : (t ? t.east.name : 'East');
               setStatusLine(`${leadName} leads first...`);
               await window.Utils.sleep(1000);
               processAiTurns();
