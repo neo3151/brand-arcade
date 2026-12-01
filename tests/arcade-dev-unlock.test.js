@@ -79,10 +79,9 @@ function main() {
   assert.strictEqual(missing.ok, false);
 
   const config = fs.readFileSync(path.join(root, 'assets/arcade-store-config.js'), 'utf8');
-  assert.strictEqual(checker.flagFrom(config), true, 'this branch ships the unlock on');
-  assert.ok(config.includes('TODO: set false before release'));
+  assert.strictEqual(checker.flagFrom(config), false, 'the shipped config keeps the unlock off');
   const live = checker.checkSource(config, 'assets/arcade-store-config.js');
-  assert.strictEqual(live.ok, false, 'the shipping check fails while the flag is true');
+  assert.strictEqual(live.ok, true, 'the shipping check passes with the flag off');
 
   const page = load([
     'assets/arcade-store-config.js',
@@ -92,6 +91,8 @@ function main() {
     'assets/arcade-content.js'
   ]);
   const store = page.ArcadeStore;
+  assert.strictEqual(store.devUnlockAll(), false);
+  page.ARCADE_DEV_UNLOCK_ALL = true;
   assert.strictEqual(store.devUnlockAll(), true);
   const entitlements = store.CATALOG.map(item => item.entitlementId).filter(Boolean);
   assert.ok(entitlements.length >= 20);
@@ -155,6 +156,7 @@ function main() {
     'assets/arcade-store.js',
     'assets/arcade-passport.js'
   ]);
+  passport.ARCADE_DEV_UNLOCK_ALL = true;
   assert.strictEqual(passport.ArcadePassport.applyTheme('vectrex', false), true);
   assert.strictEqual(passport.ArcadePassport.state.theme, 'vectrex');
   assert.strictEqual(passport.ArcadePassport.applyTheme('tron', false), true);

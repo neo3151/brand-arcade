@@ -41,6 +41,16 @@
       this.roundSummary = null;
     }
 
+    // Deal 52 cards: 13 to each player
+    dealCards() {
+      this.hands = { south: [], west: [], north: [], east: [] };
+      const deck = window.shuffleDeck(window.createDeck());
+      for (let i = 0; i < 52; i++) {
+        const player = this.players[i % 4];
+        this.hands[player].push(deck[i]);
+      }
+    }
+
     // Start a fresh hand deal
     startNewHand() {
       this.handNumber++;
@@ -50,11 +60,12 @@
       this.dealerIndex = (this.dealerIndex + 1) % 4;
       const dealer = this.players[this.dealerIndex];
 
-      // Deal 52 cards: 13 to each player
-      const deck = window.shuffleDeck(window.createDeck());
-      for (let i = 0; i < 52; i++) {
-        const player = this.players[i % 4];
-        this.hands[player].push(deck[i]);
+      // Misdeal rule: redeal while any hand has no spades (trump)
+      this.redealCount = 0;
+      this.dealCards();
+      while (this.redealCount < 50 && this.players.some(p => !this.hands[p].some(c => c.isTrump(this.isTwosWild)))) {
+        this.redealCount++;
+        this.dealCards();
       }
 
       // Sort all hands

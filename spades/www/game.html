@@ -1092,7 +1092,7 @@
         updateHUD();
 
         if (engine.phase === 'bidding') {
-          setStatusLine("Bidding phase — place your bid");
+          setStatusLine(engine.redealCount ? "Redealt: a hand had no spades. Place your bid" : "Bidding phase — place your bid");
           processBiddingFlow();
         } else if (engine.phase === 'playing') {
           if (engine.turnPlayer !== 'south') {

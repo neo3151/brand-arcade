@@ -482,6 +482,15 @@
       color: var(--neon-cyan);
     }
 
+    @media (max-width: 820px) {
+      .vibe-view-toggles { flex-wrap: wrap; width: 100%; }
+      .retro-search-box { flex: 1 1 100%; min-width: 0; }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .coin-door-keys { display: none; }
+    }
+
     /* ======================================================== */
     /* 3D ARCADE STAGE & PHYSICAL CABINET HERO                  */
     /* ======================================================== */
@@ -1480,7 +1489,7 @@
 
           <!-- Cabinet Coin Door -->
           <div class="cabinet-coin-door">
-            <span>KEYBOARD: [← / →] SELECT • [ENTER] PLAY • [R] ROULETTE</span>
+            <span class="coin-door-keys">KEYBOARD: [← / →] SELECT • [ENTER] PLAY • [R] ROULETTE</span>
             <div class="coin-slot-lit" id="coin-slot-btn" title="Insert Virtual Coin for SFX!">
               <span>🪙</span> 25¢ INSERT COIN
             </div>
