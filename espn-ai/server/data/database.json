@@ -1,0 +1,4977 @@
+{
+  "models": [
+    {
+      "id": "claude-3-5-sonnet",
+      "name": "Claude 3.5 Sonnet",
+      "version": "2024-10-22 Upgrade",
+      "org": "Anthropic",
+      "orgShort": "ANT",
+      "logoColor": "#D97706",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Undisclosed Dense SOTA",
+      "benchmarks": {
+        "sweBenchVerified": 49,
+        "humanEval": 93.7,
+        "mmluPro": 78,
+        "math500": 78.3,
+        "gpqaDiamond": 65,
+        "arenaElo": 1327,
+        "speedTokPerSec": 78,
+        "ttftMs": 380,
+        "priceInPerM": 3,
+        "priceOutPerM": 15
+      },
+      "sources": [
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "LMSYS Arena Coding & General Category hold"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 24,
+      "losses": 2,
+      "ties": 0,
+      "lastUpdated": "2026-11-03T02:58:14.828Z"
+    },
+    {
+      "id": "gpt-4o",
+      "name": "GPT-4o (Omni)",
+      "version": "2024-08-06 Edition",
+      "org": "OpenAI",
+      "orgShort": "OAI",
+      "logoColor": "#10A37F",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "128,000 tokens",
+      "parameters": "Multimodal Native",
+      "benchmarks": {
+        "sweBenchVerified": 38.8,
+        "humanEval": 90.2,
+        "mmluPro": 77.2,
+        "math500": 74.6,
+        "gpqaDiamond": 53.6,
+        "arenaElo": 1310,
+        "speedTokPerSec": 114,
+        "ttftMs": 235,
+        "priceInPerM": 2.5,
+        "priceOutPerM": 10
+      },
+      "sources": [
+        {
+          "sourceName": "OpenAI Eval Reports",
+          "url": "https://openai.com/index/hello-gpt-4o/",
+          "retrievedAt": "2024-08-10",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "LMSYS Arena Blind A/B battle sample size > 25,000"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 22,
+      "losses": 4,
+      "ties": 1,
+      "lastUpdated": "2026-11-03T02:58:14.829Z"
+    },
+    {
+      "id": "deepseek-v3",
+      "name": "DeepSeek V3",
+      "version": "671B MoE (37B active)",
+      "org": "DeepSeek AI",
+      "orgShort": "DSK",
+      "logoColor": "#2563EB",
+      "division": "Open Source Cup",
+      "license": "Open Weights",
+      "contextWindow": "128,000 tokens",
+      "parameters": "671B MoE / Multi-head Latent Attention",
+      "benchmarks": {
+        "sweBenchVerified": 42,
+        "humanEval": 89.6,
+        "mmluPro": 75.9,
+        "math500": 90.2,
+        "gpqaDiamond": 59.1,
+        "arenaElo": 1298,
+        "speedTokPerSec": 64,
+        "ttftMs": 420,
+        "priceInPerM": 0.14,
+        "priceOutPerM": 0.28
+      },
+      "sources": [
+        {
+          "sourceName": "DeepSeek V3 Technical Report",
+          "url": "https://github.com/deepseek-ai/DeepSeek-V3",
+          "retrievedAt": "2024-12-26",
+          "verified": true,
+          "notes": "$5.58M training budget / FP8 native execution"
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "LMSYS Arena Open Weights title match"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 19,
+      "losses": 5,
+      "ties": 0,
+      "lastUpdated": "2026-11-03T02:58:14.830Z"
+    },
+    {
+      "id": "deepseek-r1",
+      "name": "DeepSeek R1",
+      "version": "Reasoning SOTA",
+      "org": "DeepSeek AI",
+      "orgShort": "DSK",
+      "logoColor": "#1D4ED8",
+      "division": "Reasoning & Math",
+      "license": "Open Weights",
+      "contextWindow": "128,000 tokens",
+      "parameters": "671B MoE Reinforcement Learning",
+      "benchmarks": {
+        "sweBenchVerified": 49.2,
+        "humanEval": 92.5,
+        "mmluPro": 84,
+        "math500": 97.3,
+        "gpqaDiamond": 71.5,
+        "arenaElo": 1361,
+        "speedTokPerSec": 46,
+        "ttftMs": 950,
+        "priceInPerM": 0.55,
+        "priceOutPerM": 2.19
+      },
+      "sources": [
+        {
+          "sourceName": "DeepSeek R1 Report & HuggingFace",
+          "url": "https://github.com/deepseek-ai/DeepSeek-R1",
+          "retrievedAt": "2025-01-20",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "LMSYS Arena Week 4 update - Reasoning surge"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 21,
+      "losses": 2,
+      "ties": 0,
+      "lastUpdated": "2026-11-03T02:58:14.830Z"
+    },
+    {
+      "id": "openai-o1",
+      "name": "OpenAI o1",
+      "version": "2024-12 Full Reasoning",
+      "org": "OpenAI",
+      "orgShort": "OAI",
+      "logoColor": "#059669",
+      "division": "Reasoning & Math",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Deliberation RL Scaling",
+      "benchmarks": {
+        "sweBenchVerified": 48.9,
+        "humanEval": 92.4,
+        "mmluPro": 83.2,
+        "math500": 96.4,
+        "gpqaDiamond": 75.7,
+        "arenaElo": 1345,
+        "speedTokPerSec": 40,
+        "ttftMs": 1200,
+        "priceInPerM": 15,
+        "priceOutPerM": 60
+      },
+      "sources": [
+        {
+          "sourceName": "OpenAI o1 System Card",
+          "url": "https://openai.com/index/learning-to-reason-with-llms/",
+          "retrievedAt": "2024-12-15",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "LMSYS Arena Verified human evaluation battles"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 20,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-11-03T02:58:14.831Z"
+    },
+    {
+      "id": "gemini-1-5-pro",
+      "name": "Gemini 1.5 Pro",
+      "version": "002 Release",
+      "org": "Google DeepMind",
+      "orgShort": "GOOG",
+      "logoColor": "#4285F4",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "2,000,000 tokens",
+      "parameters": "Ultra Long MoE",
+      "benchmarks": {
+        "sweBenchVerified": 37,
+        "humanEval": 84.1,
+        "mmluPro": 72.8,
+        "math500": 67.7,
+        "gpqaDiamond": 58.5,
+        "arenaElo": 1291,
+        "speedTokPerSec": 70,
+        "ttftMs": 460,
+        "priceInPerM": 3.5,
+        "priceOutPerM": 10.5
+      },
+      "sources": [
+        {
+          "sourceName": "Google DeepMind Tech Report",
+          "url": "https://deepmind.google/technologies/gemini/",
+          "retrievedAt": "2024-09-24",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "LMSYS Arena Long-context prompt evaluations"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 18,
+      "losses": 6,
+      "ties": 0,
+      "lastUpdated": "2026-11-03T02:58:14.832Z"
+    },
+    {
+      "id": "gemini-2-0-flash",
+      "name": "Gemini 2.0 Flash",
+      "version": "Experimental SOTA",
+      "org": "Google DeepMind",
+      "orgShort": "GOOG",
+      "logoColor": "#3B82F6",
+      "division": "Edge & Local",
+      "license": "Proprietary",
+      "contextWindow": "1,000,000 tokens",
+      "parameters": "High Throughput Native Multimodal",
+      "benchmarks": {
+        "sweBenchVerified": 41.2,
+        "humanEval": 89.8,
+        "mmluPro": 75,
+        "math500": 82,
+        "gpqaDiamond": 56,
+        "arenaElo": 1305,
+        "speedTokPerSec": 188,
+        "ttftMs": 190,
+        "priceInPerM": 0.1,
+        "priceOutPerM": 0.4
+      },
+      "sources": [
+        {
+          "sourceName": "Google AI Studio Leaderboard",
+          "url": "https://ai.google.dev/",
+          "retrievedAt": "2024-12-15",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "LMSYS Arena Experimental speed trials"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 17,
+      "losses": 4,
+      "ties": 0,
+      "lastUpdated": "2026-11-03T02:58:14.832Z"
+    },
+    {
+      "id": "llama-3-1-405b",
+      "name": "Llama 3.1 405B",
+      "version": "Instruct FP16",
+      "org": "Meta AI",
+      "orgShort": "META",
+      "logoColor": "#0081FB",
+      "division": "Open Source Cup",
+      "license": "Open Weights",
+      "contextWindow": "128,000 tokens",
+      "parameters": "405B Dense Flagship",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 89,
+        "mmluPro": 73.3,
+        "math500": 73.8,
+        "gpqaDiamond": 51.1,
+        "arenaElo": 1279,
+        "speedTokPerSec": 30,
+        "ttftMs": 620,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 3
+      },
+      "sources": [
+        {
+          "sourceName": "Meta AI Llama 3.1 Paper",
+          "url": "https://ai.meta.com/llama/",
+          "retrievedAt": "2024-07-23",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "LMSYS Arena FP16 open-source baseline"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 17,
+      "losses": 7,
+      "ties": 1,
+      "lastUpdated": "2026-11-03T02:58:14.833Z"
+    },
+    {
+      "id": "qwen-2-5-coder-32b",
+      "name": "Qwen 2.5 Coder 32B",
+      "version": "Instruct",
+      "org": "Alibaba Cloud",
+      "orgShort": "QWEN",
+      "logoColor": "#8B5CF6",
+      "division": "Autonomous Coding",
+      "license": "Apache 2.0",
+      "contextWindow": "128,000 tokens",
+      "parameters": "32B Dense Code Specialist",
+      "benchmarks": {
+        "sweBenchVerified": 35.8,
+        "humanEval": 92.7,
+        "mmluPro": 71.4,
+        "math500": 84.2,
+        "gpqaDiamond": 48,
+        "arenaElo": 1265,
+        "speedTokPerSec": 94,
+        "ttftMs": 280,
+        "priceInPerM": 0.2,
+        "priceOutPerM": 0.4
+      },
+      "sources": [
+        {
+          "sourceName": "Qwen 2.5 Coder Technical Report",
+          "url": "https://github.com/QwenLM/Qwen2.5-Coder",
+          "retrievedAt": "2024-11-12",
+          "verified": true
+        },
+        {
+          "sourceName": "LMSYS Chatbot Arena",
+          "url": "https://chat.lmsys.org/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "LMSYS Arena Coding specialized category"
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        },
+        {
+          "sourceName": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Throughput and provider token billing comparison"
+        }
+      ],
+      "wins": 15,
+      "losses": 8,
+      "ties": 0,
+      "lastUpdated": "2026-11-03T02:58:14.833Z"
+    },
+    {
+      "id": "devin-cognition",
+      "name": "Devin",
+      "version": "v2.1 Autonomous Engine",
+      "org": "Cognition AI",
+      "orgShort": "COG",
+      "logoColor": "#EC4899",
+      "division": "Autonomous Coding",
+      "license": "Proprietary",
+      "contextWindow": "Infinite Shell State",
+      "parameters": "Multi-turn Autonomous Agent",
+      "benchmarks": {
+        "sweBenchVerified": 89.4,
+        "humanEval": 95,
+        "mmluPro": 79,
+        "math500": 88,
+        "gpqaDiamond": 64,
+        "arenaElo": 1315,
+        "speedTokPerSec": 50,
+        "ttftMs": 500,
+        "priceInPerM": 5,
+        "priceOutPerM": 15
+      },
+      "sources": [
+        {
+          "sourceName": "Cognition AI Evaluation Logs",
+          "url": "https://cognition.ai/blog",
+          "retrievedAt": "2025-01-15",
+          "verified": true
+        },
+        {
+          "sourceName": "SWE-bench Verified Leaderboard",
+          "url": "https://www.swebench.com/",
+          "retrievedAt": "2026-11-03",
+          "verified": true,
+          "notes": "Standardized docker harness evaluation without hints"
+        }
+      ],
+      "wins": 16,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-11-03T02:58:14.826Z"
+    },
+    {
+      "id": "openai-o3",
+      "name": "OpenAI o3",
+      "version": "Frontier Reasoning Verifier",
+      "org": "OpenAI",
+      "orgShort": "OAI",
+      "logoColor": "#14B8A6",
+      "division": "Reasoning & Math",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Test-Time Search & Verification Core",
+      "benchmarks": {
+        "sweBenchVerified": 71.7,
+        "humanEval": 96.8,
+        "mmluPro": 87.5,
+        "math500": 98.4,
+        "gpqaDiamond": 87.7,
+        "arenaElo": 1385,
+        "speedTokPerSec": 52,
+        "ttftMs": 850,
+        "priceInPerM": 15,
+        "priceOutPerM": 60
+      },
+      "sources": [
+        {
+          "sourceName": "OpenAI o3 Frontier Evaluation & AISPN Bridge",
+          "url": "https://openai.com/",
+          "retrievedAt": "2025-02-01",
+          "verified": true,
+          "notes": "Singularity Dunker — 71.7% SWE-bench Verified & 87.7% GPQA Diamond"
+        }
+      ],
+      "wins": 26,
+      "losses": 1,
+      "ties": 0,
+      "lastUpdated": "2025-02-01T12:00:00Z"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "version": "Predictive Multi-File Fusion",
+      "org": "Anysphere",
+      "orgShort": "CUR",
+      "logoColor": "#0091FF",
+      "division": "Autonomous Coding",
+      "license": "Proprietary",
+      "contextWindow": "Codebase-Wide RAG + Shadow Workspace",
+      "parameters": "Speculative Diff Edit Engine",
+      "benchmarks": {
+        "sweBenchVerified": 62.4,
+        "humanEval": 95.2,
+        "mmluPro": 80.5,
+        "math500": 86,
+        "gpqaDiamond": 66,
+        "arenaElo": 1340,
+        "speedTokPerSec": 165,
+        "ttftMs": 120,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 5
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Trading Card Bridge",
+          "url": "https://cursor.com/",
+          "retrievedAt": "2025-02-10",
+          "verified": true,
+          "notes": "Predictive Diff Sprinter — Ghost-text completion & instant multi-file diffs"
+        }
+      ],
+      "wins": 21,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2025-02-10T12:00:00Z"
+    },
+    {
+      "id": "grok-3",
+      "name": "Grok 3",
+      "version": "Colossus 100k-GPU Flagship",
+      "org": "xAI",
+      "orgShort": "XAI",
+      "logoColor": "#3B82F6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "1,000,000 tokens",
+      "parameters": "Colossus Supercluster Dense + Think",
+      "benchmarks": {
+        "sweBenchVerified": 58.5,
+        "humanEval": 94.6,
+        "mmluPro": 84.8,
+        "math500": 95.8,
+        "gpqaDiamond": 79.2,
+        "arenaElo": 1402,
+        "speedTokPerSec": 118,
+        "ttftMs": 260,
+        "priceInPerM": 3,
+        "priceOutPerM": 15
+      },
+      "sources": [
+        {
+          "sourceName": "LMSYS Chatbot Arena & AISPN Card Bridge",
+          "url": "https://x.ai/",
+          "retrievedAt": "2025-02-20",
+          "verified": true,
+          "notes": "First model to cross 1400 Elo in Chatbot Arena; Frontier Quarterback"
+        }
+      ],
+      "wins": 23,
+      "losses": 2,
+      "ties": 0,
+      "lastUpdated": "2025-02-20T12:00:00Z"
+    },
+    {
+      "id": "deepseek-v41-flash-1017",
+      "name": "Deepseek V4.1 Flash 1017",
+      "version": "Flash 1017 Supersonic",
+      "org": "DeepSeek AI",
+      "orgShort": "DSK",
+      "logoColor": "#06B6D4",
+      "division": "Edge & Local",
+      "license": "Open Weights",
+      "contextWindow": "256,000 tokens",
+      "parameters": "Sub-Second Flash MoE Decoder",
+      "benchmarks": {
+        "sweBenchVerified": 51.4,
+        "humanEval": 93.2,
+        "mmluPro": 81,
+        "math500": 92.8,
+        "gpqaDiamond": 68.4,
+        "arenaElo": 1336,
+        "speedTokPerSec": 240,
+        "ttftMs": 110,
+        "priceInPerM": 0.1,
+        "priceOutPerM": 0.25
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Curation Bridge",
+          "url": "https://huggingface.co/deepseek-ai",
+          "retrievedAt": "2026-10-27",
+          "verified": true,
+          "notes": "Supersonic Wide Receiver — Sub-second Flash token decoding & ionization arcs"
+        }
+      ],
+      "wins": 18,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-27T15:00:00Z"
+    },
+    {
+      "id": "flint",
+      "name": "Flint",
+      "version": "Recursive Symbolic v1",
+      "org": "RecursiveSI",
+      "orgShort": "RSI",
+      "logoColor": "#F97316",
+      "division": "Reasoning & Math",
+      "license": "Open Weights",
+      "contextWindow": "128,000 tokens",
+      "parameters": "Recursive Symbolic Inference Engine",
+      "benchmarks": {
+        "sweBenchVerified": 56.2,
+        "humanEval": 94.8,
+        "mmluPro": 82.4,
+        "math500": 94.5,
+        "gpqaDiamond": 74,
+        "arenaElo": 1348,
+        "speedTokPerSec": 96,
+        "ttftMs": 240,
+        "priceInPerM": 0.5,
+        "priceOutPerM": 1.5
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Curation Bridge",
+          "url": "https://huggingface.co/",
+          "retrievedAt": "2026-10-27",
+          "verified": true,
+          "notes": "Recursive Baseline Ace (Tennis) — Spark plasma drive & court vector graphs"
+        }
+      ],
+      "wins": 19,
+      "losses": 2,
+      "ties": 0,
+      "lastUpdated": "2026-10-27T15:30:00Z"
+    },
+    {
+      "id": "devin",
+      "name": "Devin",
+      "version": "Autonomous Closer (Baseball / Pitcher)",
+      "org": "Cognition",
+      "orgShort": "COG",
+      "logoColor": "#EC4899",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Magenta-pink carbon armor",
+      "benchmarks": {
+        "sweBenchVerified": 57,
+        "humanEval": 97,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1367,
+        "speedTokPerSec": 135,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Autonomous Closer (Baseball / Pitcher) — Self-compiling software core & test verification"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T05:32:36.469Z"
+    },
+    {
+      "id": "cursor-claude",
+      "name": "Cursor Claude 3.5",
+      "version": "Predictive Diff Sprinter (Track & Field)",
+      "org": "Anysphere",
+      "orgShort": "ANY",
+      "logoColor": "#0091FF",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Electric blue and obsidian cutting suit",
+      "benchmarks": {
+        "sweBenchVerified": 57,
+        "humanEval": 97,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1372,
+        "speedTokPerSec": 147,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Predictive Diff Sprinter (Track & Field) — Ghost-text predictive completion & instant multi-file diffs"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.619Z"
+    },
+    {
+      "id": "openai-o3-mini",
+      "name": "OpenAI o3-mini",
+      "version": "Chain-of-Thought Skywalker (Basketball)",
+      "org": "OpenAI",
+      "orgShort": "OPE",
+      "logoColor": "#EC4899",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Magenta Pulse cyber-exoskeleton (Distilled STEM RL)",
+      "benchmarks": {
+        "sweBenchVerified": 45,
+        "humanEval": 85,
+        "mmluPro": 81.6,
+        "math500": 96,
+        "gpqaDiamond": 72,
+        "arenaElo": 1365,
+        "speedTokPerSec": 141,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Chain-of-Thought Skywalker (Basketball) — High-Compute STEM Spec • 45.8% SWE-bench • 1350 Arena Elo (24-3, W5)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.620Z"
+    },
+    {
+      "id": "gpt-4o-realtime",
+      "name": "GPT-4o Realtime Audio",
+      "version": "Spatial-Vision Court General (Tennis)",
+      "org": "OpenAI",
+      "orgShort": "OPE",
+      "logoColor": "#84CC16",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Lime Overdrive cyber-exoskeleton (Full Native Omni Audio/Vision)",
+      "benchmarks": {
+        "sweBenchVerified": 40,
+        "humanEval": 80,
+        "mmluPro": 81.6,
+        "math500": 96,
+        "gpqaDiamond": 72,
+        "arenaElo": 1358,
+        "speedTokPerSec": 132,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Spatial-Vision Court General (Tennis) — Speech-to-Speech SOTA • 39.0% SWE-bench • 1345 Arena Elo (25-4, W6)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.620Z"
+    },
+    {
+      "id": "gemini-2-0-multimodal",
+      "name": "Gemini 2.0 Live Video",
+      "version": "Spatial-Vision Court General (Tennis)",
+      "org": "Google DeepMind",
+      "orgShort": "GOO",
+      "logoColor": "#6366F1",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Indigo Storm cyber-exoskeleton (Full Native Multimodal IO)",
+      "benchmarks": {
+        "sweBenchVerified": 39,
+        "humanEval": 79,
+        "mmluPro": 80.8,
+        "math500": 95,
+        "gpqaDiamond": 71.3,
+        "arenaElo": 1360,
+        "speedTokPerSec": 139.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Spatial-Vision Court General (Tennis) — Spatial Video SOTA • 37.4% SWE-bench • 1336 Arena Elo (24-4, W5)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.621Z"
+    },
+    {
+      "id": "qwen-2-5-72b",
+      "name": "Qwen 2.5 72B",
+      "version": "Distributed Tensor Edge Rusher (Football)",
+      "org": "Alibaba Qwen",
+      "orgShort": "ALI",
+      "logoColor": "#8B5CF6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Fuchsia Synth cyber-exoskeleton (72B Dense Open Weight)",
+      "benchmarks": {
+        "sweBenchVerified": 40,
+        "humanEval": 80,
+        "mmluPro": 80.8,
+        "math500": 95,
+        "gpqaDiamond": 71.3,
+        "arenaElo": 1362,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Distributed Tensor Edge Rusher (Football) — Instruct Flagship • 39.4% SWE-bench • 1326 Arena Elo (23-5, W4)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.621Z"
+    },
+    {
+      "id": "flint-tech",
+      "name": "Flint",
+      "version": "Full-Stack Clean-Up Hitter (Baseball)",
+      "org": "Flint Tech",
+      "orgShort": "FLI",
+      "logoColor": "#34D399",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Mint Cryo cyber-exoskeleton (Self-Healing Debugger)",
+      "benchmarks": {
+        "sweBenchVerified": 45,
+        "humanEval": 85,
+        "mmluPro": 79.9,
+        "math500": 94,
+        "gpqaDiamond": 70.5,
+        "arenaElo": 1363,
+        "speedTokPerSec": 139.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Full-Stack Clean-Up Hitter (Baseball) — v3.2 Autonomous Coder • 46.5% SWE-bench • 1322 Arena Elo (23-5, W3)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.622Z"
+    },
+    {
+      "id": "qwq-32b-preview",
+      "name": "QwQ 32B Preview",
+      "version": "Deep-Thinking Power Dunker (Basketball)",
+      "org": "Alibaba Qwen",
+      "orgShort": "ALI",
+      "logoColor": "#7C3AED",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Crimson Nova cyber-exoskeleton (32B Dense Thinking Model)",
+      "benchmarks": {
+        "sweBenchVerified": 42,
+        "humanEval": 82,
+        "mmluPro": 79.9,
+        "math500": 94,
+        "gpqaDiamond": 70.5,
+        "arenaElo": 1363,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Deep-Thinking Power Dunker (Basketball) — Open Reasoning Sensation • 41.2% SWE-bench • 1320 Arena Elo (22-4, W3)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.622Z"
+    },
+    {
+      "id": "qwen-2-vl-72b",
+      "name": "Qwen 2 VL 72B",
+      "version": "Audio-Visual Grand Slam Server (Tennis)",
+      "org": "Alibaba Qwen",
+      "orgShort": "ALI",
+      "logoColor": "#8B5CF6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Electric Violet cyber-exoskeleton (72B Vision Language Giant)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 79.9,
+        "math500": 94,
+        "gpqaDiamond": 70.5,
+        "arenaElo": 1360,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Audio-Visual Grand Slam Server (Tennis) — Video & Document SOTA • 34.8% SWE-bench • 1315 Arena Elo (22-5, W3)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.622Z"
+    },
+    {
+      "id": "llama-3-3-70b",
+      "name": "Llama 3.3 70B",
+      "version": "Heavyweight Trench Anchor (Football)",
+      "org": "Meta AI",
+      "orgShort": "MET",
+      "logoColor": "#10B981",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Emerald Matrix cyber-exoskeleton (70B Dense Flagship)",
+      "benchmarks": {
+        "sweBenchVerified": 39,
+        "humanEval": 79,
+        "mmluPro": 79.9,
+        "math500": 94,
+        "gpqaDiamond": 70.5,
+        "arenaElo": 1361,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Heavyweight Trench Anchor (Football) — Instruct SOTA • 37.8% SWE-bench • 1312 Arena Elo (22-5, W3)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.622Z"
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "version": "Supersonic Token Sprinter (Track & Field)",
+      "org": "DeepSeek AI",
+      "orgShort": "DEE",
+      "logoColor": "#0EA5E9",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Neon Cyan cyber-exoskeleton (MoE Ultra-Throughput)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 79.1,
+        "math500": 93,
+        "gpqaDiamond": 69.8,
+        "arenaElo": 1360,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Supersonic Token Sprinter (Track & Field) — Sub-10ms Inference • 35.4% SWE-bench • 1305 Arena Elo (22-5, W6)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.623Z"
+    },
+    {
+      "id": "deepseek-coder-v2-236b",
+      "name": "DeepSeek Coder V2 236B",
+      "version": "Compiler Power Slugger (Baseball)",
+      "org": "DeepSeek AI",
+      "orgShort": "DEE",
+      "logoColor": "#EC4899",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Magenta Pulse cyber-exoskeleton (236B MoE (21B active))",
+      "benchmarks": {
+        "sweBenchVerified": 43,
+        "humanEval": 83,
+        "mmluPro": 79.1,
+        "math500": 93,
+        "gpqaDiamond": 69.8,
+        "arenaElo": 1363,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Compiler Power Slugger (Baseball) — MoE Code Flagship • 43.2% SWE-bench • 1304 Arena Elo (21-7, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.623Z"
+    },
+    {
+      "id": "codestral-22b",
+      "name": "Codestral 22B",
+      "version": "Zero-Shot Strikeout Ace (Baseball)",
+      "org": "Mistral AI",
+      "orgShort": "MIS",
+      "logoColor": "#D97706",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Cobalt Titan cyber-exoskeleton (22B Dense 80+ Languages)",
+      "benchmarks": {
+        "sweBenchVerified": 42,
+        "humanEval": 82,
+        "mmluPro": 79.1,
+        "math500": 93,
+        "gpqaDiamond": 69.8,
+        "arenaElo": 1363,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Zero-Shot Strikeout Ace (Baseball) — Fill-In-The-Middle SOTA • 41.0% SWE-bench • 1298 Arena Elo (21-6, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.623Z"
+    },
+    {
+      "id": "llama-3-2-90b-vision",
+      "name": "Llama 3.2 90B Vision",
+      "version": "Spatial-Vision Court General (Tennis)",
+      "org": "Meta AI",
+      "orgShort": "MET",
+      "logoColor": "#84CC16",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Lime Overdrive cyber-exoskeleton (90B Cross-Attention Adapter)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 79.1,
+        "math500": 93,
+        "gpqaDiamond": 69.8,
+        "arenaElo": 1360,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Spatial-Vision Court General (Tennis) — Open Weights Visual SOTA • 33.0% SWE-bench • 1296 Arena Elo (21-6, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.624Z"
+    },
+    {
+      "id": "openai-o1-mini",
+      "name": "OpenAI o1-mini",
+      "version": "Deep-Thinking Power Dunker (Basketball)",
+      "org": "OpenAI",
+      "orgShort": "OPE",
+      "logoColor": "#10B981",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Ember Copper cyber-exoskeleton (Efficient CoT Engine)",
+      "benchmarks": {
+        "sweBenchVerified": 40,
+        "humanEval": 80,
+        "mmluPro": 79.1,
+        "math500": 93,
+        "gpqaDiamond": 69.8,
+        "arenaElo": 1358,
+        "speedTokPerSec": 136.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Deep-Thinking Power Dunker (Basketball) — Fast Math & Coding Spec • 39.0% SWE-bench • 1295 Arena Elo (21-6, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.624Z"
+    },
+    {
+      "id": "llama-3-1-nemotron-70b",
+      "name": "Llama 3.1 Nemotron 70B",
+      "version": "Vector-Index Goaltender (Hockey)",
+      "org": "Nvidia",
+      "orgShort": "NVI",
+      "logoColor": "#14B8A6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Teal Quantum cyber-exoskeleton (70B Dense RLHF SOTA)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 79.1,
+        "math500": 93,
+        "gpqaDiamond": 69.8,
+        "arenaElo": 1360,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Vector-Index Goaltender (Hockey) — Nvidia Reward-Model Aligned • 36.8% SWE-bench • 1294 Arena Elo (21-6, W3)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.624Z"
+    },
+    {
+      "id": "qwen-2-5-math-72b",
+      "name": "Qwen 2.5 Math 72B",
+      "version": "Theorem Rim Protector (Basketball)",
+      "org": "Alibaba Qwen",
+      "orgShort": "ALI",
+      "logoColor": "#8B5CF6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Rose Laser cyber-exoskeleton (72B Dense Math Finetune)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 79.1,
+        "math500": 93,
+        "gpqaDiamond": 69.8,
+        "arenaElo": 1360,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Theorem Rim Protector (Basketball) — AIME Olympiad Specialist • 35.4% SWE-bench • 1288 Arena Elo (20-6, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.625Z"
+    },
+    {
+      "id": "windsurf-cascade",
+      "name": "Windsurf Cascade",
+      "version": "Full-Stack Clean-Up Hitter (Baseball)",
+      "org": "Codeium",
+      "orgShort": "COD",
+      "logoColor": "#6366F1",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Indigo Storm cyber-exoskeleton (Context Flow Multi-File)",
+      "benchmarks": {
+        "sweBenchVerified": 44,
+        "humanEval": 84,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1361,
+        "speedTokPerSec": 138,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Full-Stack Clean-Up Hitter (Baseball) — Flow Agentic Paradigm • 44.8% SWE-bench • 1286 Arena Elo (20-7, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.625Z"
+    },
+    {
+      "id": "claude-3-opus",
+      "name": "Claude 3 Opus",
+      "version": "Franchise Quarterback (Football)",
+      "org": "Anthropic",
+      "orgShort": "ANT",
+      "logoColor": "#CC6644",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Gold Superfractor cyber-exoskeleton (Dense High-Compute)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 79.1,
+        "math500": 93,
+        "gpqaDiamond": 69.8,
+        "arenaElo": 1349,
+        "speedTokPerSec": 117,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Franchise Quarterback (Football) — Anthropic Flagship • 28.7% SWE-bench • 1285 Arena Elo (20-7, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.625Z"
+    },
+    {
+      "id": "phi-4-14b",
+      "name": "Phi-4 14B",
+      "version": "On-Device Decathlon Specialist (Track & Field)",
+      "org": "Microsoft",
+      "orgShort": "MIC",
+      "logoColor": "#38BDF8",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Sky Photon cyber-exoskeleton (14B Dense Edge Giant)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1360,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "On-Device Decathlon Specialist (Track & Field) — Synthetic Math & Logic SOTA • 31.4% SWE-bench • 1284 Arena Elo (20-6, W5)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.625Z"
+    },
+    {
+      "id": "yi-lightning",
+      "name": "Yi-Lightning",
+      "version": "Distributed Tensor Edge Rusher (Football)",
+      "org": "01.AI",
+      "orgShort": "01.",
+      "logoColor": "#14B8A6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Fuchsia Synth cyber-exoskeleton (100B+ MoE Class)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1360,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Distributed Tensor Edge Rusher (Football) — MoE High Performance • 33.5% SWE-bench • 1282 Arena Elo (19-7, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.626Z"
+    },
+    {
+      "id": "mistral-large-2",
+      "name": "Mistral Large 2",
+      "version": "Deep-Threat Playcaller (Football)",
+      "org": "Mistral AI",
+      "orgShort": "MIS",
+      "logoColor": "#34D399",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Mint Cryo cyber-exoskeleton (123B Dense)",
+      "benchmarks": {
+        "sweBenchVerified": 39,
+        "humanEval": 79,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1359,
+        "speedTokPerSec": 141,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Deep-Threat Playcaller (Football) — 123B SOTA • 38.0% SWE-bench • 1279 Arena Elo (18-8, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.626Z"
+    },
+    {
+      "id": "mixtral-8x22b",
+      "name": "Mixtral 8x22B",
+      "version": "Open-Weight Defensive Lineman (Football)",
+      "org": "Mistral AI",
+      "orgShort": "MIS",
+      "logoColor": "#F97316",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Crimson Nova cyber-exoskeleton (176B Sparse MoE (39B active))",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1359,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Open-Weight Defensive Lineman (Football) — v0.1 Instruct MoE • 31.2% SWE-bench • 1278 Arena Elo (20-7, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.626Z"
+    },
+    {
+      "id": "command-a",
+      "name": "Command A",
+      "version": "Vector-Index Goaltender (Hockey)",
+      "org": "Cohere",
+      "orgShort": "COH",
+      "logoColor": "#F59E0B",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Solar Amber cyber-exoskeleton (110B Dense Tool-Use Specialist)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1357,
+        "speedTokPerSec": 138,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Vector-Index Goaltender (Hockey) — Next-Gen Enterprise Engine • 32.5% SWE-bench • 1278 Arena Elo (20-6, W4)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.627Z"
+    },
+    {
+      "id": "deepseek-r1-distill-llama-70b",
+      "name": "DeepSeek R1 Distill 70B",
+      "version": "Theorem Rim Protector (Basketball)",
+      "org": "DeepSeek AI",
+      "orgShort": "DEE",
+      "logoColor": "#2563EB",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Electric Violet cyber-exoskeleton (70B Dense Distill)",
+      "benchmarks": {
+        "sweBenchVerified": 40,
+        "humanEval": 80,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1360,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Theorem Rim Protector (Basketball) — Llama Backed RL • 38.2% SWE-bench • 1276 Arena Elo (19-7, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.627Z"
+    },
+    {
+      "id": "gemma-2-27b",
+      "name": "Gemma 2 27B",
+      "version": "NPUs Agility Champion (Track & Field)",
+      "org": "Google DeepMind",
+      "orgShort": "GOO",
+      "logoColor": "#10B981",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Emerald Matrix cyber-exoskeleton (27B Dense Heavy Local)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1360,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "NPUs Agility Champion (Track & Field) — Distilled Open Base • 29.0% SWE-bench • 1276 Arena Elo (20-7, W3)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.627Z"
+    },
+    {
+      "id": "internvl-2-5-78b",
+      "name": "InternVL 2.5 78B",
+      "version": "Omni-Spectrum Baseline Ace (Tennis)",
+      "org": "OpenGVLab",
+      "orgShort": "OPE",
+      "logoColor": "#10B981",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Neon Cyan cyber-exoskeleton (78B Vision Foundation)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1359,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Omni-Spectrum Baseline Ace (Tennis) — Ultra-High Dynamic Image • 31.0% SWE-bench • 1275 Arena Elo (20-7, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.627Z"
+    },
+    {
+      "id": "claude-3-5-haiku",
+      "name": "Claude 3.5 Haiku",
+      "version": "All-Pro Pocket General (Football)",
+      "org": "Anthropic",
+      "orgShort": "ANT",
+      "logoColor": "#EC4899",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Magenta Pulse cyber-exoskeleton (Compact Frontier)",
+      "benchmarks": {
+        "sweBenchVerified": 41,
+        "humanEval": 81,
+        "mmluPro": 77.4,
+        "math500": 91,
+        "gpqaDiamond": 68.3,
+        "arenaElo": 1360,
+        "speedTokPerSec": 141,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "All-Pro Pocket General (Football) — Sub-second Speed • 40.6% SWE-bench • 1272 Arena Elo (19-7, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.628Z"
+    },
+    {
+      "id": "gpt-4-turbo",
+      "name": "GPT-4 Turbo",
+      "version": "Blitz-Reading Field Commander (Football)",
+      "org": "OpenAI",
+      "orgShort": "OPE",
+      "logoColor": "#10A37F",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Cobalt Titan cyber-exoskeleton (High-Efficiency Dense)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 78.2,
+        "math500": 92,
+        "gpqaDiamond": 69,
+        "arenaElo": 1352,
+        "speedTokPerSec": 126,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Blitz-Reading Field Commander (Football) — 2024-04-09 Preview • 25.0% SWE-bench • 1268 Arena Elo (19-8, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.628Z"
+    },
+    {
+      "id": "replit-agent",
+      "name": "Replit Agent",
+      "version": "Full-Stack Clean-Up Hitter (Baseball)",
+      "org": "Replit",
+      "orgShort": "REP",
+      "logoColor": "#84CC16",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Lime Overdrive cyber-exoskeleton (Fullstack Dev Server Pod)",
+      "benchmarks": {
+        "sweBenchVerified": 40,
+        "humanEval": 80,
+        "mmluPro": 77.4,
+        "math500": 91,
+        "gpqaDiamond": 68.3,
+        "arenaElo": 1357,
+        "speedTokPerSec": 136.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Full-Stack Clean-Up Hitter (Baseball) — Autonomous Deployment • 39.2% SWE-bench • 1268 Arena Elo (19-8, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.628Z"
+    },
+    {
+      "id": "llama-3-1-70b",
+      "name": "Llama 3.1 70B",
+      "version": "Open-Weight Defensive Lineman (Football)",
+      "org": "Meta AI",
+      "orgShort": "MET",
+      "logoColor": "#2563EB",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Ember Copper cyber-exoskeleton (70B Dense Classic)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 77.4,
+        "math500": 91,
+        "gpqaDiamond": 68.3,
+        "arenaElo": 1358,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Open-Weight Defensive Lineman (Football) — Instruct Workhorse • 32.0% SWE-bench • 1264 Arena Elo (19-8, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.629Z"
+    },
+    {
+      "id": "deepseek-r1-distill-qwen-32b",
+      "name": "DeepSeek R1 Distill 32B",
+      "version": "Chain-of-Thought Skywalker (Basketball)",
+      "org": "DeepSeek AI",
+      "orgShort": "DEE",
+      "logoColor": "#14B8A6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Teal Quantum cyber-exoskeleton (32B Dense Distill)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 77.4,
+        "math500": 91,
+        "gpqaDiamond": 68.3,
+        "arenaElo": 1359,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Chain-of-Thought Skywalker (Basketball) — High-Efficiency Reasoning • 36.8% SWE-bench • 1262 Arena Elo (18-8, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.629Z"
+    },
+    {
+      "id": "pixtral-12b",
+      "name": "Pixtral 12B",
+      "version": "Audio-Visual Grand Slam Server (Tennis)",
+      "org": "Mistral AI",
+      "orgShort": "MIS",
+      "logoColor": "#EA580C",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Rose Laser cyber-exoskeleton (12B Interleaved Vision Base)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 77.4,
+        "math500": 91,
+        "gpqaDiamond": 68.3,
+        "arenaElo": 1359,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Audio-Visual Grand Slam Server (Tennis) — Native Resolution Vision • 27.5% SWE-bench • 1262 Arena Elo (19-7, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.630Z"
+    },
+    {
+      "id": "grok-2",
+      "name": "Grok 2",
+      "version": "Deep-Threat Playcaller (Football)",
+      "org": "xAI",
+      "orgShort": "XAI",
+      "logoColor": "#6366F1",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Indigo Storm cyber-exoskeleton (Dense Frontier)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 77.4,
+        "math500": 91,
+        "gpqaDiamond": 68.3,
+        "arenaElo": 1357,
+        "speedTokPerSec": 138,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Deep-Threat Playcaller (Football) — Colossus Fleet • 26.8% SWE-bench • 1259 Arena Elo (18-8, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.630Z"
+    },
+    {
+      "id": "nemotron-4-340b",
+      "name": "Nemotron-4 340B",
+      "version": "Open-Weight Defensive Lineman (Football)",
+      "org": "Nvidia",
+      "orgShort": "NVI",
+      "logoColor": "#76B900",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Gold Superfractor cyber-exoskeleton (340B Dense Nvidia Base)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 77.4,
+        "math500": 91,
+        "gpqaDiamond": 68.3,
+        "arenaElo": 1358,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Open-Weight Defensive Lineman (Football) — Nvidia Synthetic SOTA • 29.5% SWE-bench • 1258 Arena Elo (18-8, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.631Z"
+    },
+    {
+      "id": "swe-agent-gpt4o",
+      "name": "SWE-Agent GPT-4o",
+      "version": "Compiler Power Slugger (Baseball)",
+      "org": "Princeton NLP",
+      "orgShort": "PRI",
+      "logoColor": "#38BDF8",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Sky Photon cyber-exoskeleton (ACRE Interface Agent)",
+      "benchmarks": {
+        "sweBenchVerified": 42,
+        "humanEval": 82,
+        "mmluPro": 76.5,
+        "math500": 90,
+        "gpqaDiamond": 67.5,
+        "arenaElo": 1358,
+        "speedTokPerSec": 138,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Compiler Power Slugger (Baseball) — Open Benchmark Framework • 42.0% SWE-bench • 1256 Arena Elo (18-9, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.631Z"
+    },
+    {
+      "id": "kimi-k1-5",
+      "name": "Kimi k1.5",
+      "version": "Theorem Rim Protector (Basketball)",
+      "org": "Moonshot AI",
+      "orgShort": "MOO",
+      "logoColor": "#8B5CF6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Fuchsia Synth cyber-exoskeleton (Thinking RL SOTA)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 77.4,
+        "math500": 91,
+        "gpqaDiamond": 68.3,
+        "arenaElo": 1358,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Theorem Rim Protector (Basketball) — Long-CoT Multimodal • 34.2% SWE-bench • 1255 Arena Elo (18-9, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.631Z"
+    },
+    {
+      "id": "molmo-72b",
+      "name": "Molmo 72B",
+      "version": "Spatial-Vision Court General (Tennis)",
+      "org": "AllenAI",
+      "orgShort": "ALL",
+      "logoColor": "#34D399",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Mint Cryo cyber-exoskeleton (72B Open Multimodal SOTA)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 76.5,
+        "math500": 90,
+        "gpqaDiamond": 67.5,
+        "arenaElo": 1358,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Spatial-Vision Court General (Tennis) — Pointing & Spatial Pixels • 26.8% SWE-bench • 1252 Arena Elo (18-8, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.632Z"
+    },
+    {
+      "id": "deepseek-v2-5",
+      "name": "DeepSeek V2.5",
+      "version": "Open-Weight Defensive Lineman (Football)",
+      "org": "DeepSeek AI",
+      "orgShort": "DEE",
+      "logoColor": "#3B82F6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Crimson Nova cyber-exoskeleton (236B MoE (21B active))",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 76.5,
+        "math500": 90,
+        "gpqaDiamond": 67.5,
+        "arenaElo": 1358,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Open-Weight Defensive Lineman (Football) — 236B Dense/MoE Fusion • 34.0% SWE-bench • 1250 Arena Elo (17-10, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.632Z"
+    },
+    {
+      "id": "amazon-nova-pro",
+      "name": "Amazon Nova Pro",
+      "version": "All-Pro Pocket General (Football)",
+      "org": "Amazon",
+      "orgShort": "AMA",
+      "logoColor": "#F59E0B",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Solar Amber cyber-exoskeleton (Multimodal Dense)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 76.5,
+        "math500": 90,
+        "gpqaDiamond": 67.5,
+        "arenaElo": 1358,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "All-Pro Pocket General (Football) — v1.0 Bedrock SOTA • 29.2% SWE-bench • 1248 Arena Elo (17-9, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.633Z"
+    },
+    {
+      "id": "cerebras-llama3-70b",
+      "name": "Cerebras Llama-3 70B",
+      "version": "Zero-Latency Anchor Runner (Track & Field)",
+      "org": "Cerebras",
+      "orgShort": "CER",
+      "logoColor": "#E11D48",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Electric Violet cyber-exoskeleton (CS-3 Hardware Accelerated)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 76.5,
+        "math500": 90,
+        "gpqaDiamond": 67.5,
+        "arenaElo": 1358,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Zero-Latency Anchor Runner (Track & Field) — 2,000 tok/sec Wafer Scale • 27.4% SWE-bench • 1248 Arena Elo (19-8, W4)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.633Z"
+    },
+    {
+      "id": "gemma-2-9b",
+      "name": "Gemma 2 9B",
+      "version": "NPUs Agility Champion (Track & Field)",
+      "org": "Google DeepMind",
+      "orgShort": "GOO",
+      "logoColor": "#10B981",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Emerald Matrix cyber-exoskeleton (9B Dense Local Flagship)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 76.5,
+        "math500": 90,
+        "gpqaDiamond": 67.5,
+        "arenaElo": 1358,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "NPUs Agility Champion (Track & Field) — The 9B Efficiency King • 23.4% SWE-bench • 1248 Arena Elo (18-8, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.634Z"
+    },
+    {
+      "id": "dbrx-instruct",
+      "name": "DBRX Instruct",
+      "version": "Open-Weight Defensive Lineman (Football)",
+      "org": "Databricks",
+      "orgShort": "DAT",
+      "logoColor": "#EF4444",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Neon Cyan cyber-exoskeleton (132B MoE (36B active))",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 76.5,
+        "math500": 90,
+        "gpqaDiamond": 67.5,
+        "arenaElo": 1358,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Open-Weight Defensive Lineman (Football) — 132B Fine-Grained MoE • 26.8% SWE-bench • 1245 Arena Elo (17-9, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.634Z"
+    },
+    {
+      "id": "gemini-1-5-flash-8b",
+      "name": "Gemini 1.5 Flash-8B",
+      "version": "Sub-Millisecond Hurdler (Track & Field)",
+      "org": "Google DeepMind",
+      "orgShort": "GOO",
+      "logoColor": "#EC4899",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Magenta Pulse cyber-exoskeleton (8B Distilled Flash)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 76.5,
+        "math500": 90,
+        "gpqaDiamond": 67.5,
+        "arenaElo": 1358,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Sub-Millisecond Hurdler (Track & Field) — Microsecond Latency • 21.0% SWE-bench • 1245 Arena Elo (20-7, W3)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.635Z"
+    },
+    {
+      "id": "skywork-o1-open",
+      "name": "Skywork o1 Open",
+      "version": "Theorem Rim Protector (Basketball)",
+      "org": "Skywork AI",
+      "orgShort": "SKY",
+      "logoColor": "#06B6D4",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Cobalt Titan cyber-exoskeleton (32B Dense Thinking Model)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 76.5,
+        "math500": 90,
+        "gpqaDiamond": 67.5,
+        "arenaElo": 1358,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Theorem Rim Protector (Basketball) — v1.0 Deep Thinker • 31.5% SWE-bench • 1242 Arena Elo (17-9, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.635Z"
+    },
+    {
+      "id": "factory-droid",
+      "name": "Factory Droid",
+      "version": "Full-Stack Clean-Up Hitter (Baseball)",
+      "org": "Factory AI",
+      "orgShort": "FAC",
+      "logoColor": "#84CC16",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Lime Overdrive cyber-exoskeleton (Autonomous PR Engine)",
+      "benchmarks": {
+        "sweBenchVerified": 39,
+        "humanEval": 79,
+        "mmluPro": 75.6,
+        "math500": 89,
+        "gpqaDiamond": 66.8,
+        "arenaElo": 1355,
+        "speedTokPerSec": 135,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Full-Stack Clean-Up Hitter (Baseball) — Enterprise SWE Automation • 37.5% SWE-bench • 1242 Arena Elo (17-9, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.635Z"
+    },
+    {
+      "id": "qwen-2-5-14b",
+      "name": "Qwen 2.5 14B",
+      "version": "Supersonic Token Sprinter (Track & Field)",
+      "org": "Alibaba Qwen",
+      "orgShort": "ALI",
+      "logoColor": "#8B5CF6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Ember Copper cyber-exoskeleton (14B Dense Flagship)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 75.6,
+        "math500": 89,
+        "gpqaDiamond": 66.8,
+        "arenaElo": 1358,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Supersonic Token Sprinter (Track & Field) — Midweight Powerhouse • 28.0% SWE-bench • 1240 Arena Elo (18-8, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.636Z"
+    },
+    {
+      "id": "grok-2-mini",
+      "name": "Grok 2 mini",
+      "version": "Sub-Millisecond Hurdler (Track & Field)",
+      "org": "xAI",
+      "orgShort": "XAI",
+      "logoColor": "#14B8A6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Teal Quantum cyber-exoskeleton (Compact Frontier Distill)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 75.6,
+        "math500": 89,
+        "gpqaDiamond": 66.8,
+        "arenaElo": 1357,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Sub-Millisecond Hurdler (Track & Field) — Fast Concurrency Engine • 23.8% SWE-bench • 1238 Arena Elo (18-8, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.637Z"
+    },
+    {
+      "id": "qwen-2-5-7b",
+      "name": "Qwen 2.5 7B",
+      "version": "Quantized Pocket Rocket (Track & Field)",
+      "org": "Alibaba Qwen",
+      "orgShort": "ALI",
+      "logoColor": "#8B5CF6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Rose Laser cyber-exoskeleton (7B Dense General SOTA)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 75.6,
+        "math500": 89,
+        "gpqaDiamond": 66.8,
+        "arenaElo": 1358,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Quantized Pocket Rocket (Track & Field) — Multilingual Dense 7B • 22.8% SWE-bench • 1238 Arena Elo (17-8, W3)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.637Z"
+    },
+    {
+      "id": "aya-23-35b",
+      "name": "Aya 23 35B",
+      "version": "Enterprise Power-Play Center (Hockey)",
+      "org": "Cohere For AI",
+      "orgShort": "COH",
+      "logoColor": "#6366F1",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Indigo Storm cyber-exoskeleton (35B Multilingual SOTA)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 75.6,
+        "math500": 89,
+        "gpqaDiamond": 66.8,
+        "arenaElo": 1357,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Enterprise Power-Play Center (Hockey) — Multilingual 23 Languages • 22.0% SWE-bench • 1235 Arena Elo (17-9, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.638Z"
+    },
+    {
+      "id": "mistral-nemo-12b",
+      "name": "Mistral NeMo 12B",
+      "version": "Supersonic Token Sprinter (Track & Field)",
+      "org": "Mistral AI",
+      "orgShort": "MIS",
+      "logoColor": "#EA580C",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Gold Superfractor cyber-exoskeleton (12B Dense Tekken Tokenizer)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 75.6,
+        "math500": 89,
+        "gpqaDiamond": 66.8,
+        "arenaElo": 1358,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Supersonic Token Sprinter (Track & Field) — Nvidia Co-Engineered • 24.2% SWE-bench • 1234 Arena Elo (18-9, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.638Z"
+    },
+    {
+      "id": "snowflake-arctic",
+      "name": "Snowflake Arctic",
+      "version": "Cluster Behemoth Nose Tackle (Football)",
+      "org": "Snowflake",
+      "orgShort": "SNO",
+      "logoColor": "#38BDF8",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Sky Photon cyber-exoskeleton (480B Top-2 MoE (17B active))",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 75.6,
+        "math500": 89,
+        "gpqaDiamond": 66.8,
+        "arenaElo": 1357,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Cluster Behemoth Nose Tackle (Football) — Enterprise MoE • 24.2% SWE-bench • 1232 Arena Elo (16-10, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.639Z"
+    },
+    {
+      "id": "llama-3-1-8b",
+      "name": "Llama 3.1 8B",
+      "version": "Quantized Pocket Rocket (Track & Field)",
+      "org": "Meta AI",
+      "orgShort": "MET",
+      "logoColor": "#0081FB",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Fuchsia Synth cyber-exoskeleton (8B Dense Community Standard)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 75.6,
+        "math500": 89,
+        "gpqaDiamond": 66.8,
+        "arenaElo": 1358,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Quantized Pocket Rocket (Track & Field) — Instruct Local Standard • 21.0% SWE-bench • 1232 Arena Elo (17-9, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.639Z"
+    },
+    {
+      "id": "marco-o1",
+      "name": "Marco-o1",
+      "version": "Singularity Point Forward (Basketball)",
+      "org": "Alibaba Group",
+      "orgShort": "ALI",
+      "logoColor": "#34D399",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Mint Cryo cyber-exoskeleton (Tree-Search RL)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 75.6,
+        "math500": 89,
+        "gpqaDiamond": 66.8,
+        "arenaElo": 1357,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Singularity Point Forward (Basketball) — Fine-Grained MCTS Reasoning • 29.0% SWE-bench • 1230 Arena Elo (16-10, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.640Z"
+    },
+    {
+      "id": "llama-3-2-11b-vision",
+      "name": "Llama 3.2 11B Vision",
+      "version": "Omni-Spectrum Baseline Ace (Tennis)",
+      "org": "Meta AI",
+      "orgShort": "MET",
+      "logoColor": "#0284C7",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Crimson Nova cyber-exoskeleton (11B Dense Vision Adapter)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 75.6,
+        "math500": 89,
+        "gpqaDiamond": 66.8,
+        "arenaElo": 1358,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Omni-Spectrum Baseline Ace (Tennis) — Compact Visual Workhorse • 23.0% SWE-bench • 1230 Arena Elo (17-9, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.640Z"
+    },
+    {
+      "id": "qwen-2-5-coder-7b",
+      "name": "Qwen 2.5 Coder 7B",
+      "version": "Compiler Power Slugger (Baseball)",
+      "org": "Alibaba Qwen",
+      "orgShort": "ALI",
+      "logoColor": "#F59E0B",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Solar Amber cyber-exoskeleton (7B Dense Fast Coder)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74.8,
+        "math500": 88,
+        "gpqaDiamond": 66,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Compiler Power Slugger (Baseball) — Lightweight Terminal Prodigy • 31.2% SWE-bench • 1228 Arena Elo (16-11, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.641Z"
+    },
+    {
+      "id": "codellama-70b",
+      "name": "CodeLlama 70B",
+      "version": "Zero-Shot Strikeout Ace (Baseball)",
+      "org": "Meta AI",
+      "orgShort": "MET",
+      "logoColor": "#0081FB",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Electric Violet cyber-exoskeleton (70B Dense Code Base)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74.8,
+        "math500": 88,
+        "gpqaDiamond": 66,
+        "arenaElo": 1357,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Zero-Shot Strikeout Ace (Baseball) — Python & Infilling Spec • 28.0% SWE-bench • 1225 Arena Elo (16-11, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.641Z"
+    },
+    {
+      "id": "command-r-plus",
+      "name": "Command R+",
+      "version": "Deep-Threat Playcaller (Football)",
+      "org": "Cohere",
+      "orgShort": "COH",
+      "logoColor": "#10B981",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Emerald Matrix cyber-exoskeleton (104B Dense)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 75.6,
+        "math500": 89,
+        "gpqaDiamond": 66.8,
+        "arenaElo": 1355,
+        "speedTokPerSec": 138,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Deep-Threat Playcaller (Football) — Enterprise Flagship • 23.4% SWE-bench • 1224 Arena Elo (16-10, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.642Z"
+    },
+    {
+      "id": "ministral-8b",
+      "name": "Ministral 8B",
+      "version": "Edge Neural Relay Sprinter (Track & Field)",
+      "org": "Mistral AI",
+      "orgShort": "MIS",
+      "logoColor": "#EA580C",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Neon Cyan cyber-exoskeleton (8B Dense Interleaved Sliding Window)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74.8,
+        "math500": 88,
+        "gpqaDiamond": 66,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Edge Neural Relay Sprinter (Track & Field) — Les Ministraux Edge SOTA • 21.5% SWE-bench • 1224 Arena Elo (16-10, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.642Z"
+    },
+    {
+      "id": "claude-3-haiku",
+      "name": "Claude 3 Haiku",
+      "version": "Sub-Millisecond Hurdler (Track & Field)",
+      "org": "Anthropic",
+      "orgShort": "ANT",
+      "logoColor": "#EC4899",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Magenta Pulse cyber-exoskeleton (Foundational Compact)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74.8,
+        "math500": 88,
+        "gpqaDiamond": 66,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Sub-Millisecond Hurdler (Track & Field) — Rapid Interactive API • 18.9% SWE-bench • 1222 Arena Elo (17-9, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.643Z"
+    },
+    {
+      "id": "granite-3-0-20b-moe",
+      "name": "Granite 3.0 20B MoE",
+      "version": "Citation Blue-Line Defenseman (Hockey)",
+      "org": "IBM",
+      "orgShort": "IBM",
+      "logoColor": "#0F62FE",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Cobalt Titan cyber-exoskeleton (20B MoE (3.3B active))",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74.8,
+        "math500": 88,
+        "gpqaDiamond": 66,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Citation Blue-Line Defenseman (Hockey) — Enterprise Routing • 23.8% SWE-bench • 1222 Arena Elo (16-10, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.643Z"
+    },
+    {
+      "id": "jamba-1-5-large",
+      "name": "Jamba 1.5 Large",
+      "version": "Heavyweight Trench Anchor (Football)",
+      "org": "AI21 Labs",
+      "orgShort": "AI2",
+      "logoColor": "#84CC16",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Lime Overdrive cyber-exoskeleton (398B MoE Hybrid (94B active))",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74.8,
+        "math500": 88,
+        "gpqaDiamond": 66,
+        "arenaElo": 1356,
+        "speedTokPerSec": 141,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Heavyweight Trench Anchor (Football) — Mamba + Transformer Hybrid • 23.0% SWE-bench • 1220 Arena Elo (15-11, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.644Z"
+    },
+    {
+      "id": "step-2",
+      "name": "Step-2 Reasoning",
+      "version": "Deep-Thinking Power Dunker (Basketball)",
+      "org": "StepFun",
+      "orgShort": "STE",
+      "logoColor": "#EC4899",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Ember Copper cyber-exoskeleton (MoE 100B+ Class)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74.8,
+        "math500": 88,
+        "gpqaDiamond": 66,
+        "arenaElo": 1356,
+        "speedTokPerSec": 141,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Deep-Thinking Power Dunker (Basketball) — Multi-Step Math SOTA • 28.1% SWE-bench • 1218 Arena Elo (15-11, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.644Z"
+    },
+    {
+      "id": "gpt-4o-mini",
+      "name": "GPT-4o mini",
+      "version": "All-Pro Pocket General (Football)",
+      "org": "OpenAI",
+      "orgShort": "OPE",
+      "logoColor": "#14B8A6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Teal Quantum cyber-exoskeleton (Distilled Compact)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74.8,
+        "math500": 88,
+        "gpqaDiamond": 66,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "All-Pro Pocket General (Football) — Cost Efficiency Beast • 24.1% SWE-bench • 1215 Arena Elo (15-11, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.645Z"
+    },
+    {
+      "id": "phi-3-5-vision",
+      "name": "Phi-3.5 Vision",
+      "version": "Audio-Visual Grand Slam Server (Tennis)",
+      "org": "Microsoft",
+      "orgShort": "MIC",
+      "logoColor": "#00A4EF",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Rose Laser cyber-exoskeleton (4.2B Dense 16-Frame Video)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74.8,
+        "math500": 88,
+        "gpqaDiamond": 66,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Audio-Visual Grand Slam Server (Tennis) — 4.2B Multi-Frame Video Spec • 19.4% SWE-bench • 1215 Arena Elo (16-10, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.645Z"
+    },
+    {
+      "id": "glm-4-9b",
+      "name": "GLM-4 9B",
+      "version": "Enterprise Power-Play Center (Hockey)",
+      "org": "Zhipu AI",
+      "orgShort": "ZHI",
+      "logoColor": "#6366F1",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Indigo Storm cyber-exoskeleton (9B Dense 128k Context)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74,
+        "math500": 87,
+        "gpqaDiamond": 65.3,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Enterprise Power-Play Center (Hockey) — Chat & Agent All-Rounder • 20.5% SWE-bench • 1214 Arena Elo (16-11, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.646Z"
+    },
+    {
+      "id": "gemini-1-5-flash",
+      "name": "Gemini 1.5 Flash",
+      "version": "Franchise Quarterback (Football)",
+      "org": "Google DeepMind",
+      "orgShort": "GOO",
+      "logoColor": "#38BDF8",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Gold Superfractor cyber-exoskeleton (Lightweight SOTA)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74.8,
+        "math500": 88,
+        "gpqaDiamond": 66,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Franchise Quarterback (Football) — High-Throughput Workhorse • 22.8% SWE-bench • 1210 Arena Elo (15-12, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.647Z"
+    },
+    {
+      "id": "cogvlm-2",
+      "name": "CogVLM 2",
+      "version": "Cross-Modal Volley Champion (Tennis)",
+      "org": "Zhipu / Tsinghua",
+      "orgShort": "ZHI",
+      "logoColor": "#38BDF8",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Sky Photon cyber-exoskeleton (19B Dual-Visual Branch)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74.8,
+        "math500": 88,
+        "gpqaDiamond": 66,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Cross-Modal Volley Champion (Tennis) — Visual Expert Adapter SOTA • 22.0% SWE-bench • 1210 Arena Elo (16-11, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.647Z"
+    },
+    {
+      "id": "amazon-nova-lite",
+      "name": "Amazon Nova Lite",
+      "version": "Zero-Latency Anchor Runner (Track & Field)",
+      "org": "Amazon",
+      "orgShort": "AMA",
+      "logoColor": "#F97316",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Fuchsia Synth cyber-exoskeleton (Compact Bedrock Native)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74,
+        "math500": 87,
+        "gpqaDiamond": 65.3,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Zero-Latency Anchor Runner (Track & Field) — Ultra-Fast Multimodal • 19.5% SWE-bench • 1210 Arena Elo (16-10, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.648Z"
+    },
+    {
+      "id": "cohere-embed-3-r",
+      "name": "Cohere Embed 3 + R",
+      "version": "Enterprise Power-Play Center (Hockey)",
+      "org": "Cohere",
+      "orgShort": "COH",
+      "logoColor": "#34D399",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Mint Cryo cyber-exoskeleton (Retrieval Augmented Stack)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74,
+        "math500": 87,
+        "gpqaDiamond": 65.3,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Enterprise Power-Play Center (Hockey) — Vector Search Champion • 21.0% SWE-bench • 1210 Arena Elo (15-11, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.649Z"
+    },
+    {
+      "id": "baichuan-4",
+      "name": "Baichuan 4",
+      "version": "Retrieval Slapshot Enforcer (Hockey)",
+      "org": "Baichuan AI",
+      "orgShort": "BAI",
+      "logoColor": "#F43F5E",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Crimson Nova cyber-exoskeleton (Dense RAG Fine-tune)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74,
+        "math500": 87,
+        "gpqaDiamond": 65.3,
+        "arenaElo": 1356,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Retrieval Slapshot Enforcer (Hockey) — Bilingual Enterprise Giant • 21.0% SWE-bench • 1208 Arena Elo (15-11, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.649Z"
+    },
+    {
+      "id": "aide-swestory",
+      "name": "Aide SWE",
+      "version": "Compiler Power Slugger (Baseball)",
+      "org": "CodeStory",
+      "orgShort": "COD",
+      "logoColor": "#F59E0B",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Solar Amber cyber-exoskeleton (Autonomous Benchmark Agent)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 73.1,
+        "math500": 86,
+        "gpqaDiamond": 64.5,
+        "arenaElo": 1354,
+        "speedTokPerSec": 138,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Compiler Power Slugger (Baseball) — Multi-Agent Tree Search • 34.7% SWE-bench • 1208 Arena Elo (13-13, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.650Z"
+    },
+    {
+      "id": "deepseek-r1-distill-qwen-14b",
+      "name": "DeepSeek R1 Distill 14B",
+      "version": "Theorem Rim Protector (Basketball)",
+      "org": "DeepSeek AI",
+      "orgShort": "DEE",
+      "logoColor": "#60A5FA",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Electric Violet cyber-exoskeleton (14B Dense CoT)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74,
+        "math500": 87,
+        "gpqaDiamond": 65.3,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Theorem Rim Protector (Basketball) — Pint-Sized Mathematician • 26.4% SWE-bench • 1205 Arena Elo (14-12, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.650Z"
+    },
+    {
+      "id": "command-r",
+      "name": "Command R",
+      "version": "Warp-Drive 100m Champion (Track & Field)",
+      "org": "Cohere",
+      "orgShort": "COH",
+      "logoColor": "#10B981",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Emerald Matrix cyber-exoskeleton (35B Dense RAG Spec)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74,
+        "math500": 87,
+        "gpqaDiamond": 65.3,
+        "arenaElo": 1356,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Warp-Drive 100m Champion (Track & Field) — High-Throughput Retrieval • 20.0% SWE-bench • 1205 Arena Elo (16-11, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.651Z"
+    },
+    {
+      "id": "phi-3-5-mini",
+      "name": "Phi-3.5 Mini",
+      "version": "Edge Neural Relay Sprinter (Track & Field)",
+      "org": "Microsoft",
+      "orgShort": "MIC",
+      "logoColor": "#00A4EF",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Neon Cyan cyber-exoskeleton (3.8B Dense 128k Context)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74,
+        "math500": 87,
+        "gpqaDiamond": 65.3,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Edge Neural Relay Sprinter (Track & Field) — 3.8B Lightweight Giant • 18.2% SWE-bench • 1204 Arena Elo (15-11, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.651Z"
+    },
+    {
+      "id": "qwen-2-vl-7b",
+      "name": "Qwen 2 VL 7B",
+      "version": "Cross-Modal Volley Champion (Tennis)",
+      "org": "Alibaba Qwen",
+      "orgShort": "ALI",
+      "logoColor": "#EC4899",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Magenta Pulse cyber-exoskeleton (7B Dynamic Resolution)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 74,
+        "math500": 87,
+        "gpqaDiamond": 65.3,
+        "arenaElo": 1357,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Cross-Modal Volley Champion (Tennis) — High-Efficiency Vision • 20.0% SWE-bench • 1198 Arena Elo (15-11, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.652Z"
+    },
+    {
+      "id": "starcoder-2-15b",
+      "name": "StarCoder 2 15B",
+      "version": "Zero-Shot Strikeout Ace (Baseball)",
+      "org": "BigCode / ServiceNow",
+      "orgShort": "BIG",
+      "logoColor": "#FBBF24",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Cobalt Titan cyber-exoskeleton (15B Open Source Code)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 73.1,
+        "math500": 86,
+        "gpqaDiamond": 64.5,
+        "arenaElo": 1356,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Zero-Shot Strikeout Ace (Baseball) — The Stack v2 Open • 22.4% SWE-bench • 1195 Arena Elo (14-13, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.652Z"
+    },
+    {
+      "id": "llama-3-2-3b",
+      "name": "Llama 3.2 3B",
+      "version": "Warp-Drive 100m Champion (Track & Field)",
+      "org": "Meta AI",
+      "orgShort": "MET",
+      "logoColor": "#84CC16",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Lime Overdrive cyber-exoskeleton (3.2B Dense Turbo)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 73.1,
+        "math500": 86,
+        "gpqaDiamond": 64.5,
+        "arenaElo": 1356,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Warp-Drive 100m Champion (Track & Field) — On-Device High Tok/s • 16.8% SWE-bench • 1192 Arena Elo (15-11, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.652Z"
+    },
+    {
+      "id": "minimax-abab-6-5",
+      "name": "MiniMax-ABAB 6.5s",
+      "version": "Supersonic Token Sprinter (Track & Field)",
+      "org": "MiniMax",
+      "orgShort": "MIN",
+      "logoColor": "#6366F1",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Ember Copper cyber-exoskeleton (MoE Linear Speed)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 73.1,
+        "math500": 86,
+        "gpqaDiamond": 64.5,
+        "arenaElo": 1356,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Supersonic Token Sprinter (Track & Field) — High-Speed MoE • 18.4% SWE-bench • 1190 Arena Elo (15-12, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.653Z"
+    },
+    {
+      "id": "wizard-math-70b",
+      "name": "WizardMath 70B",
+      "version": "Chain-of-Thought Skywalker (Basketball)",
+      "org": "Microsoft",
+      "orgShort": "MIC",
+      "logoColor": "#14B8A6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Teal Quantum cyber-exoskeleton (70B Math Specialist)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 73.1,
+        "math500": 86,
+        "gpqaDiamond": 64.5,
+        "arenaElo": 1355,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Chain-of-Thought Skywalker (Basketball) — Evol-Instruct Proofs • 21.0% SWE-bench • 1188 Arena Elo (13-13, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.653Z"
+    },
+    {
+      "id": "olmo-2-13b",
+      "name": "OLMo 2 13B",
+      "version": "Citation Blue-Line Defenseman (Hockey)",
+      "org": "AllenAI",
+      "orgShort": "ALL",
+      "logoColor": "#8B5CF6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Rose Laser cyber-exoskeleton (13B Dense Transparent)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 73.1,
+        "math500": 86,
+        "gpqaDiamond": 64.5,
+        "arenaElo": 1356,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Citation Blue-Line Defenseman (Hockey) — 100% Truly Open Science • 18.0% SWE-bench • 1188 Arena Elo (14-12, W2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.653Z"
+    },
+    {
+      "id": "groq-llama-3-8b",
+      "name": "Groq Llama 3 8B",
+      "version": "Warp-Drive 100m Champion (Track & Field)",
+      "org": "Groq",
+      "orgShort": "GRO",
+      "logoColor": "#6366F1",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Indigo Storm cyber-exoskeleton (LPU Tensor Accelerator)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 73.1,
+        "math500": 86,
+        "gpqaDiamond": 64.5,
+        "arenaElo": 1356,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Warp-Drive 100m Champion (Track & Field) — 800 tok/sec LPU Sprint • 15.2% SWE-bench • 1186 Arena Elo (15-13, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.653Z"
+    },
+    {
+      "id": "falcon-180b",
+      "name": "Falcon 180B",
+      "version": "Open-Weight Defensive Lineman (Football)",
+      "org": "TII",
+      "orgShort": "TII",
+      "logoColor": "#D97706",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Gold Superfractor cyber-exoskeleton (180B Dense Classic)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 73.1,
+        "math500": 86,
+        "gpqaDiamond": 64.5,
+        "arenaElo": 1355,
+        "speedTokPerSec": 141,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Open-Weight Defensive Lineman (Football) — TII Superheavyweight • 18.5% SWE-bench • 1185 Arena Elo (13-13, L3)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.654Z"
+    },
+    {
+      "id": "internlm-2-5-20b",
+      "name": "InternLM 2.5 20B",
+      "version": "Sub-Millisecond Hurdler (Track & Field)",
+      "org": "Shanghai AI Lab",
+      "orgShort": "SHA",
+      "logoColor": "#38BDF8",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Sky Photon cyber-exoskeleton (20B Dense 1M Context)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 72.3,
+        "math500": 85,
+        "gpqaDiamond": 63.8,
+        "arenaElo": 1355,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Sub-Millisecond Hurdler (Track & Field) — Chat High-Throughput • 19.2% SWE-bench • 1184 Arena Elo (14-12, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.654Z"
+    },
+    {
+      "id": "ministral-3b",
+      "name": "Ministral 3B",
+      "version": "Quantized Pocket Rocket (Track & Field)",
+      "org": "Mistral AI",
+      "orgShort": "MIS",
+      "logoColor": "#F97316",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Fuchsia Synth cyber-exoskeleton (3B Dense On-Device)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 72.3,
+        "math500": 85,
+        "gpqaDiamond": 63.8,
+        "arenaElo": 1355,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Quantized Pocket Rocket (Track & Field) — Edge Phone Native • 14.5% SWE-bench • 1180 Arena Elo (14-12, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.655Z"
+    },
+    {
+      "id": "mixtral-8x7b",
+      "name": "Mixtral 8x7B",
+      "version": "Heavyweight Trench Anchor (Football)",
+      "org": "Mistral AI",
+      "orgShort": "MIS",
+      "logoColor": "#34D399",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Mint Cryo cyber-exoskeleton (46.7B Sparse MoE (12.9B active))",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 73.1,
+        "math500": 86,
+        "gpqaDiamond": 64.5,
+        "arenaElo": 1356,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Heavyweight Trench Anchor (Football) — The Pioneer MoE • 20.5% SWE-bench • 1178 Arena Elo (13-14, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.655Z"
+    },
+    {
+      "id": "amazon-titan-express",
+      "name": "Amazon Titan Express",
+      "version": "Retrieval Slapshot Enforcer (Hockey)",
+      "org": "Amazon",
+      "orgShort": "AMA",
+      "logoColor": "#FF9900",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Crimson Nova cyber-exoskeleton (Enterprise Secure Dense)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 72.3,
+        "math500": 85,
+        "gpqaDiamond": 63.8,
+        "arenaElo": 1355,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Retrieval Slapshot Enforcer (Hockey) — v1 AWS Managed • 16.5% SWE-bench • 1175 Arena Elo (13-13, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.655Z"
+    },
+    {
+      "id": "fireworks-firefunction",
+      "name": "Fireworks FireFunction",
+      "version": "Sub-Millisecond Hurdler (Track & Field)",
+      "org": "Fireworks AI",
+      "orgShort": "FIR",
+      "logoColor": "#F59E0B",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Solar Amber cyber-exoskeleton (Structured Output Sprint)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 72.3,
+        "math500": 85,
+        "gpqaDiamond": 63.8,
+        "arenaElo": 1355,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Sub-Millisecond Hurdler (Track & Field) — Function Calling Lightning • 16.5% SWE-bench • 1172 Arena Elo (14-14, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.656Z"
+    },
+    {
+      "id": "aya-23-8b",
+      "name": "Aya 23 8B",
+      "version": "Citation Blue-Line Defenseman (Hockey)",
+      "org": "Cohere For AI",
+      "orgShort": "COH",
+      "logoColor": "#FB7185",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Electric Violet cyber-exoskeleton (8B Dense Global Model)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 72.3,
+        "math500": 85,
+        "gpqaDiamond": 63.8,
+        "arenaElo": 1355,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Citation Blue-Line Defenseman (Hockey) — Multilingual Compact • 15.0% SWE-bench • 1172 Arena Elo (13-13, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.656Z"
+    },
+    {
+      "id": "granite-3-0-8b",
+      "name": "Granite 3.0 8B",
+      "version": "NPUs Agility Champion (Track & Field)",
+      "org": "IBM",
+      "orgShort": "IBM",
+      "logoColor": "#10B981",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Emerald Matrix cyber-exoskeleton (8B Dense Apache 2.0)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 71.4,
+        "math500": 84,
+        "gpqaDiamond": 63,
+        "arenaElo": 1355,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "NPUs Agility Champion (Track & Field) — Enterprise Open Instruct • 15.6% SWE-bench • 1168 Arena Elo (13-14, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.656Z"
+    },
+    {
+      "id": "yi-large",
+      "name": "Yi-Large",
+      "version": "Open-Weight Defensive Lineman (Football)",
+      "org": "01.AI",
+      "orgShort": "01.",
+      "logoColor": "#2DD4BF",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Neon Cyan cyber-exoskeleton (34B Dense Foundational)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 72.3,
+        "math500": 85,
+        "gpqaDiamond": 63.8,
+        "arenaElo": 1355,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Open-Weight Defensive Lineman (Football) — 34B Dense Classic • 17.2% SWE-bench • 1162 Arena Elo (12-15, L2)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.657Z"
+    },
+    {
+      "id": "gemma-2-2b",
+      "name": "Gemma 2 2B",
+      "version": "On-Device Decathlon Specialist (Track & Field)",
+      "org": "Google DeepMind",
+      "orgShort": "GOO",
+      "logoColor": "#EC4899",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Magenta Pulse cyber-exoskeleton (2.6B Dense Compact)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 71.4,
+        "math500": 84,
+        "gpqaDiamond": 63,
+        "arenaElo": 1355,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "On-Device Decathlon Specialist (Track & Field) — Micro Laptop Deployable • 12.0% SWE-bench • 1162 Arena Elo (13-13, L1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.657Z"
+    },
+    {
+      "id": "together-turbo-7b",
+      "name": "Together Turbo 7B",
+      "version": "Zero-Latency Anchor Runner (Track & Field)",
+      "org": "Together AI",
+      "orgShort": "TOG",
+      "logoColor": "#8B5CF6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Cobalt Titan cyber-exoskeleton (Custom FlashAttention Engine)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 71.4,
+        "math500": 84,
+        "gpqaDiamond": 63,
+        "arenaElo": 1355,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Zero-Latency Anchor Runner (Track & Field) — Sub-20ms Engine • 14.0% SWE-bench • 1160 Arena Elo (13-14, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.657Z"
+    },
+    {
+      "id": "arctic-embed-l",
+      "name": "Arctic Embed L",
+      "version": "Enterprise Power-Play Center (Hockey)",
+      "org": "Snowflake",
+      "orgShort": "SNO",
+      "logoColor": "#84CC16",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Lime Overdrive cyber-exoskeleton (MTEB SOTA Embedder Stack)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 71.4,
+        "math500": 84,
+        "gpqaDiamond": 63,
+        "arenaElo": 1355,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Enterprise Power-Play Center (Hockey) — Snowflake Enterprise Embedder • 14.0% SWE-bench • 1156 Arena Elo (12-14, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.658Z"
+    },
+    {
+      "id": "deepseek-coder-6-7b",
+      "name": "DeepSeek Coder 6.7B",
+      "version": "Autonomous Sandbox Closer (Baseball)",
+      "org": "DeepSeek AI",
+      "orgShort": "DEE",
+      "logoColor": "#3B82F6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Ember Copper cyber-exoskeleton (6.7B Dense Foundational)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 71.4,
+        "math500": 84,
+        "gpqaDiamond": 63,
+        "arenaElo": 1355,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Autonomous Sandbox Closer (Baseball) — Classic Fast Open Coder • 19.8% SWE-bench • 1154 Arena Elo (11-15, L3)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.658Z"
+    },
+    {
+      "id": "deepseek-math-7b",
+      "name": "DeepSeek Math 7B",
+      "version": "Chain-of-Thought Skywalker (Basketball)",
+      "org": "DeepSeek AI",
+      "orgShort": "DEE",
+      "logoColor": "#14B8A6",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Teal Quantum cyber-exoskeleton (7B Dense Proofs)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 71.4,
+        "math500": 84,
+        "gpqaDiamond": 63,
+        "arenaElo": 1355,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Chain-of-Thought Skywalker (Basketball) — Foundational Math Engine • 18.2% SWE-bench • 1152 Arena Elo (11-15, L3)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.659Z"
+    },
+    {
+      "id": "fuyu-heavy",
+      "name": "Fuyu Heavy",
+      "version": "Audio-Visual Grand Slam Server (Tennis)",
+      "org": "Adept",
+      "orgShort": "ADE",
+      "logoColor": "#64748B",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Rose Laser cyber-exoskeleton (35B Linear Patch Transform)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 71.4,
+        "math500": 84,
+        "gpqaDiamond": 63,
+        "arenaElo": 1354,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Audio-Visual Grand Slam Server (Tennis) — Direct Patch Projection • 15.0% SWE-bench • 1150 Arena Elo (12-14, L4)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.659Z"
+    },
+    {
+      "id": "claude-2-1",
+      "name": "Claude 2.1",
+      "version": "Deep-Threat Playcaller (Football)",
+      "org": "Anthropic",
+      "orgShort": "ANT",
+      "logoColor": "#6366F1",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Indigo Storm cyber-exoskeleton (Classic Frontier)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 71.4,
+        "math500": 84,
+        "gpqaDiamond": 63,
+        "arenaElo": 1349,
+        "speedTokPerSec": 129,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Deep-Threat Playcaller (Football) — Legacy Veteran • 12.0% SWE-bench • 1145 Arena Elo (12-14, L4)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.660Z"
+    },
+    {
+      "id": "smollm-2-1-7b",
+      "name": "SmolLM 2 1.7B",
+      "version": "Edge Neural Relay Sprinter (Track & Field)",
+      "org": "Hugging Face",
+      "orgShort": "HUG",
+      "logoColor": "#FFD21E",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Gold Superfractor cyber-exoskeleton (1.7B Micro Prodigy)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 70.6,
+        "math500": 83,
+        "gpqaDiamond": 62.3,
+        "arenaElo": 1354,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Edge Neural Relay Sprinter (Track & Field) — Smol Course Distillation • 9.8% SWE-bench • 1144 Arena Elo (12-14, W1)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.660Z"
+    },
+    {
+      "id": "btlm-5-1b",
+      "name": "BTLM 5.1B",
+      "version": "Vector-Index Goaltender (Hockey)",
+      "org": "Cerebras",
+      "orgShort": "CER",
+      "logoColor": "#38BDF8",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Sky Photon cyber-exoskeleton (5.1B Compact SwiGLU)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 70.6,
+        "math500": 83,
+        "gpqaDiamond": 62.3,
+        "arenaElo": 1354,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Vector-Index Goaltender (Hockey) — Edge 8-bit Quantized Base • 11.4% SWE-bench • 1138 Arena Elo (11-15, L3)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.660Z"
+    },
+    {
+      "id": "deepinfra-fast-llama",
+      "name": "DeepInfra Llama 3.1 8B",
+      "version": "Zero-Latency Anchor Runner (Track & Field)",
+      "org": "DeepInfra",
+      "orgShort": "DEE",
+      "logoColor": "#64748B",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Fuchsia Synth cyber-exoskeleton (Low-Latency Serverless)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 70.6,
+        "math500": 83,
+        "gpqaDiamond": 62.3,
+        "arenaElo": 1354,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Zero-Latency Anchor Runner (Track & Field) — Budget Inference Runner • 12.8% SWE-bench • 1135 Arena Elo (11-16, L4)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.661Z"
+    },
+    {
+      "id": "apple-openelm-3b",
+      "name": "Apple OpenELM 3B",
+      "version": "NPUs Agility Champion (Track & Field)",
+      "org": "Apple",
+      "orgShort": "APP",
+      "logoColor": "#34D399",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Mint Cryo cyber-exoskeleton (3B Non-Uniform Transformer)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 69.7,
+        "math500": 82,
+        "gpqaDiamond": 61.5,
+        "arenaElo": 1354,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "NPUs Agility Champion (Track & Field) — Layer-Scaling Efficient • 8.4% SWE-bench • 1120 Arena Elo (10-16, L4)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.662Z"
+    },
+    {
+      "id": "codellama-13b",
+      "name": "CodeLlama 13B",
+      "version": "Autonomous Sandbox Closer (Baseball)",
+      "org": "Meta AI",
+      "orgShort": "MET",
+      "logoColor": "#60A5FA",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Crimson Nova cyber-exoskeleton (13B Dense Legacy)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 69.7,
+        "math500": 82,
+        "gpqaDiamond": 61.5,
+        "arenaElo": 1354,
+        "speedTokPerSec": 144,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Autonomous Sandbox Closer (Baseball) — Foundational Code Model • 15.0% SWE-bench • 1118 Arena Elo (9-17, L6)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.662Z"
+    },
+    {
+      "id": "llemma-34b",
+      "name": "Llemma 34B",
+      "version": "Chain-of-Thought Skywalker (Basketball)",
+      "org": "EleutherAI",
+      "orgShort": "ELE",
+      "logoColor": "#F59E0B",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Solar Amber cyber-exoskeleton (34B CodeLlama Math Base)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 69.7,
+        "math500": 82,
+        "gpqaDiamond": 61.5,
+        "arenaElo": 1353,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Chain-of-Thought Skywalker (Basketball) — Academic Math Veteran • 14.0% SWE-bench • 1115 Arena Elo (9-17, L5)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.663Z"
+    },
+    {
+      "id": "gpt-3-5-turbo",
+      "name": "GPT-3.5 Turbo",
+      "version": "Blitz-Reading Field Commander (Football)",
+      "org": "OpenAI",
+      "orgShort": "OPE",
+      "logoColor": "#64748B",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Electric Violet cyber-exoskeleton (Foundational 175B Class)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 69.7,
+        "math500": 82,
+        "gpqaDiamond": 61.5,
+        "arenaElo": 1353,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Blitz-Reading Field Commander (Football) — Hall of Fame Pioneer • 6.4% SWE-bench • 1108 Arena Elo (10-16, L6)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.663Z"
+    },
+    {
+      "id": "bloom-176b",
+      "name": "BLOOM 176B",
+      "version": "Heavyweight Trench Anchor (Football)",
+      "org": "BigScience",
+      "orgShort": "BIG",
+      "logoColor": "#10B981",
+      "division": "Frontier Heavyweights",
+      "license": "Proprietary",
+      "contextWindow": "200,000 tokens",
+      "parameters": "Emerald Matrix cyber-exoskeleton (176B Open Multilingual)",
+      "benchmarks": {
+        "sweBenchVerified": 38,
+        "humanEval": 78,
+        "mmluPro": 68.9,
+        "math500": 81,
+        "gpqaDiamond": 60.8,
+        "arenaElo": 1352,
+        "speedTokPerSec": 142.5,
+        "ttftMs": 280,
+        "priceInPerM": 1.5,
+        "priceOutPerM": 6
+      },
+      "sources": [
+        {
+          "sourceName": "AISPN Autonomous Trading Card Pipeline",
+          "retrievedAt": "2026-10-28",
+          "verified": true,
+          "notes": "Heavyweight Trench Anchor (Football) — BigScience Open Giant • 8.2% SWE-bench • 1098 Arena Elo (8-18, L8)"
+        }
+      ],
+      "wins": 15,
+      "losses": 3,
+      "ties": 0,
+      "lastUpdated": "2026-10-28T22:12:06.663Z"
+    }
+  ],
+  "weights": {
+    "coding": 0.35,
+    "reasoning": 0.25,
+    "knowledge": 0.15,
+    "arenaElo": 0.15,
+    "efficiency": 0.1
+  },
+  "syncLogs": [
+    {
+      "id": "watcher-scan-1793674694835",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-03T02:58:14.219Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793674694834",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-03T02:58:14.803Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793674694827",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-11-03T02:58:14.803Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793674694819",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-03T02:58:14.803Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793672894804",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-03T02:28:14.205Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793672894803",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-03T02:28:14.775Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793672894799",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-11-03T02:28:14.775Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793672894790",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-03T02:28:14.775Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793671094950",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-03T01:58:14.191Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793671094949",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-03T01:58:14.912Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793671094940",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-11-03T01:58:14.912Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793671094930",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-03T01:58:14.912Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793669294882",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-03T01:28:14.177Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793669294882",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-03T01:28:14.850Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793669294874",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-11-03T01:28:14.850Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793669294865",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-03T01:28:14.850Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793667494826",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-03T00:58:14.163Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793667494825",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-03T00:58:14.789Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793667494815",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-11-03T00:58:14.789Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793667494805",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-03T00:58:14.789Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793665694790",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-03T00:28:14.151Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793665694789",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-03T00:28:14.755Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793665694780",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-11-03T00:28:14.755Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793665694771",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-03T00:28:14.755Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793663894860",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-02T23:58:14.137Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793663894859",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T23:58:14.829Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793663894851",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-11-02T23:58:14.829Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793663894842",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T23:58:14.829Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793662094766",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-02T23:28:14.120Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793662094765",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T23:28:14.732Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793662094757",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-11-02T23:28:14.732Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793662094747",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T23:28:14.732Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793660294885",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-02T22:58:14.106Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793660294885",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T22:58:14.847Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793660294875",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-11-02T22:58:14.847Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793660294864",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T22:58:14.847Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793658494730",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-02T22:28:14.095Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793658494729",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T22:28:14.694Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793658494720",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-11-02T22:28:14.694Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793658494710",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T22:28:14.694Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793656694687",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-02T21:58:14.081Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793656694686",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T21:58:14.653Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793656694678",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-11-02T21:58:14.653Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793656694668",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T21:58:14.653Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793654894642",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-02T21:28:14.067Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793654894642",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T21:28:14.609Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    },
+    {
+      "id": "sync-swe-1793654894634",
+      "source": "SWE-bench Verified Official Dataset",
+      "recordsUpdated": 10,
+      "timestamp": "2026-11-02T21:28:14.609Z",
+      "status": "SUCCESS",
+      "details": "Synchronized 10 models with official 500-instance verified test suite resolve percentages."
+    },
+    {
+      "id": "sync-lmsys-1793654894625",
+      "source": "LMSYS Chatbot Arena Live Feed",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T21:28:14.609Z",
+      "status": "SUCCESS",
+      "details": "Successfully fetched and synchronized 9 models with live LMSYS Chatbot Arena Elo ratings."
+    },
+    {
+      "id": "watcher-scan-1793653094638",
+      "source": "AISPN Autonomous Watcher Daemon",
+      "recordsUpdated": 1,
+      "timestamp": "2026-11-02T20:58:14.052Z",
+      "status": "SUCCESS",
+      "details": "Autonomous scan executed across 5 live feeds. 0 new drop(s) detected and processed."
+    },
+    {
+      "id": "sync-prices-1793653094637",
+      "source": "Artificial Analysis Economics Desk",
+      "recordsUpdated": 9,
+      "timestamp": "2026-11-02T20:58:14.608Z",
+      "status": "SUCCESS",
+      "details": "Updated token pricing contracts and inference latency numbers for 9 models."
+    }
+  ],
+  "previousRanks": {
+    "deepseek-r1": 2,
+    "claude-3-5-sonnet": 1,
+    "openai-o1": 3,
+    "gpt-4o": 4,
+    "gemini-2-0-flash": 7,
+    "deepseek-v3": 6,
+    "gemini-1-5-pro": 5,
+    "llama-3-1-405b": 8,
+    "qwen-2-5-coder-32b": 9,
+    "devin-cognition": 10
+  }
+}

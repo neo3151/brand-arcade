@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark Apps LLC — Useful software, built with intent</title>
+  <meta name="description" content="Benchmark Apps LLC is an independent software studio building focused mobile, web, and AI products. Inquiries: admin@benchmarkappsllc.com" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23f59e0b'/><path d='M12 4L4 8l8 4 8-4-8-4zM4 16l8 4 8-4M4 12l8 4 8-4' stroke='%23090a0f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #090a0f;
+      --card-bg: rgba(18, 21, 31, 0.7);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-glow: rgba(245, 158, 11, 0.3);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.25);
+      --accent-cyan: #06b6d4;
+      --accent-red: #ef4444;
+      --accent-emerald: #10b981;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+      padding: 24px;
+      line-height: 1.6;
+    }
+
+    /* Ambient background grid + glowing neon blobs */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-glow-1 {
+      position: fixed;
+      top: -10%;
+      left: 20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatSlow 12s ease-in-out infinite alternate;
+    }
+
+    .ambient-glow-2 {
+      position: fixed;
+      bottom: -10%;
+      right: 15%;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatSlow 16s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    /* Header Nav */
+    header {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      padding: 12px 0 24px 0;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
+      position: relative;
+    }
+
+    .brand-logo svg {
+      width: 22px;
+      height: 22px;
+      fill: #090a0f;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #f59e0b;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background-color: #f59e0b;
+      opacity: 0.4;
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.8); opacity: 0; }
+    }
+
+    /* Main Stage */
+    main {
+      width: 100%;
+      max-width: 900px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin: auto 0;
+      padding: 32px 0;
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 28px;
+      padding: 48px;
+      position: relative;
+      box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 40px rgba(245, 158, 11, 0.05);
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+
+    .hero-card:hover {
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.6), transparent);
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #f59e0b;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      line-height: 1.65;
+      margin-bottom: 36px;
+    }
+
+    /* Live Lab Progress / Telemetry Board */
+    .lab-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .lab-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .lab-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .lab-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+    }
+
+    .lab-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-live {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-progress {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-lab {
+      background: rgba(6, 182, 212, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .lab-item-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .lab-item-desc {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      line-height: 1.45;
+    }
+
+    /* Active preview link button */
+    .lab-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #38bdf8;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 4px;
+      transition: gap 0.2s ease;
+    }
+
+    .lab-link:hover {
+      color: #7dd3fc;
+      gap: 9px;
+    }
+
+    /* Contact Action Section */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(6, 182, 212, 0.04) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 20px;
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-mail {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #090a0f;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.35);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-mail:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(245, 158, 11, 0.45);
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e5e7eb;
+      font-size: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .btn-copy.copied {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 0 12px 0;
+      font-size: 0.85rem;
+      color: #6b7280;
+      z-index: 10;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: #f59e0b;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 16px;
+      }
+      .hero-card {
+        padding: 28px 20px;
+        border-radius: 20px;
+      }
+      .contact-box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 20px;
+      }
+      .actions-group {
+        width: 100%;
+      }
+      .btn-mail, .btn-copy {
+        width: 100%;
+        justify-content: center;
+      }
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Header -->
+  <header>
+    <a href="/" class="brand-mark">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#090a0f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Benchmark Apps</span>
+        <span class="brand-sub">LLC Studio &amp; Labs</span>
+      </div>
+    </a>
+
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <a href="/arcade/" class="status-badge" style="text-decoration: none; color: #38bdf8; border-color: rgba(6, 182, 212, 0.4); background: rgba(6, 182, 212, 0.1); cursor: pointer;">
+        <span>🕹️</span>
+        <span>Benchmark Arcade</span>
+      </a>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>Product Studio Online</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Showcase Card -->
+  <main>
+    <div class="hero-card">
+      <div class="hero-tagline">
+        <span>✦</span>
+        <span>BENCHMARK // PRODUCT STUDIO &amp; LABS</span>
+      </div>
+
+      <h1 class="hero-title">
+        Useful software is <span class="highlight">built here</span>.
+      </h1>
+
+      <p class="hero-description">
+        Benchmark Apps turns focused ideas into polished software. We design, build, and operate mobile, web, and AI products that help people practice, work, and perform better.
+      </p>
+
+      <!-- Active Project Status Telemetry -->
+      <div class="lab-board">
+        <div class="lab-item" style="border-color: rgba(6, 182, 212, 0.35); background: rgba(6, 182, 212, 0.04);">
+          <div class="lab-item-header">
+            <span>ARCADE // 10 GAMES</span>
+            <span class="lab-badge badge-live">Free Play</span>
+          </div>
+          <div class="lab-item-name">🕹️ Benchmark Arcade</div>
+          <div class="lab-item-desc">
+            10 classic, mindful casual games (Block Blast, Curious Solitaire, Sudoku, Picross Nonogram, Inferno Sweeper, Spades &amp; more). Zero ads, zero tracking, offline ready.
+          </div>
+          <a href="/arcade/" class="lab-link" style="color: #38bdf8; font-weight: 700;">
+            <span>Play Benchmark Arcade (10 Games)</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <div class="lab-item">
+          <div class="lab-item-header">
+            <span>AI SPORTS // SIMULATION</span>
+            <span class="lab-badge badge-live">Live Beta</span>
+          </div>
+          <div class="lab-item-name">⚡ AISPN SportsCenter</div>
+          <div class="lab-item-desc">
+            The Worldwide Leader in AI Sports. 119 frontier model contenders, digital trading cards, live simulations &amp; Equalizer Arena.
+          </div>
+          <a href="/aispn/" class="lab-link">
+            <span>Launch SportsCenter Beta</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <div class="lab-item">
+          <div class="lab-item-header">
+            <span>MOBILE APP // OUTDOORS</span>
+            <span class="lab-badge badge-progress">In Market</span>
+          </div>
+          <div class="lab-item-name">🎯 OUTCALL</div>
+          <div class="lab-item-desc">
+            An AI hunting-call coach with real audio analysis, instant sound grading, and practice tools for outdoors enthusiasts.
+          </div>
+          <a href="mailto:admin@benchmarkappsllc.com?subject=OUTCALL%20inquiry" class="lab-link">
+            <span>Contact Us About OUTCALL</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Section with Direct admin@ link & 1-click copy -->
+      <div class="contact-box">
+        <div class="contact-info">
+          <div class="contact-title">
+            <span>📬</span>
+            <span>Have a useful idea?</span>
+          </div>
+          <p class="contact-sub">
+            Tell us what you're trying to make. We'll tell you if we're a good fit.
+          </p>
+        </div>
+
+        <div class="actions-group">
+          <a href="mailto:admin@benchmarkappsllc.com" class="btn-mail">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>admin@benchmarkappsllc.com</span>
+          </a>
+
+          <button class="btn-copy" id="copyBtn" onclick="copyEmail()">
+            <svg id="copyIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copyText">Copy Email</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      &copy; 2026 <strong>Benchmark Apps LLC</strong>. All rights reserved.
+    </div>
+
+    <div class="footer-links">
+      <a href="/arcade/" class="footer-link">Benchmark Arcade</a>
+      <span>&bull;</span>
+      <a href="/aispn/" class="footer-link">AISPN SportsCenter</a>
+      <span>&bull;</span>
+      <a href="mailto:admin@benchmarkappsllc.com" class="footer-link">Contact Admin</a>
+    </div>
+  </footer>
+
+  <script>
+    function copyEmail() {
+      const email = 'admin@benchmarkappsllc.com';
+      navigator.clipboard.writeText(email).then(() => {
+        const btn = document.getElementById('copyBtn');
+        const text = document.getElementById('copyText');
+        btn.classList.add('copied');
+        text.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          text.textContent = 'Copy Email';
+        }, 2500);
+      }).catch(err => {
+        // Fallback for older browsers
+        window.location.href = 'mailto:' + email;
+      });
+    }
+  </script>
+</body>
+</html>
