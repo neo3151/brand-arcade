@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/menu.css" />
   <link rel="stylesheet" href="css/mobile-simulator.css" />
+  <link rel="stylesheet" href="css/ios.css" />
 </head>
 <body class="menu-page">
   <!-- Desktop Simulator Controls -->
@@ -69,37 +70,25 @@
        ====================================================== -->
   <main class="menu-hero">
 
-    <!-- Logo -->
-    <div class="menu-logo-wrap">
-      <!-- SWAP: Replace src with your real logo path once you have it -->
-      <img
-        src="assets/logo-placeholder.svg"
-        alt="Company Logo"
-        id="company-logo"
-        class="menu-logo-img"
-        width="200" height="72"
-      />
-    </div>
-
     <!-- Title -->
     <div class="menu-brand">
       <h1 class="menu-title">Sudoku</h1>
-      <p class="menu-tagline">Challenge your mind. No ads, ever.</p>
+      <p class="menu-tagline">Fill every row, column and box with 1 to 9.</p>
     </div>
 
     <!-- Stats -->
     <div class="menu-stats" aria-label="Your stats">
       <div class="stat-chip">
         <div class="stat-chip__value" id="stat-streak">0</div>
-        <div class="stat-chip__label">🔥 Streak</div>
+        <div class="stat-chip__label">Streak</div>
       </div>
       <div class="stat-chip">
         <div class="stat-chip__value" id="stat-solved">0</div>
-        <div class="stat-chip__label">✅ Solved</div>
+        <div class="stat-chip__label">Solved</div>
       </div>
       <div class="stat-chip">
         <div class="stat-chip__value" id="stat-hints">0</div>
-        <div class="stat-chip__label">💡 Hints</div>
+        <div class="stat-chip__label">Hints</div>
       </div>
     </div>
 
@@ -110,7 +99,7 @@
         id="continue-btn"
         style="display: none;"
       >
-        ▶ Continue
+        Continue
       </button>
       <button
         class="btn btn--secondary btn--full"
@@ -121,7 +110,7 @@
         Play
       </button>
       <a href="store.html" class="btn btn--buy-hints btn--full" id="store-btn">
-        💡 Daily Supply
+        Hints
       </a>
     </div>
 
@@ -130,13 +119,7 @@
   <!-- ======================================================
        Footer
        ====================================================== -->
-  <footer class="menu-footer">
-    <!-- SWAP: Replace href with your actual website URL -->
-    <a href="https://www.yourwebsite.com" target="_blank" rel="noopener noreferrer" id="website-link">
-      www.yourwebsite.com
-    </a>
-    <span class="menu-footer__copy">© 2026 Puzzle Labs. Free to play.</span>
-  </footer>
+
 
     </div><!-- /.device-screen -->
 
@@ -265,7 +248,7 @@
 
       if (activeGame && activeGame.difficulty && activeGame.level) {
         const diffName = window.Utils.formatDifficulty(activeGame.difficulty);
-        continueBtn.textContent = `▶ Continue (${diffName} - Lvl ${activeGame.level})`;
+        continueBtn.textContent = `Continue ${diffName} · Level ${activeGame.level}`;
         continueBtn.style.display = 'block';
         continueBtn.addEventListener('click', () => {
           window.location.href = `game.html?difficulty=${activeGame.difficulty}&level=${activeGame.level}&continue=1`;
@@ -275,7 +258,7 @@
       } else {
         continueBtn.style.display = 'none';
         playBtn.className = 'btn btn--primary btn--play btn--full';
-        playBtn.textContent = '▶ Play';
+        playBtn.textContent = 'Play';
       }
 
       // ── Difficulty modal ──

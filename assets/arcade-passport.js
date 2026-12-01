@@ -1047,53 +1047,53 @@
     // High-impact golden unlock toast notification
     showUnlockToast(ach) {
       let toast = document.getElementById('passport-toast');
+      const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!toast) {
         toast = document.createElement('div');
         toast.id = 'passport-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
         Object.assign(toast.style, {
           position: 'fixed',
-          top: '24px',
-          right: '24px',
+          top: 'calc(env(safe-area-inset-top, 0px) + 8px)',
+          left: '50%',
+          width: 'min(360px, calc(100% - 24px))',
           zIndex: '9999999',
-          background: 'linear-gradient(135deg, #090e1a 0%, #172033 100%)',
-          border: '2px solid #facc15',
-          borderRadius: '8px',
-          padding: '14px 20px',
+          boxSizing: 'border-box',
+          borderRadius: '18px',
+          padding: '12px 14px',
           display: 'flex',
           alignItems: 'center',
-          gap: '14px',
-          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.8), 0 0 24px rgba(250, 204, 21, 0.4)',
-          transform: 'translateX(120%)',
-          transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-          fontFamily: "'Chakra Petch', system-ui, sans-serif",
-          color: '#ffffff',
-          pointerEvents: 'none'
+          gap: '12px',
+          transform: 'translate(-50%, -160%)',
+          transition: still ? 'none' : 'transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1)',
+          fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif',
+          pointerEvents: 'none',
+          WebkitBackdropFilter: 'saturate(180%) blur(20px)',
+          backdropFilter: 'saturate(180%) blur(20px)'
         });
         document.body.appendChild(toast);
       }
-
+      Object.assign(toast.style, {
+        background: dark ? 'rgba(44, 44, 46, 0.92)' : 'rgba(255, 255, 255, 0.92)',
+        color: dark ? '#ffffff' : '#000000',
+        boxShadow: dark ? '0 8px 30px rgba(0, 0, 0, 0.5)' : '0 8px 30px rgba(0, 0, 0, 0.16)'
+      });
+      const sub = dark ? 'rgba(235, 235, 245, 0.6)' : 'rgba(60, 60, 67, 0.6)';
       toast.innerHTML = `
-        <div style="font-size: 2.2rem; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(250, 204, 21, 0.15); border: 1.5px solid #facc15; border-radius: 6px;">
-          ${ach.icon}
-        </div>
-        <div>
-          <div style="font-size: 0.7rem; color: #facc15; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">
-            🏆 TROPHY UNLOCKED (+${ach.xp} XP)
-          </div>
-          <div style="font-size: 1.05rem; font-weight: 800; color: #ffffff; letter-spacing: 0.04em;">
-            ${ach.title}
-          </div>
-          <div style="font-size: 0.76rem; color: #94a3b8; font-family: 'Space Mono', monospace;">
-            ${ach.desc}
-          </div>
+        <div style="flex: 0 0 38px; width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 22px; background: linear-gradient(160deg, #ffd60a, #ff9f0a);" aria-hidden="true">${ach.icon}</div>
+        <div style="min-width: 0;">
+          <div style="font-size: 13px; color: ${sub}; font-weight: 600;">Trophy Earned · +${ach.xp} XP</div>
+          <div style="font-size: 15px; font-weight: 600; line-height: 20px;">${escapeHtml(ach.title)}</div>
         </div>
       `;
-
-      toast.style.transform = 'translateX(0)';
-
-      setTimeout(() => {
-        toast.style.transform = 'translateX(120%)';
-      }, 4500);
+      void toast.offsetWidth;
+      toast.style.transform = 'translate(-50%, 0)';
+      clearTimeout(this._toastTimer);
+      this._toastTimer = setTimeout(() => {
+        toast.style.transform = 'translate(-50%, -160%)';
+      }, 3500);
     }
 
     devUnlockBadge() {
@@ -1114,7 +1114,7 @@
     renderModalContent() {
       const modal = document.getElementById('modal-passport');
       if (!modal) return;
-      if (document.body && document.body.classList.contains('ios')) return this.renderIosModalContent(modal);
+      if (document.body && document.body.classList && document.body.classList.contains('ios')) return this.renderIosModalContent(modal);
       this._rendering = true;
 
       const levelInfo = this.getPlayerLevel();

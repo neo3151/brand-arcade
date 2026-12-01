@@ -36,9 +36,9 @@
     vectrex: '1982 vector-monitor phosphor lines on a dark tube.',
     c64: '1982 breadbin blue bezel with classic light-blue phosphor.',
     tron: 'Black glass cabinet with electric cyan and magenta grid light.',
-    marble: 'Cool stone cabinet with veined marble blocks. Preview on the Block Blast shelf.',
-    walnut: 'Dark burl wood cabinet with a warm brass hairline. Preview on the Block Blast shelf.',
-    stainedglass: 'Leaded jewel-tone glass on a midnight grid. Preview on the Block Blast shelf.',
+    marble: 'Cool stone cabinet with veined marble blocks.',
+    walnut: 'Dark burl wood cabinet with a warm brass hairline.',
+    stainedglass: 'Leaded jewel-tone glass on a midnight grid.',
     'solitaire-atelier': 'Noir Atelier and Burgundy Felt card backs and table cloth.',
     'spider-atelier': 'Violet Web and Emerald Cloth card backs and manor baize.',
     'spades-salon': 'Monte Carlo casino baize and champagne Art Deco salon decks.',
@@ -111,7 +111,7 @@
   }
 
   function groupOf(item) {
-    if (item.productId.indexOf('.arcade.crt.') !== -1) return 'Cabinet phosphors';
+    if (item.productId.indexOf('.arcade.crt.') !== -1) return 'Hub Themes';
     const match = item.productId.match(/benchmarkarcade\.([a-z0-9]+)\./);
     const key = match && match[1];
     return GROUPS[key] || 'Other';
@@ -128,8 +128,8 @@
     const price = api && typeof api.getPrice === 'function' ? api.getPrice(item.productId) : null;
     const id = ' data-product-id="' + esc(item.productId) + '"';
     if (!price) return '<button type="button" class="shop-buy" disabled' + id + '>Unavailable</button>';
-    return '<button type="button" class="shop-buy" data-shop-action="buy"' + id + '>' +
-      esc(price) + ' · ' + verb + '</button>';
+    return '<button type="button" class="shop-buy" data-shop-action="buy"' + id +
+      ' aria-label="' + esc(verb + ' ' + item.name + ', ' + price) + '">' + esc(price) + '</button>';
   }
 
   function action(item) {
@@ -160,13 +160,13 @@
     const api = store();
     const saved = api && typeof api.savings === 'function' ? api.savings() : null;
     if (!saved || !saved.formatted) {
-      return '<p class="shop-save">Includes 24 packs, themes, and expansions across all 10 games. When the store sends localized prices, this line shows the difference versus buying the included items separately.</p>';
+      return '<p class="shop-save">Includes 24 packs, themes and expansions. Your savings appear here once localized prices load.</p>';
     }
     return '<p class="shop-save">Save ' + esc(saved.formatted) + ' compared with buying the ' +
       saved.pieces + ' included items separately.</p>';
   }
 
-  function separateCards() {
+  function separateGroups() {
     const groups = {};
     catalog().forEach(item => {
       if (!item.inCompleteCollection || item.bundle || item.kind === 'patron') return;
@@ -174,10 +174,28 @@
       if (!groups[name]) groups[name] = [];
       groups[name].push(item);
     });
-    return Object.keys(groups).map(name => {
-      const rows = groups[name].map(item => card(item, esc(BLURBS[item.id] || 'Sold on its own. Preview it on the matching game shelf.'))).join('');
-      return '<section class="shop-block"><h2>' + esc(name) + '</h2>' + rows + '</section>';
-    }).join('');
+    return groups;
+  }
+
+  function gameSection(name, items, shelf) {
+    const rows = items.map(item => card(item, esc(BLURBS[item.id] || 'Preview it in the game.'))).join('');
+    const open = items.some(item => {
+      try { return root.location && root.location.hash === '#shop-' + item.id; } catch (e) { return false; }
+    });
+    return '<details class="shop-game"' + (open ? ' open' : '') + '><summary><span>' + esc(name) + '</span>' +
+      '<span class="shop-count">' + items.length + (items.length === 1 ? ' item' : ' items') + '</span></summary>' +
+      rows + (shelf ? '<a class="shop-preview" href="' + esc(shelf) + '">Preview in ' + esc(name) + '</a>' : '') + '</details>';
+  }
+
+  function byGame() {
+    const groups = separateGroups();
+    let html = '';
+    SHELVES.forEach(row => {
+      html += gameSection(row[0], groups[row[0]] || [], row[1]);
+      delete groups[row[0]];
+    });
+    Object.keys(groups).forEach(name => { html += gameSection(name, groups[name], ''); });
+    return html;
   }
 
   function fromGameBanner() {
@@ -205,33 +223,31 @@
     if (api && typeof api.devUnlockAll === 'function' && api.devUnlockAll()) {
       html += '<p class="shop-dev-unlock" data-dev-unlock="1">DEV UNLOCK</p>';
     }
-    html += '<button type="button" id="btn-restore-purchases" class="shop-restore">Restore purchases</button>';
-    html += '<p id="shop-note" class="shop-note">' + esc(note) + '</p>';
+    html += '<p id="shop-note" class="shop-note" role="status">' + esc(note) + '</p>';
 
-    if (patron) {
-      html += '<section class="shop-block"><h2>Patron</h2>' +
-        card(patron, 'A thank-you badge and a gold cabinet bezel. 0 XP. Not a trophy.') +
-        '</section>';
-    }
     if (complete) {
-      html += '<section class="shop-block"><h2>Complete Collection</h2>' +
-        card(complete, 'Patron, every premium CRT phosphor, every cosmetic pack including Card Room, and every content pack. Future catalog rows join only when they are opted in.') +
+      html += '<section class="shop-block shop-featured">' +
+        card(complete, 'Every theme, card set, puzzle pack and expansion across all 10 games, plus Patron.') +
         savingsLine() + '</section>';
     }
-    html += '<section class="shop-block"><h2>Bundles</h2>' +
+    if (patron) {
+      html += '<section class="shop-block">' +
+        card(patron, 'A one-time thank-you that adds a Patron badge to your Trophies.') +
+        '</section>';
+    }
+    html += '<h2 class="shop-heading">Bundles</h2><section class="shop-block shop-list">' +
       bundles.map(item => card(item, item.id === 'cardroom'
-        ? 'Solitaire atelier, Spider atelier, and the Spades salon.'
-        : 'Holiday pictures, animal pictures, the jade layouts, and World Explorer.')).join('') +
+        ? 'Solitaire, Spider Solitaire and Spades table sets.'
+        : 'Holiday and animal pictures, Mahjong layouts and World Explorer words.')).join('') +
       '</section>';
-    html += '<section class="shop-block" id="shop-tips"><h2>Tip jar</h2>' +
-      '<p class="shop-fine">Coffee, lunch, and dinner are consumable thank-yous. Each one adds a permanent supporter stamp on the Passport. The stamp grants 0 XP and gives nothing functional: no hints, no scores, no easier rules.</p>' +
-      (tier ? '<p class="shop-stamp" data-supporter-stamp="' + esc(tier.id) + '">' + esc(tier.name) + ' · ' + count + ' tips · 0 XP</p>' : '') +
+    html += '<h2 class="shop-heading">By Game</h2><section class="shop-block shop-games">' + byGame() + '</section>';
+    html += '<h2 class="shop-heading">Tip Jar</h2><section class="shop-block shop-tips" id="shop-tips">' +
       tips.map(item => card(item, 'A thank-you. Nothing functional.')).join('') +
-      '</section>';
-    html += '<section class="shop-block"><h2>Game shelves</h2><ul class="shop-shelves">' +
-      SHELVES.map(row => '<li><a href="' + esc(row[1]) + '">' + esc(row[0]) + '</a></li>').join('') +
-      '</ul></section>';
-    html += separateCards();
+      '</section>' +
+      (tier ? '<p class="shop-stamp" data-supporter-stamp="' + esc(tier.id) + '">' + esc(tier.name) + ' · ' + count + (count === 1 ? ' tip' : ' tips') + '. Thank you!</p>' : '') +
+      '<p class="shop-fine">Tips add a supporter stamp to your Trophies. They unlock nothing functional: no hints, no scores, no easier rules.</p>';
+    html += '<section class="shop-block shop-list"><button type="button" id="btn-restore-purchases" class="shop-restore">Restore Purchases</button></section>';
+    html += '<p class="shop-fine">Every game stays free and ad-free. Purchases are optional extras and never change the rules.</p>';
     return html;
   }
 
