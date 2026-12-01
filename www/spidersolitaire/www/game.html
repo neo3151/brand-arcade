@@ -7,8 +7,8 @@
   var parts = location.pathname.split('/').filter(Boolean);
   if (parts.length && /\.[a-z0-9]+$/i.test(parts[parts.length - 1])) parts.pop();
   if (parts.length < 1) return;
-  var prefix = '';
-  for (var i = 0; i < parts.length; i++) prefix += '../';
+  var inWww = location.pathname.includes('/www/');
+  var prefix = inWww ? '../../' : '../';
   document.write(
     '<link rel="stylesheet" href="' + prefix + 'assets/arcade-cosmetics.css">' +
     '<script src="' + prefix + 'assets/arcade-store-config.js"><\/script>' +
@@ -194,7 +194,12 @@
   <script src="js/mobile-shell.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const { difficulty, level, continue: isContinue } = window.Utils.getQueryParams();
+      const rawParams = new URLSearchParams(window.location.search);
+      const isContinue = rawParams.get('continue') === '1' ||
+        (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+      const active = isContinue ? window.Progress.getActiveGame() : null;
+      const difficulty = rawParams.get('difficulty') || (active && active.difficulty) || '1suit';
+      const level = parseInt(rawParams.get('level'), 10) || (active && active.level) || 1;
 
       // UI Headers
       const modeTag = document.getElementById('header-mode-tag');
@@ -307,9 +312,7 @@
       }
 
       // Check for Continue Active Game
-      if (isContinue) {
-        const active = window.Progress.getActiveGame();
-        if (active && active.difficulty === difficulty && active.level === level) {
+      if (active && active.difficulty === difficulty && active.level === level) {
           if (Array.isArray(active.tableau)) {
             engine.tableau = active.tableau.map(col => col.map(c => window.Card.fromJSON(c)));
           }
@@ -330,7 +333,6 @@
             elapsedSeconds = active.elapsed;
             timerValEl.textContent = window.Utils.formatTime(elapsedSeconds);
           }
-        }
       }
 
       startTimer();

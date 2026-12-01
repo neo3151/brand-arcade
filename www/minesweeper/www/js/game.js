@@ -46,10 +46,10 @@ window.Game = (() => {
   // ---------------------------------------------------------------------------
   function initGame(restoreSave = true) {
     const params = new URLSearchParams(window.location.search);
-    const diffParam = params.get('diff') || 'recruit';
-    const isContinue = params.get('continue') === '1';
-
+    const isContinue = params.get('continue') === '1' ||
+      (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
     const saved = (restoreSave && isContinue) ? window.Progress.getActiveGame() : null;
+    const diffParam = params.get('diff') || (saved && saved.difficulty) || 'recruit';
 
     if (saved && saved.difficulty === diffParam && !saved.gameOver && saved.firstClickDone) {
       // Restore in-progress mission
@@ -98,7 +98,7 @@ window.Game = (() => {
 
     // Initialize timer
     if (State.timer) State.timer.pause();
-    const initElapsed = (saved && isContinue && saved.elapsed) ? saved.elapsed : 0;
+    const initElapsed = (saved && isContinue && State.firstClickDone && saved.elapsed) ? saved.elapsed : 0;
     State.timer = new window.Utils.GameTimer(updateTimerDisplay, initElapsed);
     if (saved && isContinue && State.firstClickDone && !State.gameOver && !State.gameWon) {
       State.timer.start(initElapsed);

@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050811">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>RETRO ARCADE — 100% Free Play • Zero Ads</title>
+  <title>BENCHMARK ARCADE — 100% Free Play • Zero Ads</title>
   
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="assets/arcade-icon.svg">
@@ -1280,6 +1280,21 @@
   <div class="crt-flicker"></div>
 
   <div class="container">
+    <!-- Return to Benchmark Apps Navigation Strip -->
+    <nav style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 14px 4px; font-family: var(--font-mono); font-size: 0.8rem; z-index: 10;">
+      <a href="/" style="color: #94a3b8; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; transition: color 0.2s;" onmouseover="this.style.color='#f59e0b'" onmouseout="this.style.color='#94a3b8'">
+        <span>←</span> <span>BENCHMARK APPS</span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 18px;">
+        <a href="/aispn/" style="color: #38bdf8; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; transition: color 0.2s;" onmouseover="this.style.color='#7dd3fc'" onmouseout="this.style.color='#38bdf8'">
+          <span>⚡</span> <span>AISPN SportsCenter</span>
+        </a>
+        <a href="mailto:admin@benchmarkappsllc.com" style="color: #94a3b8; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">
+          <span>📬</span> <span>Support</span>
+        </a>
+      </div>
+    </nav>
+
     <!-- ARCADE MARQUEE TOP -->
     <header class="arcade-header">
       <div class="marquee-chase-lights">
@@ -1296,7 +1311,7 @@
       <div class="marquee-title-wrap">
         <div class="marquee-badge">★ NO COMMERCIALS • UNLIMITED FREE PLAY ★</div>
         <h1 class="marquee-title">
-          <span id="brand-header-title">BRAND</span>
+          <span id="brand-header-title">BENCHMARK</span>
           <span class="neon-glow">RETRO</span>
           <span class="neon-yellow">ARCADE</span>
         </h1>
@@ -1954,7 +1969,7 @@
 
       // 3. RETRO ARCADE STATE
       const STATE = {
-        brand: localStorage.getItem('arcade_brand_name') || 'BRAND',
+        brand: localStorage.getItem('arcade_brand_name') || 'BENCHMARK',
         vibe: 'all',
         query: '',
         selectedIndex: 0,
@@ -1992,7 +2007,7 @@
       }
 
       function applyBrand(name) {
-        STATE.brand = name || 'BRAND';
+        STATE.brand = name || 'BENCHMARK';
         localStorage.setItem('arcade_brand_name', STATE.brand);
         document.getElementById('brand-header-title').textContent = STATE.brand;
         document.getElementById('pledge-brand-name').textContent = STATE.brand;

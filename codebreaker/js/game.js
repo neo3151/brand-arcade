@@ -143,11 +143,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function initGame() {
     const params = new URLSearchParams(window.location.search);
-    const diffParam = params.get('diff') || 'operative';
-    const continueMission = params.get('continue') === '1';
+    const continueMission = params.get('continue') === '1' ||
+      (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+    const activeGame = continueMission ? Progress.getActiveGame() : null;
+    const diffParam = params.get('diff') || (activeGame && activeGame.difficulty) || 'operative';
 
     if (diffParam === 'heist') {
-      const missionNo = parseInt(params.get('mission') || '1', 10);
+      const missionNo = parseInt(params.get('mission') || (activeGame && activeGame.missionId) || '1', 10);
       const mission = window.HeistCampaign && window.HeistCampaign.get(missionNo);
       const allowed = mission && window.ArcadeContent && window.ArcadeContent.allowsMission(missionNo);
       if (!allowed) {
@@ -161,8 +163,8 @@ document.addEventListener('DOMContentLoaded', () => {
       State.allowDuplicates = false;
       State.maxAttempts = mission.maxAttempts;
       State.poolSymbols = CipherEngine.PIN_SYMBOLS.slice(0, State.poolSize);
-      const savedHeist = Progress.getActiveGame();
-      if (continueMission && savedHeist && savedHeist.difficulty === 'heist' && savedHeist.missionId === mission.id && !savedHeist.isGameOver) {
+      const savedHeist = activeGame;
+      if (savedHeist && savedHeist.difficulty === 'heist' && savedHeist.missionId === mission.id && !savedHeist.isGameOver) {
         State.secretCode = savedHeist.secretCode;
         State.history = savedHeist.history || [];
         State.currentRowIndex = savedHeist.currentRowIndex || 0;
@@ -208,8 +210,8 @@ document.addEventListener('DOMContentLoaded', () => {
     State.poolSymbols = CipherEngine.PIN_SYMBOLS.slice(0, State.poolSize);
 
     // Check for saved mission resume
-    const saved = Progress.getActiveGame();
-    if (continueMission && saved && saved.difficulty === State.difficulty && !saved.isGameOver) {
+    const saved = activeGame;
+    if (saved && saved.difficulty === State.difficulty && !saved.isGameOver) {
       // Restore state
       State.codeLength = saved.codeLength;
       State.poolSize = saved.poolSize;

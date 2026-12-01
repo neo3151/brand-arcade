@@ -49,7 +49,7 @@ enum ArcadeIslandRouter {
         }
         pending = nil
         attempts = 0
-        let js = "window.location.assign('\(path)')"
+        let js = "if(location.pathname!=='\(path)'){window.location.assign('\(path)?continue=1')}"
         webView.evaluateJavaScript(js, completionHandler: nil)
     }
 

@@ -25,7 +25,11 @@ public class ArcadeIslandPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func support(_ call: CAPPluginCall) {
-        call.resolve(["ok": ArcadeIslandClient.support() == "ready", "reason": ArcadeIslandClient.support()])
+        call.resolve([
+            "ok": ArcadeIslandClient.support() == "ready",
+            "reason": ArcadeIslandClient.support(),
+            "island": ArcadeIslandClient.hasIsland()
+        ])
     }
 
     @objc func start(_ call: CAPPluginCall) {

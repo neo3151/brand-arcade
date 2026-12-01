@@ -54,9 +54,12 @@ const CATEGORY_META = {
 // ── Init ─────────────────────────────────────────────────────────────────────
 function initGame() {
   const params    = window.Utils.getParams();
-  State.category   = params.category   || 'animals';
-  State.difficulty = params.difficulty || 'beginner';
-  State.level      = parseInt(params.level, 10) || 1;
+  const isContinue = params.continue === '1' || params.continue === 'true' ||
+    (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+  const active = isContinue ? window.Progress.getActiveGame() : null;
+  State.category   = params.category   || (active && active.category) || 'animals';
+  State.difficulty = params.difficulty || (active && active.difficulty) || 'beginner';
+  State.level      = parseInt(params.level, 10) || (active && active.level) || 1;
 
   const paidWords = ['mythology', 'cooking', 'parks', 'ocean', 'kids'];
   const wordAllowed = window.ArcadeContent
@@ -72,9 +75,6 @@ function initGame() {
     }
     return;
   }
-
-  const isContinue = params.continue === '1' || params.continue === 'true';
-  const active = isContinue ? window.Progress.getActiveGame() : null;
 
   let initialElapsed = 0;
 

@@ -14,7 +14,6 @@ public enum ArcadeIslandClient {
 
     public static func support() -> String {
         if #available(iOS 16.2, *) {
-            if !hasIsland() { return "no-island" }
             if !ActivityAuthorizationInfo().areActivitiesEnabled { return "disabled" }
             return "ready"
         }

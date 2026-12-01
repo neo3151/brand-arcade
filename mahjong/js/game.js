@@ -103,8 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---------------------------------------------------------------------------
   function initGame() {
     const params = new URLSearchParams(window.location.search);
-    const layoutParam = params.get('layout') || 'turtle';
-    const continueGame = params.get('continue') === '1';
+    const continueGame = params.get('continue') === '1' ||
+      (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+    const activeGame = continueGame ? Progress.getActiveGame() : null;
+    const layoutParam = params.get('layout') || (activeGame && activeGame.layoutId) || 'turtle';
 
     const paidLayouts = ['pagoda', 'bridge', 'lotus', 'gate', 'compass', 'wave', 'lantern', 'garden', 'crown', 'river'];
     if (paidLayouts.indexOf(layoutParam) !== -1) {
@@ -134,8 +136,8 @@ document.addEventListener('DOMContentLoaded', () => {
       UI.layoutLabel.textContent = State.layoutDef.title;
     }
 
-    const saved = Progress.getActiveGame();
-    if (continueGame && saved && saved.layoutId === State.layoutId && !saved.isGameOver && saved.activeTiles.length > 0) {
+    const saved = activeGame;
+    if (saved && saved.layoutId === State.layoutId && !saved.isGameOver && saved.activeTiles.length > 0) {
       // Restore active session
       State.activeTiles = saved.activeTiles;
       State.matchedHistory = saved.matchedHistory || [];
