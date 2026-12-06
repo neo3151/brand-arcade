@@ -321,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
     eraseBtn.style.fontFamily = 'var(--font-typewriter)';
     eraseBtn.style.fontSize = '0.85rem';
     eraseBtn.title = 'Clear selected slot [Backspace]';
-    eraseBtn.textContent = '⌫ CLEAR';
+    eraseBtn.textContent = '⌫ Clear';
     eraseBtn.addEventListener('click', () => {
       if (State.isGameOver) return;
       clearSelectedSlot();
@@ -427,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.type = 'button';
         submitBtn.className = 'btn btn--primary row-submit-btn';
         submitBtn.id = 'btn-submit-guess';
-        submitBtn.textContent = 'CHECK';
+        submitBtn.textContent = 'Check';
         submitBtn.title = 'Verify guess row [Enter]';
         submitBtn.disabled = !isRowComplete();
 

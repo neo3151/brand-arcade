@@ -2,6 +2,8 @@ PODS:
   - Capacitor (8.5.3):
     - CapacitorCordova
   - CapacitorCordova (8.5.3)
+  - CapacitorHaptics (8.0.2):
+    - Capacitor
   - PurchasesHybridCommon (19.15.0):
     - RevenueCat (= 5.98.0)
   - RevenueCat (5.98.0)
@@ -12,6 +14,7 @@ PODS:
 DEPENDENCIES:
   - "Capacitor (from `../../node_modules/@capacitor/ios`)"
   - "CapacitorCordova (from `../../node_modules/@capacitor/ios`)"
+  - "CapacitorHaptics (from `../../node_modules/@capacitor/haptics`)"
   - "RevenuecatPurchasesCapacitor (from `../../node_modules/@revenuecat/purchases-capacitor`)"
 
 SPEC REPOS:
@@ -24,16 +27,19 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/ios"
   CapacitorCordova:
     :path: "../../node_modules/@capacitor/ios"
+  CapacitorHaptics:
+    :path: "../../node_modules/@capacitor/haptics"
   RevenuecatPurchasesCapacitor:
     :path: "../../node_modules/@revenuecat/purchases-capacitor"
 
 SPEC CHECKSUMS:
   Capacitor: 2f67eaeb8ed79909cd35b5e7439a5c2a9ca58e0f
   CapacitorCordova: 0b7326439c7a09fc5d20eced5e0dab986327a493
+  CapacitorHaptics: 296f771ecd89c7a1bd92a7b6826a7d268e2e70f5
   PurchasesHybridCommon: 896c922f222ffde889a96568e02268b5ca9db85a
   RevenueCat: d2d6a98d8e1d53cc1c6362cc1fdfb64ca99b8735
   RevenuecatPurchasesCapacitor: 0e5dca853b6dabbcc3519b6b6a14d230c581f444
 
-PODFILE CHECKSUM: 2ed0716f429895ab045f0105c4fb13a766f25288
+PODFILE CHECKSUM: 26f54d6599d69293d081653647f60eba2789b323
 
 COCOAPODS: 1.17.0

@@ -424,6 +424,10 @@
     if (!doc || typeof doc.getElementById !== 'function') return;
     const host = doc.getElementById('paid-cosmetic-shelf');
     if (!host) return;
+    if (root.ArcadeStore && typeof root.ArcadeStore.isNativeFreeMode === 'function' && root.ArcadeStore.isNativeFreeMode()) {
+      host.innerHTML = '';
+      return;
+    }
     const game = pageGame();
     if (!game) {
       host.innerHTML = '';

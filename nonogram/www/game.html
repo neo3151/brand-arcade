@@ -21,6 +21,7 @@
     '<script src="' + prefix + 'assets/arcade-cosmetics.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-island.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-island-hooks.js"><\/script>' +
+    '<script src="' + prefix + 'assets/arcade-how-to-play.js"><\/script>' +
     '<link rel="stylesheet" href="' + prefix + 'assets/arcade-content.css">' +
     '<script src="' + prefix + 'assets/arcade-content.js"><\/script>'
   );
@@ -65,7 +66,7 @@
             ← Menu
           </button>
           <div class="level-badge">
-            <span id="header-diff-tag" class="level-diff-tag">BEGINNER</span>
+            <span id="header-diff-tag" class="level-diff-tag">Beginner</span>
             <span id="header-level-num">Lvl 1</span>
           </div>
           <div class="game-stats-bar">
@@ -94,11 +95,11 @@
           <div class="tool-toggle-bar">
             <button id="tool-fill-btn" class="tool-toggle-btn active mode-fill" aria-label="Brush Tool">
               <span>🖌️</span>
-              <span>FILL</span>
+              <span>Fill</span>
             </button>
             <button id="tool-cross-btn" class="tool-toggle-btn mode-cross" aria-label="Cross Tool">
               <span>✕</span>
-              <span>MARK</span>
+              <span>Mark</span>
             </button>
           </div>
 
@@ -249,7 +250,7 @@
         packId = '';
         difficulty = raw.get('difficulty') || (activeGame && !activeGame.pack && activeGame.difficulty) || 'beginner';
         level = parseInt(raw.get('level'), 10) || (activeGame && !activeGame.pack && activeGame.level) || 1;
-        document.getElementById('header-diff-tag').textContent = difficulty.toUpperCase();
+        document.getElementById('header-diff-tag').textContent = difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
         document.getElementById('header-level-num').textContent = `Lvl ${level}`;
         levelData = window.LevelGenerator.getLevel(difficulty, level);
       }

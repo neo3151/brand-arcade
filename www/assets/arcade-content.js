@@ -351,6 +351,10 @@
 
   function mount(node) {
     if (!node) return;
+    if (root.ArcadeStore && typeof root.ArcadeStore.isNativeFreeMode === 'function' && root.ArcadeStore.isNativeFreeMode()) {
+      node.innerHTML = '';
+      return;
+    }
     const game = node.getAttribute('data-game');
     if (!game) return;
     node.innerHTML = renderShelf(game);

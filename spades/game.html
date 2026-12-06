@@ -20,7 +20,8 @@
     '<script src="' + prefix + 'assets/arcade-store-boot.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-cosmetics.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-island.js"><\/script>' +
-    '<script src="' + prefix + 'assets/arcade-island-hooks.js"><\/script>'
+    '<script src="' + prefix + 'assets/arcade-island-hooks.js"><\/script>' +
+    '<script src="' + prefix + 'assets/arcade-how-to-play.js"><\/script>'
   );
 })();
 </script>
@@ -72,7 +73,7 @@
               </div>
 
               <div class="hud-center-pill">
-                <span id="hud-mode-pill">CLASSIC</span> • TO <span id="hud-target-pill">500</span>
+                <span id="hud-mode-pill">Classic</span> to <span id="hud-target-pill">500</span>
               </div>
 
               <div class="team-score-badge">
@@ -558,7 +559,7 @@
       }
 
       // Update HUD Labels
-      document.getElementById('hud-mode-pill').textContent = engine.isTwosWild ? "2'S WILD 👑" : "CLASSIC";
+      document.getElementById('hud-mode-pill').textContent = engine.isTwosWild ? "2s Wild 👑" : "Classic";
       document.getElementById('hud-target-pill').textContent = engine.targetScore;
 
       // UI Elements

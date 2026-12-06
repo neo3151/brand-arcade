@@ -20,7 +20,8 @@
     '<script src="' + prefix + 'assets/arcade-store-boot.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-cosmetics.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-island.js"><\/script>' +
-    '<script src="' + prefix + 'assets/arcade-island-hooks.js"><\/script>'
+    '<script src="' + prefix + 'assets/arcade-island-hooks.js"><\/script>' +
+    '<script src="' + prefix + 'assets/arcade-how-to-play.js"><\/script>'
   );
 })();
 </script>
@@ -208,7 +209,7 @@
       // UI Headers
       const modeTag = document.getElementById('header-mode-tag');
       const dealNum = document.getElementById('header-deal-num');
-      modeTag.textContent = difficulty === '1suit' ? '1 SUIT' : (difficulty === '2suit' ? '2 SUITS' : '4 SUITS');
+      modeTag.textContent = difficulty === '1suit' ? '1 suit' : (difficulty === '2suit' ? '2 suits' : '4 suits');
       dealNum.textContent = `Deal ${level}`;
 
       // Initialize Deal & Engine

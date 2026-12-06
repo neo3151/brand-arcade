@@ -255,8 +255,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const viewportW = UI.boardViewport.clientWidth - 32;
     const viewportH = UI.boardViewport.clientHeight - 32;
-    const stageW = UI.boardStage.offsetWidth || 800;
-    const stageH = UI.boardStage.offsetHeight || 600;
+    const stageW = Math.max(UI.boardStage.scrollWidth, UI.boardStage.offsetWidth) || 800;
+    const stageH = Math.max(UI.boardStage.scrollHeight, UI.boardStage.offsetHeight) || 600;
 
     const scaleW = viewportW / stageW;
     const scaleH = viewportH / stageH;

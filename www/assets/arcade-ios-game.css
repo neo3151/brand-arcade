@@ -4,16 +4,16 @@
 html[data-arcade-game] {
   color-scheme: dark;
   --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
-  --ios-bg: #000;
-  --ios-bg-1: #1c1c1e;
-  --ios-bg-2: #2c2c2e;
-  --ios-bg-3: #3a3a3c;
-  --ios-fill: rgba(118, 118, 128, 0.24);
-  --ios-label: #fff;
-  --ios-label-2: rgba(235, 235, 245, 0.6);
-  --ios-label-3: rgba(235, 235, 245, 0.3);
-  --ios-separator: rgba(84, 84, 88, 0.6);
-  --ios-tint: #0a84ff;
+  --ios-bg: #0b0a08;
+  --ios-bg-1: #171511;
+  --ios-bg-2: #24211b;
+  --ios-bg-3: #342f25;
+  --ios-fill: rgba(213, 185, 131, 0.11);
+  --ios-label: #f5efe4;
+  --ios-label-2: rgba(238, 229, 211, 0.66);
+  --ios-label-3: rgba(238, 229, 211, 0.38);
+  --ios-separator: rgba(213, 185, 131, 0.2);
+  --ios-tint: #c7a76a;
   --font-main: var(--ios-font); --font-title: var(--ios-font); --font-serif: var(--ios-font);
   --font-sans: var(--ios-font); --font-display: var(--ios-font); --font-ui: var(--ios-font);
   --font-typewriter: var(--ios-font); --font-stamp: var(--ios-font); --font-family: var(--ios-font);
@@ -53,7 +53,7 @@ html[data-arcade-game] .paid-shop-link { color: var(--ios-tint) !important; }
 /* Per-game palettes: neutral iOS surfaces, one system accent each. Board,
    card and tile art keep their own tokens. */
 html[data-arcade-game="blockblast"] {
-  --ios-tint: #ff9f0a;
+  --ios-tint: #d4aa61;
   --timber-deep: #000; --timber-bg: #000; --timber-surface: #1c1c1e; --timber-surface-light: #2c2c2e;
   --timber-border: var(--ios-separator); --amber-gold: #ff9f0a; --amber-light: #ffd60a; --amber-glow: transparent;
   --forest-green: #30d158; --forest-glow: transparent; --panel-bg: #1c1c1e;
@@ -61,19 +61,19 @@ html[data-arcade-game="blockblast"] {
   --text-main: #fff; --text-muted: var(--ios-label-2); --text-dim: var(--ios-label-3); --silver-border: var(--ios-separator);
 }
 html[data-arcade-game="solitaire"] {
-  --ios-tint: #30d158;
+  --ios-tint: #76ad89;
   --midnight-900: #000; --midnight-800: #1c1c1e; --midnight-700: #2c2c2e;
   --gold-300: #ffd60a; --gold-400: #ffd60a; --gold-500: #ffcc00; --gold-600: #ff9f0a; --gold-700: #c27c00;
   --shadow-gold: none; --font-serif: var(--ios-font);
 }
 html[data-arcade-game="nonogram"] {
-  --ios-tint: #64d2ff;
+  --ios-tint: #81bdc7;
   --slate-950: #000; --slate-900: #000; --slate-850: #1c1c1e; --slate-800: #1c1c1e; --slate-700: #2c2c2e; --slate-600: #3a3a3c;
   --slate-400: rgba(235, 235, 245, 0.6); --slate-300: rgba(235, 235, 245, 0.8);
   --jade-glow: transparent; --gold-glow: transparent;
 }
 html[data-arcade-game="minesweeper"] {
-  --ios-tint: #ff453a;
+  --ios-tint: #c97869;
   --bg-primary: #000; --bg-surface: #1c1c1e; --bg-panel: #1c1c1e; --bg-panel-light: #2c2c2e; --bg-metal: #2c2c2e;
   --color-hazard-yellow: #ff9f0a; --color-blood: #ff453a; --color-blood-glow: #ff453a;
   --color-text-main: #fff; --color-text-muted: var(--ios-label-2); --color-text-dark: var(--ios-label-3);
@@ -81,7 +81,7 @@ html[data-arcade-game="minesweeper"] {
   --shadow-steel: none; --shadow-glow-red: none; --shadow-glow-cyan: none;
 }
 html[data-arcade-game="mahjong"] {
-  --ios-tint: #30d158;
+  --ios-tint: #80b394;
   --bg-sanctuary: #000; --bg-surface: #1c1c1e; --bg-panel: #1c1c1e; --bg-card: #2c2c2e;
   --border-gold: #3a3a3c; --border-jade: #2c2c2e; --border-highlight: rgba(255, 214, 10, 0.4);
   --color-gold-leaf: #ffd60a; --color-gold-bright: #ff9f0a;
@@ -89,20 +89,20 @@ html[data-arcade-game="mahjong"] {
   --shadow-modal: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 html[data-arcade-game="codebreaker"] {
-  --ios-tint: #bf5af2;
+  --ios-tint: #a893bd;
   --bg-primary: #000; --bg-surface: #1c1c1e; --bg-panel: #1c1c1e; --bg-panel-light: #2c2c2e;
   --color-classified-red: #ff453a; --color-amber-crt: #bf5af2; --color-amber-glow: #da8fff; --color-green-crt: #30d158;
   --color-text-main: #fff; --color-text-muted: var(--ios-label-2); --color-text-dark: var(--ios-label-3);
   --border-steel: #3a3a3c; --border-steel-dark: #000; --shadow-bunker: none; --shadow-glow-amber: none;
 }
-html[data-arcade-game="wordsearch"] { --ios-tint: #0a84ff; color-scheme: light dark; }
+html[data-arcade-game="wordsearch"] { --ios-tint: #8bb8d4; color-scheme: light dark; }
 html[data-arcade-game="spidersolitaire"] {
-  --ios-tint: #bf5af2;
+  --ios-tint: #a695bf;
   --bg-deep: #000; --bg-card-table: #000; --bg-surface: #1c1c1e; --bg-surface-hover: #2c2c2e; --bg-surface-elevated: #2c2c2e;
   --gold-candle: #bf5af2; --gold-glow: transparent; --silver-border: var(--ios-separator); --silver-border-strong: #48484a;
 }
 html[data-arcade-game="spades"] {
-  --ios-tint: #30d158;
+  --ios-tint: #84aa91;
   --bg-deep: #000; --royal-gold: #30d158; --royal-gold-light: #63e6be; --royal-gold-glow: transparent;
   --emerald-glow: transparent; --text-main: #fff; --text-muted: var(--ios-label-2); --silver-border: var(--ios-separator);
 }
@@ -164,17 +164,496 @@ html[data-arcade-page="index"]:not([data-arcade-game="wordsearch"]) :is(.btn--se
 }
 html[data-arcade-page="index"] .menu-footer, html[data-arcade-page="index"] .sanctuary-footer { display: none !important; }
 
-/* Game HUDs: wrap instead of clipping at iPhone width. */
-html[data-arcade-page="game"] :is(.hud-bar, .vault-header, .game-header) {
+/* Game headers: quiet, readable system surfaces instead of game-specific chrome. */
+html[data-arcade-page="game"] :is(.hud-bar, .game-header, .game-top-bar) {
   flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
   row-gap: 6px !important;
-  background: #000 !important;
+  column-gap: 10px !important;
+  padding: max(10px, env(safe-area-inset-top, 0px)) 14px 10px !important;
+  background: var(--ios-bg) !important;
   border: 0 !important;
+  border-bottom: 1px solid var(--ios-separator) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--ios-label) !important;
+}
+html[data-arcade-page="game"] :is(.hud-bar, .game-header, .game-top-bar) * {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+html[data-arcade-page="game"] .hud-title {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: var(--ios-label) !important;
+}
+html[data-arcade-page="game"] :is(.hud-sub, .hud-subtitle, .score-label, .level-diff-tag, .mode-tag) {
+  color: var(--ios-label-2) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+html[data-arcade-page="game"] :is(.hud-bar, .game-header, .game-top-bar) :is(.hud-group, .game-header__left, .game-header__center, .game-header__right, .hud-actions) {
+  min-width: 0;
+  gap: 8px !important;
+}
+html[data-arcade-page="game"] :is(.hud-bar, .game-header, .game-top-bar) :is(.btn, .hud-icon-btn, #btn-mute, #btn-sound, #btn-restart, #table-theme-btn, #diff-badge-btn, #view-last-trick-btn) {
+  min-height: 40px;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--ios-fill) !important;
+  box-shadow: none !important;
+  color: var(--ios-label) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+html[data-arcade-page="game"] :is(.hud-bar, .game-header, .game-top-bar) :is(.deaddrop-badge, .emporium-badge, .store-link-btn) {
+  min-height: 40px;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--ios-fill) !important;
+  box-shadow: none !important;
+  color: var(--ios-label) !important;
+  text-decoration: none !important;
+}
+html[data-arcade-page="game"] :is(.hud-bar, .game-header, .game-top-bar) :is(a[href="index.html"], #back-btn, #btn-back-base, #btn-back-sanctuary) {
+  min-height: 40px;
+  padding-inline: 4px !important;
+  background: transparent !important;
+  color: var(--ios-tint) !important;
+}
+html[data-arcade-page="game"] :is(.hud-title, .score-val, .team-pts, .hud-item__val, .level-badge, #timer, #timer-val, #game-timer-val, #hud-timer, #timer-display) {
+  color: var(--ios-label) !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+html[data-arcade-page="game"] :is(.hud-counter, .hud-center-pill, .score-box, .team-score-badge, .level-badge) {
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--ios-bg-1) !important;
+  box-shadow: none !important;
+  color: var(--ios-label) !important;
+}
+html[data-arcade-page="game"] :is(.led-display, .hud-counter-val, .team-pts, .score-val) {
+  color: var(--ios-label) !important;
+  text-shadow: none !important;
+}
+html[data-arcade-game="minesweeper"][data-arcade-page="game"] .led-display {
+  min-width: 56px;
+  padding: 6px 8px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--ios-bg-1) !important;
+  box-shadow: none !important;
+  font-family: var(--ios-font) !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+}
+html[data-arcade-game="minesweeper"][data-arcade-page="game"] .face-btn {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--ios-bg-2) !important;
   box-shadow: none !important;
 }
-html[data-arcade-page="game"] :is(.hud-title) { font-size: 17px !important; font-weight: 600 !important; color: var(--ios-label) !important; text-transform: none !important; letter-spacing: 0 !important; }
-html[data-arcade-page="game"] :is(.hud-sub, .hud-subtitle) { color: var(--ios-label-2) !important; text-transform: none !important; letter-spacing: 0 !important; }
-html[data-arcade-page="game"] :is(.equipment-bar, .action-bar, .tray-bar) { flex-wrap: wrap !important; justify-content: center !important; row-gap: 6px !important; }
+html[data-arcade-game="codebreaker"][data-arcade-page="game"] #timer-display {
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--ios-bg-1) !important;
+  font-family: var(--ios-font) !important;
+  font-size: 16px !important;
+}
+html[data-arcade-page="game"] :is(.equipment-bar, .action-bar, .tray-bar) {
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  row-gap: 6px !important;
+}
+html[data-arcade-page="game"] :is(.action-bar, .tray-bar, .powerups-bar, .game-bottom-panel, .game-toolbar, .game-controls) :is(button, a) {
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+html[data-arcade-game="codebreaker"][data-arcade-page="game"] .vault-header {
+  background: var(--ios-bg-1) !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+html[data-arcade-game="codebreaker"][data-arcade-page="game"] .vault-label {
+  color: var(--ios-label-2) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* Keep the layout picker readable on narrow phones and make its cards feel native. */
+html[data-arcade-game="mahjong"][data-arcade-page="index"] .layout-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+html[data-arcade-game="mahjong"][data-arcade-page="index"] .layout-card {
+  min-width: 0;
+  padding: 16px !important;
+  gap: 12px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--ios-bg-1) !important;
+  box-shadow: none !important;
+}
+html[data-arcade-game="mahjong"][data-arcade-page="index"] .layout-card__header {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+html[data-arcade-game="mahjong"][data-arcade-page="index"] .layout-card__title {
+  color: var(--ios-label) !important;
+  font-size: 20px !important;
+  line-height: 1.2 !important;
+  overflow-wrap: anywhere;
+}
+html[data-arcade-game="mahjong"][data-arcade-page="index"] .layout-card__specs {
+  color: var(--ios-label-2) !important;
+}
+html[data-arcade-game="mahjong"][data-arcade-page="index"] :is(.layout-card__record, .layout-card__specs .spec-val) {
+  color: var(--ios-label-2) !important;
+}
+html[data-arcade-game="mahjong"][data-arcade-page="index"] .active-sanctuary-banner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+}
+html[data-arcade-game="mahjong"][data-arcade-page="index"] .active-sanctuary-banner > * {
+  min-width: 0;
+}
+html[data-arcade-game="mahjong"][data-arcade-page="index"] #btn-rules {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
 
 /* Mahjong lays tiles out at 48x64 in JS and scales the stage to fit. */
 html[data-arcade-game="mahjong"] { --tile-w: 48px !important; --tile-h: 64px !important; }
+
+/* A consistent interaction layer makes the game chrome easier to use on touch. */
+html[data-arcade-game] :is(button, a, input, select):focus-visible {
+  outline: 3px solid var(--ios-tint) !important;
+  outline-offset: 2px !important;
+}
+html[data-arcade-page="game"] {
+  min-height: 100%;
+  overscroll-behavior-y: none;
+}
+html[data-arcade-page="game"] :is(.equipment-bar, .action-bar, .tray-bar, .powerups-bar, .game-bottom-panel, .game-toolbar) {
+  gap: 8px !important;
+  padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+}
+html[data-arcade-page="game"] :is(.equipment-bar, .action-bar, .tray-bar, .powerups-bar, .game-bottom-panel, .game-toolbar) :is(button, a) {
+  min-height: 42px;
+  touch-action: manipulation;
+  transition: background-color 160ms ease, border-color 160ms ease, opacity 160ms ease, transform 160ms ease;
+}
+html[data-arcade-page="game"] :is(.equipment-bar, .action-bar, .tray-bar, .powerups-bar, .game-bottom-panel, .game-toolbar) :is(button, a):active:not(:disabled) {
+  transform: scale(0.97);
+}
+html[data-arcade-page="game"] :is(.equipment-bar, .action-bar, .tray-bar, .powerups-bar, .game-bottom-panel, .game-toolbar) :is(button, a):disabled {
+  cursor: not-allowed;
+}
+
+html[data-arcade-game="codebreaker"][data-arcade-page="game"] .equipment-bar {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+html[data-arcade-game="codebreaker"][data-arcade-page="game"] .equip-btn {
+  width: 100%;
+  justify-content: center;
+  padding-inline: 8px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-arcade-page="game"] :is(.equipment-bar, .action-bar, .tray-bar, .powerups-bar, .game-bottom-panel, .game-toolbar) :is(button, a) {
+    transition: none;
+  }
+}
+
+/* Obsidian, soft brass and editorial type give the shared chrome a quieter,
+   more considered finish while leaving the game boards and pieces intact. */
+html[data-arcade-game] body {
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(193, 157, 91, 0.13), transparent 48%),
+    linear-gradient(180deg, #11100d 0%, #090807 72%) !important;
+}
+html[data-arcade-game] :is(.hud-title, .menu-title, .hero-title, .menu-brand__title, .layout-card__title, .dossier-title) {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif !important;
+  letter-spacing: -0.025em !important;
+  font-weight: 600 !important;
+}
+html[data-arcade-page="game"] :is(.hud-bar, .game-header, .game-top-bar) {
+  background: rgba(19, 17, 13, 0.96) !important;
+  border-bottom-color: rgba(213, 185, 131, 0.2) !important;
+}
+html[data-arcade-page="index"]:not([data-arcade-game="wordsearch"]) :is(.menu-card, .mission-card, .layout-card, .clearance-card, .mode-card, .diff-card, .best-score-card, .stats-strip, .stats-summary, .stats-ribbon, .records-ribbon, .sanctuary-hero, .dossier-hero, .briefing-banner, .wiretap-banner, .active-sanctuary-banner, #continue-banner, .menu-header, .target-section, .difficulty-section, .felt-section, .intel-strip) {
+  background: linear-gradient(145deg, rgba(35, 31, 24, 0.98), rgba(20, 18, 14, 0.98)) !important;
+  border: 1px solid rgba(213, 185, 131, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.045), 0 14px 34px rgba(0, 0, 0, 0.24) !important;
+}
+html[data-arcade-page="index"]:not([data-arcade-game="wordsearch"]) :is(.btn--primary, .btn--gold, .start-btn, .btn-play-new, .menu-btn-primary, .btn-continue) {
+  background: linear-gradient(180deg, #e0c98f, #bd9854) !important;
+  color: #21190c !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 5px 14px rgba(147, 110, 43, 0.18) !important;
+}
+html[data-arcade-page="index"]:not([data-arcade-game="wordsearch"]) :is(.btn--secondary, .btn--outline, .btn--crimson, .aux-btn, .store-link-btn, .mode-btn, .target-pill, .diff-pill, .felt-pill) {
+  border: 1px solid rgba(213, 185, 131, 0.17) !important;
+  background: linear-gradient(180deg, rgba(213, 185, 131, 0.09), rgba(213, 185, 131, 0.035)) !important;
+}
+html[data-arcade-page="game"] :is(.action-bar, .tray-bar, .powerups-bar, .game-bottom-panel, .game-toolbar) :is(button, a) {
+  border: 1px solid rgba(213, 185, 131, 0.18) !important;
+  background: linear-gradient(180deg, rgba(213, 185, 131, 0.1), rgba(213, 185, 131, 0.045)) !important;
+}
+html[data-arcade-page="game"] :is(.hud-bar, .game-header, .game-top-bar) {
+  background: linear-gradient(145deg, rgba(31, 27, 20, 0.98), rgba(16, 15, 12, 0.98)) !important;
+  border-bottom-color: rgba(213, 185, 131, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.045), 0 8px 20px rgba(0, 0, 0, 0.22) !important;
+}
+html[data-arcade-page="game"] :is(.board-frame, .board-viewport, .board-wrap, .board-stage, .tableau-viewport, .tableau-container, .board-wrapper, .game-table, .game-board, .board-rows, .vault-header) {
+  border-color: rgba(213, 185, 131, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.045), 0 12px 24px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Curious Solitaire gets a tailored felt table and a fine card-back pattern. */
+html[data-arcade-game="solitaire"][data-arcade-page="game"] .game-header {
+  background: linear-gradient(145deg, #201c14, #12100c) !important;
+  border: 1px solid rgba(213, 185, 131, 0.27) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.055), 0 8px 20px rgba(0, 0, 0, 0.28) !important;
+}
+html[data-arcade-game="solitaire"][data-arcade-page="game"] .solitaire-board {
+  background:
+    radial-gradient(ellipse at 50% 5%, rgba(142, 170, 120, 0.16), transparent 56%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 7px),
+    linear-gradient(150deg, #123326, #0a2119 72%) !important;
+  border: 1px solid rgba(213, 185, 131, 0.24) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.08), inset 0 0 0 3px rgba(0, 0, 0, 0.17), 0 14px 28px rgba(0, 0, 0, 0.24) !important;
+}
+html[data-arcade-game="solitaire"][data-arcade-page="game"] .pile-slot {
+  border-color: rgba(213, 185, 131, 0.34) !important;
+  background: rgba(7, 26, 19, 0.34) !important;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+}
+html[data-arcade-game="solitaire"][data-arcade-page="game"] .pile-slot--stock {
+  background: linear-gradient(145deg, rgba(37, 83, 62, 0.88), rgba(13, 46, 33, 0.9)) !important;
+  border-color: rgba(213, 185, 131, 0.58) !important;
+}
+html[data-arcade-game="solitaire"][data-arcade-page="game"] .card {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.38), 0 8px 14px rgba(0, 0, 0, 0.2) !important;
+}
+html[data-arcade-game="solitaire"][data-arcade-page="game"] .card__back {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 248, 224, 0.035) 0 1px, transparent 1px 8px),
+    radial-gradient(circle at 50% 42%, rgba(213, 185, 131, 0.16), transparent 62%),
+    linear-gradient(140deg, #1c4332, #0a2118) !important;
+  border: 1px solid rgba(213, 185, 131, 0.72) !important;
+  box-shadow: inset 0 0 0 3px rgba(213, 185, 131, 0.12), inset 0 0 0 4px rgba(6, 17, 12, 0.7) !important;
+}
+html[data-arcade-game="solitaire"][data-arcade-page="game"] .btn-auto-complete {
+  background: linear-gradient(180deg, #e0c98f, #bd9854) !important;
+  border: 1px solid rgba(255, 248, 224, 0.52) !important;
+  color: #21190c !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 5px 14px rgba(0, 0, 0, 0.22) !important;
+}
+html[data-arcade-game="sudoku"][data-arcade-page="game"] .game-header {
+  display: grid !important;
+  grid-template-columns: max-content minmax(70px, 1fr) max-content;
+  column-gap: 8px !important;
+  padding-inline: 10px !important;
+}
+html[data-arcade-game="sudoku"][data-arcade-page="game"] :is(.game-header__left, .game-header__right) {
+  min-width: 0;
+  gap: 4px !important;
+}
+html[data-arcade-game="sudoku"][data-arcade-page="game"] .game-header__center {
+  min-width: 70px;
+  text-align: center;
+}
+html[data-arcade-game="sudoku"][data-arcade-page="game"] #mistakes-display {
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+.arcade-help-trigger {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: 0.45rem;
+  border: 1px solid rgba(213, 185, 131, 0.46);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #292319, #17140f);
+  color: #ead7a5;
+  font: 700 0.95rem/1 var(--ios-font);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.08), 0 3px 10px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.arcade-help-trigger:focus-visible,
+.arcade-help-close:focus-visible,
+.arcade-help-copy:focus-visible {
+  outline: 2px solid #f1d89e;
+  outline-offset: 3px;
+}
+.arcade-help-overlay {
+  position: fixed;
+  z-index: 10020;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem 0.75rem max(1rem, env(safe-area-inset-bottom, 0px));
+  background: rgba(4, 5, 5, 0.76);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.arcade-help-overlay[hidden] { display: none; }
+.arcade-help-panel {
+  width: min(100%, 520px);
+  max-height: min(84vh, 760px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem;
+  border: 1px solid rgba(213, 185, 131, 0.48);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(213, 185, 131, 0.1), transparent 46%),
+    linear-gradient(155deg, #201d17, #100f0c 68%);
+  color: #f4efe3;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.09), 0 24px 70px rgba(0, 0, 0, 0.58);
+  animation: arcade-help-rise 180ms ease-out both;
+}
+.arcade-help-panel :is(h2, h3, p, li, strong) { color: inherit; }
+.arcade-help-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.arcade-help-kicker {
+  margin: 0 0 0.25rem;
+  color: #c9ad70 !important;
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+.arcade-help-heading h2 {
+  margin: 0;
+  color: #f0dfb8 !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+.arcade-help-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(213, 185, 131, 0.25);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.045);
+  color: #f3ead5;
+  font-size: 1.45rem;
+  cursor: pointer;
+}
+.arcade-help-goal {
+  margin: 1rem 0;
+  color: #e5d8bd !important;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.arcade-help-panel h3 {
+  margin: 1.1rem 0 0.45rem;
+  color: #d4bd86 !important;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.arcade-help-panel ul {
+  display: grid;
+  gap: 0.48rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+.arcade-help-panel li {
+  padding-inline-start: 0.15rem;
+  color: #d4d0c6 !important;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.arcade-help-panel li::marker { color: #c9ad70; }
+.arcade-help-tip {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.85rem;
+  border-inline-start: 2px solid #c9ad70;
+  border-radius: 0 10px 10px 0;
+  background: rgba(213, 185, 131, 0.07);
+  color: #ddd3bf !important;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.arcade-help-tip strong { color: #e8d3a0 !important; }
+.arcade-help-feedback {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.55rem 0.8rem;
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(213, 185, 131, 0.16);
+}
+.arcade-help-feedback p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #a9a295 !important;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.arcade-help-copy {
+  min-height: 40px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(213, 185, 131, 0.35);
+  border-radius: 11px;
+  background: rgba(213, 185, 131, 0.09);
+  color: #e8d7ad;
+  font: 650 0.78rem/1.2 var(--ios-font);
+  cursor: pointer;
+}
+.arcade-help-copy-status {
+  color: #b8c7ad;
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+.arcade-help-manual-note {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 64px;
+  padding: 0.6rem;
+  border: 1px solid rgba(213, 185, 131, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  color: #e7decd;
+  font: 0.75rem/1.4 var(--ios-font);
+  resize: vertical;
+}
+.arcade-help-manual-note[hidden] { display: none; }
+body.arcade-help-open { overflow: hidden; }
+@keyframes arcade-help-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-help-panel { animation: none; }
+}
+@media (min-width: 600px) {
+  .arcade-help-overlay { align-items: center; }
+}

@@ -194,6 +194,10 @@
     return !!(window.ArcadeStore && typeof window.ArcadeStore.owns === 'function');
   }
 
+  function isNativeFreeMode() {
+    return !!(window.ArcadeStore && typeof window.ArcadeStore.isNativeFreeMode === 'function' && window.ArcadeStore.isNativeFreeMode());
+  }
+
   const VALID_GAMES = [
     'blockblast', 'solitaire', 'sudoku', 'nonogram', 'minesweeper',
     'mahjong', 'codebreaker', 'wordsearch', 'spidersolitaire', 'spades'
@@ -1117,6 +1121,8 @@
       if (document.body && document.body.classList && document.body.classList.contains('ios')) return this.renderIosModalContent(modal);
       this._rendering = true;
 
+      const nativeFree = isNativeFreeMode();
+      const visibleThemes = nativeFree ? THEMES.filter(t => !t.entitlement) : THEMES;
       const levelInfo = this.getPlayerLevel();
       const unlockedCount = this.getUnlockedCount();
       const progressPercent = Math.round((unlockedCount / ACHIEVEMENTS.length) * 100);
@@ -1225,12 +1231,12 @@
               <span>CRT PHOSPHOR THEMES:</span>
             </div>
             <p style="font-size: 0.75rem; color: #94a3b8; margin: 0 0 10px 0;">
-              Four phosphors are free. Vectrex Vector, Commodore 64, and Tron Grid are optional one-time cabinet extras. XP and trophies are never for sale.
+              ${nativeFree ? 'Choose your cabinet CRT phosphor palette.' : 'Four phosphors are free. Vectrex Vector, Commodore 64, and Tron Grid are optional one-time cabinet extras. XP and trophies are never for sale.'}
             </p>
             ${this._previewId ? `<p style="font-size: 0.75rem; color: var(--neon-cyan); margin: 0 0 10px 0;">Previewing ${escapeHtml((THEMES.find(t => t.id === this._previewId) || {}).name || '')}. Close the passport to return to the equipped phosphor.</p>` : ''}
 
             <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px;">
-              ${THEMES.map(t => this.renderThemeCard(t)).join('')}
+              ${visibleThemes.map(t => this.renderThemeCard(t)).join('')}
             </div>
           </div>
 
@@ -1243,7 +1249,7 @@
               <span>🔄</span> RESET (0/8)
             </button>
           </div>
-          <p style="font-size: 0.75rem; color: #94a3b8; margin: 0;">Purchases and restore live on the <a href="shop.html">Arcade Shop</a>. This passport does not sell anything.</p>
+          ${nativeFree ? '' : '<p style="font-size: 0.75rem; color: #94a3b8; margin: 0;">Purchases and restore live on the <a href="shop.html">Arcade Shop</a>. This passport does not sell anything.</p>'}
         </div>
       `;
 
@@ -1300,10 +1306,11 @@
       const xp = this.state.xp || 0;
       const tasks = this.getDailyCabinetTasks();
       const tasksDone = tasks.filter(t => t.completed).length;
+      const nativeFree = isNativeFreeMode();
       const store = hasArcadeStore() ? window.ArcadeStore : null;
       const patron = ((store && store.CATALOG) || []).find(item => item.kind === 'patron') || { entitlementId: 'arcade_patron' };
-      const isPatron = !!(store && store.owns(patron.entitlementId));
-      const tier = store && typeof store.supporterTier === 'function' ? store.supporterTier() : null;
+      const isPatron = !nativeFree && !!(store && store.owns(patron.entitlementId));
+      const tier = !nativeFree && store && typeof store.supporterTier === 'function' ? store.supporterTier() : null;
       const row = (icon, title, sub, detail, dim) => `
         <li><div class="ios-row" style="--sep-inset:60px;cursor:default;${dim ? 'opacity:0.55;' : ''}">
           <span class="ios-app-icon small" style="--icon-a:${dim ? '#c7c7cc' : '#ffd60a'};--icon-b:${dim ? '#8e8e93' : '#ff9f0a'}" aria-hidden="true">${icon}</span>
@@ -1382,6 +1389,7 @@
     }
 
     renderSupporterStamp() {
+      if (isNativeFreeMode()) return '';
       const store = hasArcadeStore() ? window.ArcadeStore : null;
       const tier = store && typeof store.supporterTier === 'function' ? store.supporterTier() : null;
       if (!tier) {
@@ -1404,6 +1412,7 @@
     }
 
     renderPatronRow() {
+      if (isNativeFreeMode()) return '';
       const catalog = (hasArcadeStore() && window.ArcadeStore.CATALOG) || [];
       const patron = catalog.find(item => item.kind === 'patron') || {
         productId: 'com.gamingempire.benchmarkarcade.arcade.patron',
@@ -1660,7 +1669,7 @@
           '</div>';
       }
 
-      if (isPreviewSkin && previewSkinId) {
+      if (!isNativeFreeMode() && isPreviewSkin && previewSkinId) {
         const skinLabel = (skinObj && skinObj.name) ? skinObj.name : previewSkinId;
         inner += '<div data-preview-upsell="' + escapeHtml(previewSkinId) + '" style="padding:8px 10px;margin-bottom:8px;border-radius:8px;background:rgba(230,179,37,0.14);border:1px solid rgba(230,179,37,0.4);display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
           '<span>Liked the <strong>' + escapeHtml(skinLabel) + '</strong> look? Unlock it permanently in the Arcade Shop.</span>' +

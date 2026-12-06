@@ -83,6 +83,7 @@ body { font-family: var(--font-family); color: var(--color-text); -webkit-tap-hi
 .cell--highlight { background: var(--cell-peer) !important; }
 .cell--filled .cell__number { color: var(--color-primary) !important; }
 .cell--given .cell__number, .cell--given.cell--filled .cell__number { color: var(--color-text); }
+.cell--error .cell__number { color: var(--color-error) !important; }
 .board-wrap { padding: 12px 12px 8px !important; }
 
 .game-controls { gap: 0 !important; justify-content: space-around !important; padding: 8px 12px !important; }

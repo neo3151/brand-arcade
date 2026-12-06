@@ -40,10 +40,12 @@ enum ArcadeIslandRouter {
 
     static func flush() {
         guard let url = pending, let path = destination(for: url) else { return }
-        guard let webView = bridgeController()?.bridge?.webView else {
-            attempts += 1
-            if attempts < 15 {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { flush() }
+        guard let webView = bridgeController()?.bridge?.webView,
+              !webView.isLoading,
+              webView.url?.host == "localhost" else {
+            if attempts < 35 {
+                attempts += 1
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { flush() }
             }
             return
         }

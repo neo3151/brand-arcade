@@ -20,3 +20,6 @@ node_modules/
 
 # Logs
 *.log
+
+# App Store marketing exports
+appstore_screenshots/
