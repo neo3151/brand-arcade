@@ -29,7 +29,7 @@ function copyRecursive(src, dest) {
 }
 
 // 1. Copy Core Hub Web Assets
-const coreFiles = ['index.html', 'shop.html', 'manifest.json', 'sw.js'];
+const coreFiles = ['index.html', 'shop.html', 'privacy.html', 'support.html', 'manifest.json', 'sw.js'];
 coreFiles.forEach(file => {
   const s = path.join(rootDir, file);
   const d = path.join(destDir, file);

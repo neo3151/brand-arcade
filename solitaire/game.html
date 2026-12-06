@@ -9,14 +9,19 @@
   if (parts.length < 1) return;
   var inWww = location.pathname.includes('/www/');
   var prefix = inWww ? '../../' : '../';
+  var de = document.documentElement;
+  de.setAttribute('data-arcade-game', parts[parts.length - 1] === 'www' ? parts[parts.length - 2] : parts[parts.length - 1]);
+  de.setAttribute('data-arcade-page', (location.pathname.match(/([a-z]+)\.html$/i) || [0, 'index'])[1]);
   document.write(
     '<link rel="stylesheet" href="' + prefix + 'assets/arcade-cosmetics.css">' +
+    '<link rel="stylesheet" href="' + prefix + 'assets/arcade-ios-game.css">' +
     '<script src="' + prefix + 'assets/arcade-store-config.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-store.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-store-boot.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-cosmetics.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-island.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-island-hooks.js"><\/script>' +
+    '<script src="' + prefix + 'assets/arcade-how-to-play.js"><\/script>' +
     '<link rel="stylesheet" href="' + prefix + 'assets/arcade-content.css">' +
     '<script src="' + prefix + 'assets/arcade-content.js"><\/script>'
   );

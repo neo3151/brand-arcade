@@ -14,6 +14,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         WKWebsiteDataStore.default().removeData(ofTypes: cacheTypes, modifiedSince: .distantPast) {}
         ArcadeIslandInbox.onPending = { ArcadeIslandRouter.flushIntent() }
         ArcadeIslandInbox.start()
+        #if targetEnvironment(simulator)
+        if let game = ProcessInfo.processInfo.environment["ARCADE_SCREENSHOT_GAME"],
+           !game.isEmpty,
+           let url = URL(string: "benchmarkarcade://play/\(game)") {
+            ArcadeIslandRouter.handle(url)
+        }
+        #endif
         return true
     }
 

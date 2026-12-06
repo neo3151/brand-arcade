@@ -9,8 +9,12 @@
   if (parts.length < 1) return;
   var inWww = location.pathname.includes('/www/');
   var prefix = inWww ? '../../' : '../';
+  var de = document.documentElement;
+  de.setAttribute('data-arcade-game', parts[parts.length - 1] === 'www' ? parts[parts.length - 2] : parts[parts.length - 1]);
+  de.setAttribute('data-arcade-page', (location.pathname.match(/([a-z]+)\.html$/i) || [0, 'index'])[1]);
   document.write(
     '<link rel="stylesheet" href="' + prefix + 'assets/arcade-cosmetics.css">' +
+    '<link rel="stylesheet" href="' + prefix + 'assets/arcade-ios-game.css">' +
     '<script src="' + prefix + 'assets/arcade-store-config.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-store.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-store-boot.js"><\/script>' +
@@ -60,15 +64,15 @@
       <div class="menu-brand">
         <span class="menu-brand__icon">📻</span>
         <div>
-          <h1 class="menu-brand__title">BLACK VAULT</h1>
-          <div class="menu-brand__sub">COLD WAR CIPHER BUREAU // EST. 1974</div>
+          <h1 class="menu-brand__title">Black Vault</h1>
+          <div class="menu-brand__sub">Code-breaking logic</div>
         </div>
       </div>
 
       <div style="display: flex; align-items: center; gap: var(--space-3);">
         <button id="btn-menu-mute" class="btn btn--secondary" style="padding: 0.35rem 0.6rem; font-size: 1.1rem;" title="Toggle Audio">🔊</button>
         <a href="store.html" class="deaddrop-badge" id="armory-link" title="Daily Supply">
-          <span>📦 SUPPLY</span>
+          <span>Supply</span>
           <span id="menu-supply-total" style="color: #fff; background: #b45309; padding: 0.1rem 0.4rem; border-radius: 2px; font-size: 0.75rem;">0</span>
         </a>
       </div>
@@ -76,16 +80,8 @@
 
     <!-- Classified Dossier Hero -->
     <section class="dossier-hero">
-      <div class="dossier-header-strip">
-        <div class="dossier-stamp">TOP SECRET // LEVEL 4</div>
-        <div class="dossier-ref">REF: BV-882-K // ARCHIVE BERLIN</div>
-      </div>
-      <h2 class="dossier-title">CRYPTOGRAPHIC TELEPRINTER</h2>
-      <p class="dossier-desc">
-        A high-frequency shortwave transmission has been intercepted from an underground bunker. 
-        Analyze telemetry clues, isolate frequency harmonics, and crack the classified pin sequence before 
-        your wiretap is detected and the station goes silent.
-      </p>
+      <h2 class="dossier-title">Crack the code</h2>
+      <p class="dossier-desc">Guess the hidden color sequence. Each guess shows how many colors are right and how many are in the right place.</p>
     </section>
 
     <!-- In-Progress Wiretap Banner (Hidden by default) -->

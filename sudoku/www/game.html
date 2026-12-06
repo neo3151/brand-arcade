@@ -9,14 +9,19 @@
   if (parts.length < 1) return;
   var inWww = location.pathname.includes('/www/');
   var prefix = inWww ? '../../' : '../';
+  var de = document.documentElement;
+  de.setAttribute('data-arcade-game', parts[parts.length - 1] === 'www' ? parts[parts.length - 2] : parts[parts.length - 1]);
+  de.setAttribute('data-arcade-page', (location.pathname.match(/([a-z]+)\.html$/i) || [0, 'index'])[1]);
   document.write(
     '<link rel="stylesheet" href="' + prefix + 'assets/arcade-cosmetics.css">' +
+    '<link rel="stylesheet" href="' + prefix + 'assets/arcade-ios-game.css">' +
     '<script src="' + prefix + 'assets/arcade-store-config.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-store.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-store-boot.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-cosmetics.js"><\/script>' +
     '<script src="' + prefix + 'assets/arcade-island.js"><\/script>' +
-    '<script src="' + prefix + 'assets/arcade-island-hooks.js"><\/script>'
+    '<script src="' + prefix + 'assets/arcade-island-hooks.js"><\/script>' +
+    '<script src="' + prefix + 'assets/arcade-how-to-play.js"><\/script>'
   );
 })();
 </script>
@@ -27,6 +32,7 @@
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/game.css" />
   <link rel="stylesheet" href="css/mobile-simulator.css" />
+  <link rel="stylesheet" href="css/ios.css" />
 </head>
 <body class="game-page">
   <!-- Desktop Simulator Controls -->
@@ -58,7 +64,7 @@
        ====================================================== -->
   <header class="game-header">
     <div class="game-header__left">
-      <button class="btn" id="back-btn" aria-label="Back to main menu">← Menu</button>
+      <button class="btn" id="back-btn" aria-label="Back to main menu">‹ Menu</button>
     </div>
 
     <div class="game-header__center">
@@ -87,22 +93,22 @@
   <div class="game-controls" role="toolbar" aria-label="Game controls">
 
     <button class="ctrl-btn" id="undo-btn" aria-label="Undo last move" disabled>
-      <span class="ctrl-btn__icon" aria-hidden="true">↩</span>
+      <span class="ctrl-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span>
       <span class="btn-label">Undo</span>
     </button>
 
     <button class="ctrl-btn" id="erase-btn" aria-label="Erase selected cell">
-      <span class="ctrl-btn__icon" aria-hidden="true">⌫</span>
+      <span class="ctrl-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m16 9-5 6M11 9l5 6"/></svg></span>
       <span class="btn-label">Erase</span>
     </button>
 
     <button class="ctrl-btn" id="notes-btn" aria-label="Toggle notes mode" aria-pressed="false">
-      <span class="ctrl-btn__icon" aria-hidden="true">✏️</span>
+      <span class="ctrl-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4 11.5-11.5z"/></svg></span>
       <span class="btn-label">Notes</span>
     </button>
 
     <button class="ctrl-btn" id="hint-btn" aria-label="Get a hint">
-      <span class="ctrl-btn__icon" aria-hidden="true">💡</span>
+      <span class="ctrl-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>
       <span class="btn-label">Hint</span>
       <span class="hint-count" aria-label="hints remaining">0</span>
     </button>

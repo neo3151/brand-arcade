@@ -424,6 +424,10 @@
     if (!doc || typeof doc.getElementById !== 'function') return;
     const host = doc.getElementById('paid-cosmetic-shelf');
     if (!host) return;
+    if (root.ArcadeStore && typeof root.ArcadeStore.isNativeFreeMode === 'function' && root.ArcadeStore.isNativeFreeMode()) {
+      host.innerHTML = '';
+      return;
+    }
     const game = pageGame();
     if (!game) {
       host.innerHTML = '';
@@ -433,7 +437,7 @@
     const packs = packsFor(game);
     let html = '<section class="paid-shelf"><header class="paid-shelf__lead">' +
       '<h2>Cabinet skins</h2>' +
-      '<p>Optional looks beside the coin cosmetics. They do not change the rules. Buying stays on the Arcade Shop.</p>' +
+      '<p>Optional looks. They don\'t change the rules.</p>' +
       '</header>';
     solos.forEach(item => {
       const owned = ownsSkin(item);

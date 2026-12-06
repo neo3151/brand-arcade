@@ -1,9 +1,11 @@
 // sw.js — Offline Service Worker for Brand Games Arcade Hub
-const CACHE_NAME = 'brand-arcade-v3';
+const CACHE_NAME = 'brand-arcade-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
   './shop.html',
+  './privacy.html',
+  './support.html',
   './manifest.json',
   './assets/arcade-icon.svg',
   './assets/fair-play.js',

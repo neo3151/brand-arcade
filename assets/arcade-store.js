@@ -602,6 +602,13 @@
       return root.ARCADE_DEV_UNLOCK_ALL === true;
     }
 
+    function isNativeFreeMode() {
+      const native = resolveNative();
+      if (!native) return false;
+      if (devUnlockAll()) return false;
+      return !usableKey(native.apiKey);
+    }
+
     function catalogEntitlement(entitlementId) {
       for (let i = 0; i < CATALOG.length; i++) {
         if (CATALOG[i].entitlementId === entitlementId) return true;
@@ -717,6 +724,7 @@
       init: init,
       owns: owns,
       devUnlockAll: devUnlockAll,
+      isNativeFreeMode: isNativeFreeMode,
       purchase: purchase,
       restore: restore,
       getPrice: getPrice,

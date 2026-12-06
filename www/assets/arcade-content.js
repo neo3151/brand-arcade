@@ -324,8 +324,8 @@
       const pack = PACKS[key];
       if (pack.game === game) packs.push(pack);
     });
-    let html = '<div class="content-shelf"><div class="content-shelf__lead"><h2>Content packs</h2>' +
-      '<p>Optional extra puzzles. Everything already in the game stays free and unlocked. Packs do not add hints, scores, or easier rules. Buying stays on the Arcade Shop.</p></div>';
+    let html = '<div class="content-shelf"><div class="content-shelf__lead"><h2>More Puzzles</h2>' +
+      '<p>Optional packs of extra puzzles. Everything in the game stays free.</p></div>';
     packs.forEach(function (pack) { html += renderPack(pack); });
     if (PACKS.puzzler.games.indexOf(game) !== -1) html += renderPuzzler(game);
     html += '</div>';
@@ -351,6 +351,10 @@
 
   function mount(node) {
     if (!node) return;
+    if (root.ArcadeStore && typeof root.ArcadeStore.isNativeFreeMode === 'function' && root.ArcadeStore.isNativeFreeMode()) {
+      node.innerHTML = '';
+      return;
+    }
     const game = node.getAttribute('data-game');
     if (!game) return;
     node.innerHTML = renderShelf(game);

@@ -194,6 +194,10 @@
     return !!(window.ArcadeStore && typeof window.ArcadeStore.owns === 'function');
   }
 
+  function isNativeFreeMode() {
+    return !!(window.ArcadeStore && typeof window.ArcadeStore.isNativeFreeMode === 'function' && window.ArcadeStore.isNativeFreeMode());
+  }
+
   const VALID_GAMES = [
     'blockblast', 'solitaire', 'sudoku', 'nonogram', 'minesweeper',
     'mahjong', 'codebreaker', 'wordsearch', 'spidersolitaire', 'spades'
@@ -1047,53 +1051,53 @@
     // High-impact golden unlock toast notification
     showUnlockToast(ach) {
       let toast = document.getElementById('passport-toast');
+      const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!toast) {
         toast = document.createElement('div');
         toast.id = 'passport-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
         Object.assign(toast.style, {
           position: 'fixed',
-          top: '24px',
-          right: '24px',
+          top: 'calc(env(safe-area-inset-top, 0px) + 8px)',
+          left: '50%',
+          width: 'min(360px, calc(100% - 24px))',
           zIndex: '9999999',
-          background: 'linear-gradient(135deg, #090e1a 0%, #172033 100%)',
-          border: '2px solid #facc15',
-          borderRadius: '8px',
-          padding: '14px 20px',
+          boxSizing: 'border-box',
+          borderRadius: '18px',
+          padding: '12px 14px',
           display: 'flex',
           alignItems: 'center',
-          gap: '14px',
-          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.8), 0 0 24px rgba(250, 204, 21, 0.4)',
-          transform: 'translateX(120%)',
-          transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-          fontFamily: "'Chakra Petch', system-ui, sans-serif",
-          color: '#ffffff',
-          pointerEvents: 'none'
+          gap: '12px',
+          transform: 'translate(-50%, -160%)',
+          transition: still ? 'none' : 'transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1)',
+          fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif',
+          pointerEvents: 'none',
+          WebkitBackdropFilter: 'saturate(180%) blur(20px)',
+          backdropFilter: 'saturate(180%) blur(20px)'
         });
         document.body.appendChild(toast);
       }
-
+      Object.assign(toast.style, {
+        background: dark ? 'rgba(44, 44, 46, 0.92)' : 'rgba(255, 255, 255, 0.92)',
+        color: dark ? '#ffffff' : '#000000',
+        boxShadow: dark ? '0 8px 30px rgba(0, 0, 0, 0.5)' : '0 8px 30px rgba(0, 0, 0, 0.16)'
+      });
+      const sub = dark ? 'rgba(235, 235, 245, 0.6)' : 'rgba(60, 60, 67, 0.6)';
       toast.innerHTML = `
-        <div style="font-size: 2.2rem; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(250, 204, 21, 0.15); border: 1.5px solid #facc15; border-radius: 6px;">
-          ${ach.icon}
-        </div>
-        <div>
-          <div style="font-size: 0.7rem; color: #facc15; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">
-            🏆 TROPHY UNLOCKED (+${ach.xp} XP)
-          </div>
-          <div style="font-size: 1.05rem; font-weight: 800; color: #ffffff; letter-spacing: 0.04em;">
-            ${ach.title}
-          </div>
-          <div style="font-size: 0.76rem; color: #94a3b8; font-family: 'Space Mono', monospace;">
-            ${ach.desc}
-          </div>
+        <div style="flex: 0 0 38px; width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 22px; background: linear-gradient(160deg, #ffd60a, #ff9f0a);" aria-hidden="true">${ach.icon}</div>
+        <div style="min-width: 0;">
+          <div style="font-size: 13px; color: ${sub}; font-weight: 600;">Trophy Earned · +${ach.xp} XP</div>
+          <div style="font-size: 15px; font-weight: 600; line-height: 20px;">${escapeHtml(ach.title)}</div>
         </div>
       `;
-
-      toast.style.transform = 'translateX(0)';
-
-      setTimeout(() => {
-        toast.style.transform = 'translateX(120%)';
-      }, 4500);
+      void toast.offsetWidth;
+      toast.style.transform = 'translate(-50%, 0)';
+      clearTimeout(this._toastTimer);
+      this._toastTimer = setTimeout(() => {
+        toast.style.transform = 'translate(-50%, -160%)';
+      }, 3500);
     }
 
     devUnlockBadge() {
@@ -1114,8 +1118,11 @@
     renderModalContent() {
       const modal = document.getElementById('modal-passport');
       if (!modal) return;
+      if (document.body && document.body.classList && document.body.classList.contains('ios')) return this.renderIosModalContent(modal);
       this._rendering = true;
 
+      const nativeFree = isNativeFreeMode();
+      const visibleThemes = nativeFree ? THEMES.filter(t => !t.entitlement) : THEMES;
       const levelInfo = this.getPlayerLevel();
       const unlockedCount = this.getUnlockedCount();
       const progressPercent = Math.round((unlockedCount / ACHIEVEMENTS.length) * 100);
@@ -1224,12 +1231,12 @@
               <span>CRT PHOSPHOR THEMES:</span>
             </div>
             <p style="font-size: 0.75rem; color: #94a3b8; margin: 0 0 10px 0;">
-              Four phosphors are free. Vectrex Vector, Commodore 64, and Tron Grid are optional one-time cabinet extras. XP and trophies are never for sale.
+              ${nativeFree ? 'Choose your cabinet CRT phosphor palette.' : 'Four phosphors are free. Vectrex Vector, Commodore 64, and Tron Grid are optional one-time cabinet extras. XP and trophies are never for sale.'}
             </p>
             ${this._previewId ? `<p style="font-size: 0.75rem; color: var(--neon-cyan); margin: 0 0 10px 0;">Previewing ${escapeHtml((THEMES.find(t => t.id === this._previewId) || {}).name || '')}. Close the passport to return to the equipped phosphor.</p>` : ''}
 
             <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px;">
-              ${THEMES.map(t => this.renderThemeCard(t)).join('')}
+              ${visibleThemes.map(t => this.renderThemeCard(t)).join('')}
             </div>
           </div>
 
@@ -1242,7 +1249,7 @@
               <span>🔄</span> RESET (0/8)
             </button>
           </div>
-          <p style="font-size: 0.75rem; color: #94a3b8; margin: 0;">Purchases and restore live on the <a href="shop.html">Arcade Shop</a>. This passport does not sell anything.</p>
+          ${nativeFree ? '' : '<p style="font-size: 0.75rem; color: #94a3b8; margin: 0;">Purchases and restore live on the <a href="shop.html">Arcade Shop</a>. This passport does not sell anything.</p>'}
         </div>
       `;
 
@@ -1292,6 +1299,69 @@
       this._rendering = false;
     }
 
+    renderIosModalContent(modal) {
+      this._rendering = true;
+      const level = this.getPlayerLevel();
+      const unlocked = this.getUnlockedCount();
+      const xp = this.state.xp || 0;
+      const tasks = this.getDailyCabinetTasks();
+      const tasksDone = tasks.filter(t => t.completed).length;
+      const nativeFree = isNativeFreeMode();
+      const store = hasArcadeStore() ? window.ArcadeStore : null;
+      const patron = ((store && store.CATALOG) || []).find(item => item.kind === 'patron') || { entitlementId: 'arcade_patron' };
+      const isPatron = !nativeFree && !!(store && store.owns(patron.entitlementId));
+      const tier = !nativeFree && store && typeof store.supporterTier === 'function' ? store.supporterTier() : null;
+      const row = (icon, title, sub, detail, dim) => `
+        <li><div class="ios-row" style="--sep-inset:60px;cursor:default;${dim ? 'opacity:0.55;' : ''}">
+          <span class="ios-app-icon small" style="--icon-a:${dim ? '#c7c7cc' : '#ffd60a'};--icon-b:${dim ? '#8e8e93' : '#ff9f0a'}" aria-hidden="true">${icon}</span>
+          <span class="ios-row-body"><div class="ios-row-title">${escapeHtml(title)}</div><div class="ios-row-sub" style="white-space:normal">${escapeHtml(sub)}</div></span>
+          <span class="ios-row-detail">${detail}</span>
+        </div></li>`;
+      modal.innerHTML = `
+        <div class="ios-sheet-grabber"></div>
+        <div class="ios-sheet-head"><span style="width:44px"></span><h2>Trophies${this.devUnlockBadge()}</h2><button type="button" class="ios-sheet-done" data-close="modal-passport">Done</button></div>
+        <div class="ios-sheet-body">
+          <div class="ios-card" style="padding:16px">
+            <div class="ios-eyebrow">Level ${level.level}</div>
+            <div style="font-size:22px;font-weight:700;margin:2px 0 10px">${escapeHtml(level.title)}</div>
+            <div style="height:6px;border-radius:3px;background:var(--ios-fill);overflow:hidden" role="progressbar" aria-valuenow="${level.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="Level progress">
+              <div style="width:${level.progress}%;height:100%;background:var(--ios-tint);border-radius:3px"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ios-label-2);margin-top:8px">
+              <span>${xp} XP</span><span>${level.nextXP ? (level.nextXP - xp) + ' XP to level ' + (level.level + 1) : 'Max level'}</span>
+            </div>
+          </div>
+          <div class="ios-footnote" style="margin:24px 16px 6px;text-transform:uppercase">Today's Tasks · ${tasksDone} of ${tasks.length}</div>
+          <ul class="ios-list ios-card">${tasks.map(t => `
+            <li><div class="ios-row" data-daily-task="${escapeHtml(t.id)}" style="cursor:default">
+              <span class="ios-row-body"><div class="ios-row-title">${escapeHtml(t.title)}</div><div class="ios-row-sub" style="white-space:normal">${escapeHtml(t.desc)}</div></span>
+              <span class="ios-row-detail" style="${t.completed ? 'color:var(--ios-green);font-weight:600' : ''}">${t.completed ? 'Done' : '+' + t.xp + ' XP'}</span>
+            </div></li>`).join('')}</ul>
+          <div class="ios-footnote" style="margin:24px 16px 6px;text-transform:uppercase">Trophies · ${unlocked} of ${ACHIEVEMENTS.length}</div>
+          <ul class="ios-list ios-card">${ACHIEVEMENTS.map(a => {
+            const on = this.isUnlocked(a.id);
+            return row(on ? a.icon : '🔒', a.title, a.desc, on ? '<span style="color:var(--ios-green);font-weight:600">Earned</span>' : '+' + a.xp + ' XP', !on);
+          }).join('')}</ul>
+          ${isPatron || tier ? `<div class="ios-footnote" style="margin:24px 16px 6px;text-transform:uppercase">Supporter</div><ul class="ios-list ios-card">
+            ${isPatron ? row('🏅', 'Arcade Patron', 'Thank you for supporting the arcade.', '', false) : ''}
+            ${tier ? `<li><div class="ios-row" data-supporter-stamp="${escapeHtml(tier.id)}" style="cursor:default"><span class="ios-app-icon small" aria-hidden="true">☕</span><span class="ios-row-body"><div class="ios-row-title">${escapeHtml(tier.name)}</div><div class="ios-row-sub">${tier.count} ${tier.count === 1 ? 'tip' : 'tips'}. Thank you!</div></span></div></li>` : ''}
+          </ul>` : ''}
+          <div class="ios-card" style="margin-top:24px">
+            <button type="button" class="ios-row" id="btn-export-passport" style="color:var(--ios-tint)">Copy Backup to Clipboard</button>
+            <button type="button" class="ios-row danger" id="btn-reset-passport">Reset Trophies</button>
+          </div>
+          <p class="ios-footnote">Trophies and XP are earned by playing and are never sold.</p>
+        </div>`;
+      modal.querySelectorAll('[data-close="modal-passport"]').forEach(btn => btn.addEventListener('click', () => modal.close()));
+      modal.querySelector('#btn-export-passport').addEventListener('click', () => {
+        navigator.clipboard.writeText(JSON.stringify(this.state, null, 2)).then(() => alert('Backup copied to clipboard.'));
+      });
+      modal.querySelector('#btn-reset-passport').addEventListener('click', () => {
+        if (confirm('Reset all trophies and XP?')) this.resetPassport();
+      });
+      this._rendering = false;
+    }
+
     renderDailyTasksSection() {
       const tasks = this.getDailyCabinetTasks();
       const doneCount = tasks.filter(t => t.completed).length;
@@ -1319,6 +1389,7 @@
     }
 
     renderSupporterStamp() {
+      if (isNativeFreeMode()) return '';
       const store = hasArcadeStore() ? window.ArcadeStore : null;
       const tier = store && typeof store.supporterTier === 'function' ? store.supporterTier() : null;
       if (!tier) {
@@ -1341,6 +1412,7 @@
     }
 
     renderPatronRow() {
+      if (isNativeFreeMode()) return '';
       const catalog = (hasArcadeStore() && window.ArcadeStore.CATALOG) || [];
       const patron = catalog.find(item => item.kind === 'patron') || {
         productId: 'com.gamingempire.benchmarkarcade.arcade.patron',
@@ -1597,7 +1669,7 @@
           '</div>';
       }
 
-      if (isPreviewSkin && previewSkinId) {
+      if (!isNativeFreeMode() && isPreviewSkin && previewSkinId) {
         const skinLabel = (skinObj && skinObj.name) ? skinObj.name : previewSkinId;
         inner += '<div data-preview-upsell="' + escapeHtml(previewSkinId) + '" style="padding:8px 10px;margin-bottom:8px;border-radius:8px;background:rgba(230,179,37,0.14);border:1px solid rgba(230,179,37,0.4);display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
           '<span>Liked the <strong>' + escapeHtml(skinLabel) + '</strong> look? Unlock it permanently in the Arcade Shop.</span>' +

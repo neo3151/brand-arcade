@@ -1,0 +1,105 @@
+/* Apple-style skin for Sudoku. Loaded last; matches assets/arcade-ios.css. */
+:root {
+  color-scheme: light dark;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --color-primary: #007aff;
+  --color-primary-hover: #0066d6;
+  --color-primary-light: rgba(0, 122, 255, 0.1);
+  --color-primary-mid: rgba(0, 122, 255, 0.16);
+  --color-text: #000;
+  --color-text-muted: rgba(60, 60, 67, 0.6);
+  --color-text-light: rgba(60, 60, 67, 0.3);
+  --color-bg: #fff;
+  --color-bg-subtle: #f2f2f7;
+  --color-bg-muted: #e5e5ea;
+  --color-border: rgba(60, 60, 67, 0.18);
+  --color-border-strong: rgba(60, 60, 67, 0.29);
+  --color-error: #ff3b30;
+  --color-success: #34c759;
+  --blue-50: rgba(0, 122, 255, 0.06);
+  --blue-100: rgba(0, 122, 255, 0.18);
+  --blue-200: rgba(0, 122, 255, 0.28);
+  --blue-600: #007aff;
+  --blue-700: #0066d6;
+  --gray-300: #d1d1d6;
+  --gray-800: #1c1c1e;
+  --ios-fill: rgba(120, 120, 128, 0.12);
+  --cell-peer: rgba(0, 122, 255, 0.07);
+  --shadow-xl: none;
+  --shadow-blue: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #0a84ff;
+    --color-primary-light: rgba(10, 132, 255, 0.16);
+    --color-text: #fff;
+    --color-text-muted: rgba(235, 235, 245, 0.6);
+    --color-text-light: rgba(235, 235, 245, 0.3);
+    --color-bg: #1c1c1e;
+    --color-bg-subtle: #000;
+    --color-bg-muted: #2c2c2e;
+    --color-border: rgba(84, 84, 88, 0.6);
+    --color-error: #ff453a;
+    --blue-100: rgba(10, 132, 255, 0.32);
+    --blue-200: rgba(10, 132, 255, 0.45);
+    --blue-600: #409cff;
+    --blue-700: #0a84ff;
+    --gray-300: #3a3a3c;
+    --gray-800: #8e8e93;
+    --ios-fill: rgba(118, 118, 128, 0.24);
+    --cell-peer: rgba(10, 132, 255, 0.12);
+  }
+  .cell--given .cell__number, .cell--given.cell--filled .cell__number { color: #fff !important; }
+  .cell--hint-region { background: rgba(255, 214, 10, 0.22) !important; }
+  .cell--hint-target { background: rgba(48, 209, 88, 0.3) !important; }
+}
+
+body { font-family: var(--font-family); color: var(--color-text); -webkit-tap-highlight-color: transparent; }
+.menu-page, .game-page, .store-page, .device-screen { background: var(--color-bg-subtle) !important; }
+.menu-page::before, .menu-page::after { display: none !important; }
+@media (max-width: 520px) { .device-shell, .device-wrapper { background: var(--color-bg-subtle) !important; } }
+
+/* Menu */
+.menu-hero { gap: 20px !important; padding-top: 24px !important; }
+.menu-title { font-size: 34px !important; font-weight: 700 !important; letter-spacing: 0.01em !important; color: var(--color-text) !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+.menu-tagline { font-size: 17px !important; color: var(--color-text-muted) !important; }
+.menu-stats { gap: 10px !important; width: 100%; max-width: 340px; }
+.stat-chip { flex: 1; min-width: 0 !important; border: 0 !important; box-shadow: none !important; border-radius: 14px !important; padding: 12px 8px !important; }
+.stat-chip__value { color: var(--color-text) !important; font-weight: 700 !important; font-size: 22px !important; font-variant-numeric: tabular-nums; }
+.stat-chip__label { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; }
+.btn { font-weight: 600 !important; border-radius: 14px !important; min-height: 50px; box-shadow: none !important; transform: none !important; }
+.btn--primary, .btn--play { background: var(--color-primary) !important; color: #fff !important; font-size: 17px !important; padding: 0 20px !important; }
+.btn--secondary { background: var(--color-primary) !important; color: #fff !important; border: 0 !important; font-size: 17px !important; }
+.btn--buy-hints, .btn--ghost { background: var(--ios-fill) !important; color: var(--color-primary) !important; border: 0 !important; }
+.hint-balance-pill { background: var(--ios-fill) !important; border: 0 !important; color: var(--color-text) !important; box-shadow: none !important; min-height: 32px; }
+.modal { border-radius: 14px !important; background: var(--color-bg) !important; color: var(--color-text); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25) !important; }
+
+/* Game */
+.game-header { background: var(--color-bg-subtle) !important; border-bottom: 0 !important; }
+.game-header #back-btn { background: none !important; border: 0 !important; color: var(--color-primary) !important; font-weight: 400 !important; font-size: 17px; min-height: 44px; padding: 0 4px !important; }
+.badge { background: var(--ios-fill) !important; color: var(--color-text) !important; border: 0 !important; font-weight: 600; text-transform: none !important; letter-spacing: 0 !important; }
+#timer { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--color-text); }
+#sudoku-board { border-width: 2px !important; border-radius: 10px !important; box-shadow: none !important; width: min(calc(100vw - 24px), 450px) !important; }
+.cell--highlight { background: var(--cell-peer) !important; }
+.cell--filled .cell__number { color: var(--color-primary) !important; }
+.cell--given .cell__number, .cell--given.cell--filled .cell__number { color: var(--color-text); }
+.cell--error .cell__number { color: var(--color-error) !important; }
+.board-wrap { padding: 12px 12px 8px !important; }
+
+.game-controls { gap: 0 !important; justify-content: space-around !important; padding: 8px 12px !important; }
+.ctrl-btn { flex: 1; max-width: 88px; background: none !important; border: 0 !important; box-shadow: none !important; transform: none !important; color: var(--color-primary) !important; min-height: 56px; }
+.ctrl-btn__icon svg { width: 26px; height: 26px; display: block; }
+.ctrl-btn .btn-label { color: var(--color-text-muted) !important; font-size: 12px !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important; }
+.ctrl-btn[aria-pressed="true"], .ctrl-btn--active { background: var(--color-primary-light) !important; border-radius: 12px !important; }
+.hint-count { background: var(--color-error) !important; color: #fff !important; border: 0 !important; }
+
+.num-pad { gap: 4px !important; padding: 4px 8px 16px !important; grid-template-columns: repeat(9, minmax(0, 1fr)) !important; }
+.num-btn { aspect-ratio: auto !important; height: 56px; min-height: 44px !important; min-width: 0 !important; background: none !important; border: 0 !important; border-radius: 10px !important; color: var(--color-primary) !important; font-size: 30px !important; font-weight: 400 !important; box-shadow: none !important; transform: none !important; }
+.num-btn:active { background: var(--ios-fill) !important; }
+.num-btn:disabled, .num-btn--done { opacity: 0.25; }
+
+.hint-panel { background: var(--color-bg) !important; color: var(--color-text); border-radius: 14px 14px 0 0 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

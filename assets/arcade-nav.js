@@ -142,9 +142,11 @@
     hubBtn.href = getHubUrl();
     hubBtn.title = 'Return to Benchmark Arcade';
     hubBtn.setAttribute('aria-label', 'Return to Benchmark Arcade');
-    hubBtn.innerHTML = '<span aria-hidden="true">🕹️</span><span>Arcade</span>';
+    hubBtn.innerHTML = '<svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Arcade</span>';
     hubBtn.addEventListener('click', function () {
-      if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(20);
+      const H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+      if (H) H.impact({ style: 'LIGHT' }).catch(() => {});
+      else if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(20);
       window.location.href = getHubUrl();
     });
     row.appendChild(hubBtn);
@@ -152,7 +154,7 @@
     if (isDaily) {
       var dailyPill = makeBtn('a', 'arcade-nav-daily');
       dailyPill.href = getHubUrl('daily');
-      dailyPill.innerHTML = '<span aria-hidden="true">★</span><span>DAILY</span>';
+      dailyPill.innerHTML = '<span>Daily Challenge</span>';
       row.appendChild(dailyPill);
     }
 
@@ -177,7 +179,7 @@
       passportBtn.id = 'arcade-nav-passport-btn';
       passportBtn.href = getHubUrl('passport');
       passportBtn.title = 'Open Arcade Passport';
-      passportBtn.innerHTML = '<span aria-hidden="true">🏆</span><span>Passport</span>';
+      passportBtn.innerHTML = '<span>Trophies</span>';
       row.appendChild(passportBtn);
     }
 

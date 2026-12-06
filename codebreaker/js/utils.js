@@ -288,6 +288,15 @@ window.Utils = (() => {
   }
 
   function vibrate(pattern = [50]) {
+    const H = typeof window !== 'undefined' && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+    if (H) {
+      const p = Array.isArray(pattern) ? pattern : [pattern];
+      const run = p.length >= 5 ? H.notification({ type: 'SUCCESS' })
+        : p[0] >= 150 ? H.notification({ type: 'WARNING' })
+        : H.impact({ style: p[0] >= 80 ? 'HEAVY' : p[0] >= 40 ? 'MEDIUM' : 'LIGHT' });
+      if (run && run.catch) run.catch(() => {});
+      return;
+    }
     if (typeof navigator !== 'undefined' && navigator.vibrate) {
       try { navigator.vibrate(pattern); } catch (e) {}
     }
