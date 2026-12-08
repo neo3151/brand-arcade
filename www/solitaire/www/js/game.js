@@ -18,6 +18,12 @@
   // Drag state
   let dragData = null;
 
+  function triggerHaptic(style) {
+    if (window.ArcadePrefs && typeof window.ArcadePrefs.haptic === 'function') {
+      window.ArcadePrefs.haptic(style);
+    }
+  }
+
   // DOM Elements
   let elStock = null;
   let elWaste = null;
@@ -409,6 +415,7 @@
     }
 
     if (success) {
+      triggerHaptic(smartMove.targetType === 'foundation' ? 'MEDIUM' : 'LIGHT');
       renderBoard();
       saveState();
       checkWinCondition();
@@ -437,7 +444,10 @@
       } else if (sourceMeta.type === 'tableau') {
         success = engine.moveTableauToFoundation(sourceMeta.col, targetSuit);
       }
-      if (success) sound.playFoundation();
+      if (success) {
+        sound.playFoundation();
+        triggerHaptic('MEDIUM');
+      }
     }
     // Dropped on a Tableau Column
     else if (targetTableauCol) {
@@ -449,7 +459,10 @@
       } else if (sourceMeta.type === 'foundation') {
         success = engine.moveFoundationToTableau(sourceMeta.suit, toCol);
       }
-      if (success) sound.playCardSnap();
+      if (success) {
+        sound.playCardSnap();
+        triggerHaptic('LIGHT');
+      }
     }
 
     renderBoard();
@@ -467,6 +480,7 @@
     const ok = engine.drawStock();
     if (ok) {
       sound.playCardFlip();
+      triggerHaptic('LIGHT');
       renderBoard();
       saveState();
     }
@@ -480,6 +494,7 @@
     const ok = engine.undo();
     if (ok) {
       sound.playCardSlide();
+      triggerHaptic('LIGHT');
       renderBoard();
       saveState();
     }
@@ -608,6 +623,7 @@
     if (!window.SolitaireProgress.useShuffle()) return;
     updatePowerUpBadges();
     sound.playWinFanfare();
+    triggerHaptic('SUCCESS');
 
     // Save previous stock & waste snapshot on undo stack
     engine.undoStack.push({
@@ -693,6 +709,7 @@
     window.SolitaireProgress.clearActiveGame();
     window.SolitaireProgress.recordGameWon(drawMode, dealNumber, timer.getElapsed(), engine.moves);
     sound.playWinFanfare();
+    triggerHaptic('SUCCESS');
 
     // Fill victory modal stats
     const vTime = document.getElementById('victory-time');

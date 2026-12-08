@@ -4,6 +4,8 @@ Purchases belong to the hub app only: `com.gamingempire.benchmarkarcade` (Benchm
 
 Gameplay hints, undos, and power-ups stay on the Fair Play daily refill. This phase sells two kinds of one-time non-consumables:
 
+For the current iOS release, the store allowlist exposes **Arcade Patron only**. The remaining catalog entries below are deferred; they are not shown as purchasable or accepted by the purchase API until their App Store products and RevenueCat packages are configured.
+
 | Product | Product ID | Entitlement | What the player gets |
 | --- | --- | --- | --- |
 | Arcade Patron | `com.gamingempire.benchmarkarcade.arcade.patron` | `arcade_patron` | $4.99. Passport badge row, gold `--arcade-bezel` / `--arcade-border`, thank-you note. **0 XP.** Not a trophy. |
@@ -45,20 +47,23 @@ Plugin pin: `@revenuecat/purchases-capacitor` **13.7.6** on Capacitor **8.5.3** 
 
 ## Where API keys go
 
-Edit `assets/arcade-store-config.js`:
+`assets/arcade-store-config.js` keeps placeholders in git. For a local iOS
+native build, create the ignored file `assets/arcade-store-config.local.js`:
 
 ```js
-window.ARCADE_STORE_CONFIG = {
-  iosApiKey: 'appl_...',      // RevenueCat public iOS SDK key
-  androidApiKey: 'goog_...'   // RevenueCat public Android SDK key
-};
+window.ARCADE_STORE_CONFIG = Object.assign({}, window.ARCADE_STORE_CONFIG, {
+  iosApiKey: 'appl_...' // RevenueCat public iOS SDK key
+});
 ```
 
-These are the public SDK keys from RevenueCat → Project → API keys. They are not server secrets. Do not commit live keys; leave the `REPLACE_WITH_` placeholders in git. `ArcadeStore` will not call `Purchases.configure` while a key still starts with `REPLACE_WITH_`.
+The boot script imports this override only on a native platform. `sync-hub.js`
+copies it into generated web/native assets when present; web and PWA builds do
+not load it. Do not commit the local file. `ArcadeStore` will not call
+`Purchases.configure` while a key still starts with `REPLACE_WITH_`.
 
 Entitlements are cached in `localStorage['arcade_entitlements']`. Passport progress stays in IndexedDB `BrandArcadePassportDB` and `localStorage['arcade_passport_state']`. Resetting or exporting the Passport does not read or delete the entitlement cache. The hub “reset coin credits” button does not clear it either.
 
-`sync-hub.js` copies `assets/` (including `arcade-store.js`, `arcade-cosmetics.js`, `arcade-cosmetics.css`, `arcade-content.js`, `arcade-content.css`, the config, the boot script, and `assets/vendor/arcade-purchases.js`) into `www/`, then copies each game’s `www/` into `www/<game>/www/`. After changing the plugin version, rebuild the bridge bundle:
+`sync-hub.js` copies `assets/` (including `arcade-store.js`, `arcade-cosmetics.js`, `arcade-cosmetics.css`, `arcade-content.js`, `arcade-content.css`, the config, the boot script, any ignored local key override, and `assets/vendor/arcade-purchases.js`) into `www/`, then copies each game’s `www/` into `www/<game>/www/`. After changing the plugin version, rebuild the bridge bundle:
 
 ```bash
 npm run bundle:store
@@ -118,8 +123,8 @@ Samples that stay playable while locked: Word Search beginner level 1 of Mytholo
 
 ## RevenueCat dashboard
 
-1. Create or open a project and add two apps: iOS (bundle ID `com.gamingempire.benchmarkarcade`) and Android (same application ID).
-2. Copy each app’s **public** SDK key into `assets/arcade-store-config.js`.
+1. Create or open the Benchmark Arcade project and add the iOS app (bundle ID `com.gamingempire.benchmarkarcade`). Add Android after its Play product is configured.
+2. Keep the iOS **public** SDK key in the ignored local override described above; leave the source placeholders intact.
 3. Create the entitlements in both tables below, including `bundle_complete`. Tips have no entitlement.
 4. Import or attach the store products and attach each product to its matching entitlement. One product, one entitlement. Card Room attaches only to `cardroom_pack`. The hub treats that entitlement as the Solitaire atelier, the Spider atelier, and the Spades salon. Mindful Puzzler attaches only to `mindful_pack_puzzler`. The hub treats that entitlement as Holiday Pictures, Animal Pictures, Jade Layouts, and World Explorer. You do not need to attach those included entitlements to the bundle products.
 5. Create an offering with identifier `arcade` and mark it **current**.

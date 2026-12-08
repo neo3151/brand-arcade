@@ -44,6 +44,7 @@ function loadPage(storage, location) {
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, 'assets/arcade-store-config.js'), 'utf8'), sandbox, { filename: 'arcade-store-config.js' });
+  sandbox.ARCADE_STORE_CONFIG.enabledProductIds = null;
   sandbox.ARCADE_DEV_UNLOCK_ALL = false;
   vm.runInContext(fs.readFileSync(path.join(root, 'assets/arcade-store.js'), 'utf8'), sandbox, { filename: 'arcade-store.js' });
   vm.runInContext(fs.readFileSync(path.join(root, 'assets/arcade-cosmetics.js'), 'utf8'), sandbox, { filename: 'arcade-cosmetics.js' });
@@ -220,6 +221,10 @@ function testCardRoom() {
 
 async function main() {
   testCatalogAndWiring();
+  const limited = loadPage(createMemoryStorage(), { pathname: '/blockblast/store.html', search: '' });
+  limited.ARCADE_STORE_CONFIG.enabledProductIds = ['com.gamingempire.benchmarkarcade.arcade.patron'];
+  limited.ArcadeCosmetics.renderShelf();
+  assert.strictEqual(limited.shelf.innerHTML, '', 'unavailable cosmetic products stay out of the shop UI');
   await testOwnershipPreviewAndCoins();
   testCardRoom();
   console.log('arcade-cosmetics: catalog, card room, preview, and coin themes ok');

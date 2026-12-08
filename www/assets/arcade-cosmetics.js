@@ -419,6 +419,11 @@
     });
   }
 
+  function productAvailable(productId) {
+    const store = root.ArcadeStore;
+    return !store || typeof store.isProductAvailable !== 'function' || store.isProductAvailable(productId);
+  }
+
   function renderShelf() {
     const doc = root.document;
     if (!doc || typeof doc.getElementById !== 'function') return;
@@ -433,8 +438,12 @@
       host.innerHTML = '';
       return;
     }
-    const solos = SKINS.filter(item => item.solo && item.game === game);
-    const packs = packsFor(game);
+    const solos = SKINS.filter(item => item.solo && item.game === game && productAvailable(item.productId));
+    const packs = packsFor(game).filter(item => productAvailable(item.productId));
+    if (!solos.length && !packs.length) {
+      host.innerHTML = '';
+      return;
+    }
     let html = '<section class="paid-shelf"><header class="paid-shelf__lead">' +
       '<h2>Cabinet skins</h2>' +
       '<p>Optional looks. They don\'t change the rules.</p>' +

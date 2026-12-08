@@ -56,6 +56,22 @@
     </div>
     <h1 class="ios-large-title">Arcade</h1>
 
+    <section id="continue-wrap" hidden aria-labelledby="continue-heading" style="margin-bottom:12px">
+      <div class="ios-eyebrow" id="continue-heading" style="margin:0 0 8px 4px">Continue Playing</div>
+      <ul class="ios-list ios-card hub-game">
+        <li>
+          <a class="ios-row" id="continue-link" href="#">
+            <span class="ios-app-icon" id="continue-icon" aria-hidden="true"></span>
+            <span class="ios-row-body">
+              <div class="ios-row-title" id="continue-title"></div>
+              <div class="ios-row-sub" id="continue-sub">In progress · Tap to resume</div>
+            </span>
+            <span class="ios-btn small hub-get" aria-hidden="true">Resume</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
     <section id="today" aria-labelledby="today-heading">
       <div class="ios-card hub-today">
         <div class="ios-eyebrow" id="today-heading" style="margin-bottom:10px">Today's Challenge</div>
@@ -122,6 +138,17 @@
           <span class="ios-row-body ios-row-title">Sound Effects</span>
           <span class="ios-switch"><input type="checkbox" id="toggle-sound"><span></span></span>
         </label>
+        <label class="ios-row" style="cursor:default">
+          <span class="ios-row-body ios-row-title">Haptics</span>
+          <span class="ios-switch"><input type="checkbox" id="toggle-haptics"><span></span></span>
+        </label>
+        <div class="ios-row" style="cursor:default">
+          <span class="ios-row-body">
+            <div class="ios-row-title">Offline Ready</div>
+            <div class="ios-row-sub">All 10 games cached for offline play</div>
+          </span>
+          <span class="ios-check" aria-hidden="true">✓</span>
+        </div>
       </div>
       <h3 class="ios-section-title" style="margin-top:24px">Appearance</h3>
       <div class="ios-card" id="appearance-list"></div>
@@ -129,6 +156,15 @@
         <a class="ios-row" id="settings-shop-row" href="shop.html"><span class="ios-row-body ios-row-title">Shop &amp; Restore Purchases</span><svg class="ios-chevron" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
         <a class="ios-row" href="https://benchmarkappsllc.com/arcade/support.html" target="_blank" rel="noopener"><span class="ios-row-body ios-row-title">Support</span><svg class="ios-chevron" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
         <a class="ios-row" href="https://benchmarkappsllc.com/arcade/privacy.html" target="_blank" rel="noopener"><span class="ios-row-body ios-row-title">Privacy Policy</span><svg class="ios-chevron" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+      </div>
+      <div class="ios-card" style="margin-top:24px">
+        <button type="button" class="ios-row" id="btn-hub-dev-inspector">
+          <span class="ios-row-body">
+            <div class="ios-row-title">Behind the Build</div>
+            <div class="ios-row-sub">Performance and architecture</div>
+          </span>
+          <svg class="ios-chevron" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div class="ios-card" style="margin-top:24px">
         <button type="button" class="ios-row danger" id="btn-reset-arcade"><span class="ios-row-body">Reset Hub Stats</span></button>
@@ -169,10 +205,13 @@
         query: '',
         played: readJson('arcade_played_games', []),
         sessions: parseInt(store.getItem('arcade_play_count') || '0', 10),
-        sound: store.getItem('arcade_retro_sfx') !== 'false'
+        sound: store.getItem('arcade_retro_sfx') !== 'false',
+        haptics: store.getItem('arcade_haptics_enabled') !== 'false'
       };
+      const GAME_MUTE_KEYS = ['blockblast_sound_muted', 'bv_muted', 'mj_muted', 'inferno_muted', 'curious_sound_muted', 'spades_sound_muted'];
 
       function haptic(style) {
+        if (!STATE.haptics) return;
         const H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
         if (H && typeof H.impact === 'function') H.impact({ style: style || 'LIGHT' }).catch(() => {});
       }
@@ -223,6 +262,7 @@
         }
         STATE.sessions += 1;
         store.setItem('arcade_play_count', String(STATE.sessions));
+        store.setItem('arcade_last_played_game', gameId);
         const P = window.ArcadePassport;
         if (P) {
           const game = GAMES.find(g => g.id === gameId);
@@ -231,6 +271,70 @@
         }
         haptic('MEDIUM');
         tick();
+      }
+
+      function resolveResumeUrl(gameId) {
+        const safe = (k) => readJson(k, null);
+        if (gameId === 'blockblast' && safe('blockblast_active_game')) return 'blockblast/www/game.html?continue=1';
+        if (gameId === 'codebreaker') {
+          const a = safe('bv_active_game');
+          if (a && a.difficulty) return 'codebreaker/www/game.html?diff=' + encodeURIComponent(a.difficulty) + '&continue=1';
+        }
+        if (gameId === 'mahjong') {
+          const a = safe('mj_active_game');
+          if (a && a.layoutId) return 'mahjong/www/game.html?layout=' + encodeURIComponent(a.layoutId) + '&continue=1';
+        }
+        if (gameId === 'minesweeper') {
+          const a = safe('inferno_active_game');
+          if (a && a.difficulty) return 'minesweeper/www/game.html?diff=' + encodeURIComponent(a.difficulty) + '&continue=1';
+        }
+        if (gameId === 'nonogram') {
+          const a = safe('zen_nonogram_save_v1');
+          if (a && a.pack) return 'nonogram/www/game.html?pack=' + encodeURIComponent(a.pack) + '&level=' + encodeURIComponent(a.level || 1) + '&continue=1';
+          if (a && a.difficulty) return 'nonogram/www/game.html?difficulty=' + encodeURIComponent(a.difficulty) + '&level=' + encodeURIComponent(a.level || 1) + '&continue=1';
+        }
+        if (gameId === 'solitaire') {
+          const a = safe('curious_solitaire_active_game_v1');
+          if (a && a.engine) return 'solitaire/www/game.html?deal=' + encodeURIComponent(a.engine.dealNumber || 1) + '&mode=' + encodeURIComponent(a.engine.drawMode || 1) + '&continue=1';
+        }
+        if (gameId === 'spades') {
+          const a = safe('royal_spades_active_game');
+          if (a) return 'spades/www/game.html?mode=' + (a.isTwosWild ? 'twos_wild' : 'classic') + '&target=' + encodeURIComponent(a.targetScore || 500) + '&continue=1';
+        }
+        if (gameId === 'spidersolitaire') {
+          const a = safe('spider_solitaire_save_v1');
+          if (a && a.difficulty) return 'spidersolitaire/www/game.html?difficulty=' + encodeURIComponent(a.difficulty) + '&level=' + encodeURIComponent(a.level || 1) + '&continue=1';
+        }
+        if (gameId === 'sudoku') {
+          const a = safe('sudoku_active_game_v1');
+          if (a && a.difficulty) return 'sudoku/www/game.html?difficulty=' + encodeURIComponent(a.difficulty) + '&level=' + encodeURIComponent(a.level || 1) + '&continue=1';
+        }
+        if (gameId === 'wordsearch') {
+          const a = safe('wordsearch_active_game_v1');
+          if (a && a.category && a.difficulty) return 'wordsearch/www/game.html?category=' + encodeURIComponent(a.category) + '&difficulty=' + encodeURIComponent(a.difficulty) + '&level=' + encodeURIComponent(a.level || 1) + '&continue=1';
+        }
+        return null;
+      }
+
+      function updateContinueCard() {
+        const wrap = $('continue-wrap');
+        if (!wrap) return;
+        const last = store.getItem('arcade_last_played_game');
+        const ordered = last ? [GAMES.find(g => g.id === last)].filter(Boolean).concat(GAMES.filter(g => g.id !== last)) : GAMES;
+        let found = null, url = null;
+        for (const g of ordered) {
+          url = resolveResumeUrl(g.id);
+          if (url) { found = g; break; }
+        }
+        if (!found) { wrap.hidden = true; return; }
+        const icon = $('continue-icon');
+        icon.textContent = found.icon;
+        icon.style.setProperty('--icon-a', found.a);
+        icon.style.setProperty('--icon-b', found.b);
+        $('continue-title').textContent = found.title;
+        $('continue-link').href = url;
+        $('continue-link').onclick = () => recordLaunch(found.id);
+        wrap.hidden = false;
       }
 
       function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -329,19 +433,29 @@
         { id: 'gameboy', name: 'Green', color: '#34c759' },
         { id: 'amber', name: 'Orange', color: '#ff9500' },
         { id: 'midnight', name: 'Purple', color: '#af52de' },
-        { id: 'vectrex', name: 'Vectrex Vector', color: 'linear-gradient(135deg,#000 50%,#63e6be 50%)', entitlement: 'arcade_crt_vectrex' },
-        { id: 'c64', name: 'Commodore 64', color: 'linear-gradient(135deg,#2d2779 50%,#8fa8ff 50%)', entitlement: 'arcade_crt_c64' },
-        { id: 'tron', name: 'Tron Grid', color: 'linear-gradient(135deg,#000 50%,#00dcff 50%)', entitlement: 'arcade_crt_tron' }
+        { id: 'vectrex', name: 'Vectrex Vector', color: 'linear-gradient(135deg,#000 50%,#63e6be 50%)', entitlement: 'arcade_crt_vectrex', productId: 'com.gamingempire.benchmarkarcade.arcade.crt.vectrex' },
+        { id: 'c64', name: 'Commodore 64', color: 'linear-gradient(135deg,#2d2779 50%,#8fa8ff 50%)', entitlement: 'arcade_crt_c64', productId: 'com.gamingempire.benchmarkarcade.arcade.crt.c64' },
+        { id: 'tron', name: 'Tron Grid', color: 'linear-gradient(135deg,#000 50%,#00dcff 50%)', entitlement: 'arcade_crt_tron', productId: 'com.gamingempire.benchmarkarcade.arcade.crt.tron' }
       ];
       function isNativeFree() {
         return !!(window.ArcadeStore && typeof window.ArcadeStore.isNativeFreeMode === 'function' && window.ArcadeStore.isNativeFreeMode());
+      }
+      function updateStoreNavigation() {
+        const display = isNativeFree() ? 'none' : '';
+        ['tab-shop', 'settings-shop-row'].forEach(id => {
+          const link = $(id);
+          if (link) link.style.display = display;
+        });
       }
       function renderAppearance() {
         const P = window.ArcadePassport;
         const host = $('appearance-list');
         if (!P || !host) return;
         const active = (P.state && P.state.theme) || 'default';
-        const themes = isNativeFree() ? APPEARANCE.filter(t => !t.entitlement) : APPEARANCE;
+        const themes = APPEARANCE.filter(t => !t.entitlement ||
+          (!isNativeFree() && window.ArcadeStore && window.ArcadeStore.isProductAvailable &&
+            window.ArcadeStore.isProductAvailable(t.productId)) ||
+          P.canUseTheme(t));
         host.innerHTML = themes.map(t => {
           const owned = P.canUseTheme(t);
           const tail = t.id === active ? '<span class="ios-check" aria-hidden="true">✓</span>'
@@ -364,12 +478,19 @@
         renderAppearance();
         haptic('LIGHT');
         $('toggle-sound').checked = STATE.sound;
+        $('toggle-haptics').checked = STATE.haptics;
         setup.showModal();
       });
       $('toggle-sound').addEventListener('change', (e) => {
         STATE.sound = e.target.checked;
         store.setItem('arcade_retro_sfx', STATE.sound ? 'true' : 'false');
+        GAME_MUTE_KEYS.forEach(k => store.setItem(k, STATE.sound ? 'false' : 'true'));
         haptic('LIGHT');
+      });
+      $('toggle-haptics').addEventListener('change', (e) => {
+        STATE.haptics = e.target.checked;
+        store.setItem('arcade_haptics_enabled', STATE.haptics ? 'true' : 'false');
+        if (STATE.haptics) haptic('LIGHT');
       });
       $('btn-reset-arcade').addEventListener('click', () => {
         if (!confirm('Reset hub stats? Purchases, trophies and game progress are kept.')) return;
@@ -391,18 +512,18 @@
       window.addEventListener('hashchange', checkHash);
 
       function init() {
-        if (isNativeFree()) {
-          const tabShop = $('tab-shop');
-          const settingsShop = $('settings-shop-row');
-          if (tabShop) tabShop.style.display = 'none';
-          if (settingsShop) settingsShop.style.display = 'none';
+        updateStoreNavigation();
+        if (window.ArcadeStore && typeof window.ArcadeStore.on === 'function') {
+          window.ArcadeStore.on('change', updateStoreNavigation);
         }
         $('hub-date').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
         updateStreak();
+        updateContinueCard();
         renderGames();
         updateDaily();
         updateStats();
         setInterval(updateCountdown, 30000);
+        window.addEventListener('pageshow', () => { updateContinueCard(); updateStats(); updateDaily(); });
         checkHash();
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

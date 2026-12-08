@@ -260,6 +260,17 @@
     return null;
   }
 
+  function isProductAvailable(productId) {
+    const item = findProduct(productId);
+    if (!item) return false;
+    const configured = root.ARCADE_STORE_CONFIG && root.ARCADE_STORE_CONFIG.enabledProductIds;
+    return !Array.isArray(configured) || configured.indexOf(productId) !== -1;
+  }
+
+  function availableCatalog() {
+    return CATALOG.filter(item => isProductAvailable(item.productId));
+  }
+
   function completeGrants() {
     const ids = [];
     CATALOG.forEach(item => {
@@ -480,7 +491,7 @@
     function rememberPackage(pkg) {
       if (!pkg || !pkg.product) return;
       const id = pkg.product.identifier || pkg.product.productIdentifier;
-      if (!id || state.packages[id]) return;
+      if (!id || !isProductAvailable(id) || state.packages[id]) return;
       state.packages[id] = pkg;
       if (pkg.product.priceString) state.prices[id] = String(pkg.product.priceString);
       const amount = pkg.product.price;
@@ -658,7 +669,7 @@
     }
 
     function getPrice(productId) {
-      if (state.mode !== 'native' || !state.configured) return null;
+      if (!isProductAvailable(productId) || state.mode !== 'native' || !state.configured) return null;
       return state.prices[productId] || null;
     }
 
@@ -667,9 +678,8 @@
         if (state.mode !== 'native' || !state.configured || !state.sdk) {
           return { ok: false, reason: 'unavailable' };
         }
-        const known = CATALOG.some(item => item.productId === productId);
         const pkg = state.packages[productId];
-        if (!known || !pkg) return { ok: false, reason: 'unavailable' };
+        if (!isProductAvailable(productId) || !pkg) return { ok: false, reason: 'unavailable' };
         const result = await state.sdk.purchasePackage({ aPackage: pkg });
         applyCustomerInfo(unwrapCustomerInfo(result) || result);
         const item = findProduct(productId);
@@ -718,6 +728,8 @@
 
     return {
       CATALOG: CATALOG,
+      availableCatalog: availableCatalog,
+      isProductAvailable: isProductAvailable,
       STORAGE_KEY: STORAGE_KEY,
       PATRON_BEZEL: PATRON_BEZEL,
       PATRON_BORDER: PATRON_BORDER,

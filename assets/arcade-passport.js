@@ -1122,7 +1122,11 @@
       this._rendering = true;
 
       const nativeFree = isNativeFreeMode();
-      const visibleThemes = nativeFree ? THEMES.filter(t => !t.entitlement) : THEMES;
+      const store = hasArcadeStore() ? window.ArcadeStore : null;
+      const visibleThemes = THEMES.filter(t => !t.entitlement ||
+        (!nativeFree && store && typeof store.isProductAvailable === 'function' &&
+          store.isProductAvailable(t.productId)) ||
+        (store && store.owns(t.entitlement)));
       const levelInfo = this.getPlayerLevel();
       const unlockedCount = this.getUnlockedCount();
       const progressPercent = Math.round((unlockedCount / ACHIEVEMENTS.length) * 100);
@@ -1392,6 +1396,13 @@
       if (isNativeFreeMode()) return '';
       const store = hasArcadeStore() ? window.ArcadeStore : null;
       const tier = store && typeof store.supporterTier === 'function' ? store.supporterTier() : null;
+      const tipIds = ['tip-coffee', 'tip-lunch', 'tip-dinner'];
+      const hasTipProduct = !store || typeof store.isProductAvailable !== 'function' ||
+        tipIds.some(id => {
+          const item = (store.CATALOG || []).find(product => product.id === id);
+          return item && store.isProductAvailable(item.productId);
+        });
+      if (!hasTipProduct && !tier) return '';
       if (!tier) {
         return `
           <div style="background: #090e1a; border: 1.5px dashed #334155; border-radius: 8px; padding: 12px;">

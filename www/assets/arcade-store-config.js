@@ -12,7 +12,10 @@
 
   root.ARCADE_STORE_CONFIG = {
     iosApiKey: 'REPLACE_WITH_REVENUECAT_IOS_PUBLIC_SDK_KEY',
-    androidApiKey: 'REPLACE_WITH_REVENUECAT_ANDROID_PUBLIC_SDK_KEY'
+    androidApiKey: 'REPLACE_WITH_REVENUECAT_ANDROID_PUBLIC_SDK_KEY',
+    enabledProductIds: [
+      'com.gamingempire.benchmarkarcade.arcade.patron'
+    ]
   };
 
   // Developer unlock. Must stay false in shipped builds. When true, owns()

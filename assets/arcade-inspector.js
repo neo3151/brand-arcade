@@ -498,6 +498,7 @@
       // Header strip button inside index.html if present
       const hubDevBtn = document.getElementById('btn-hub-dev-inspector');
       if (hubDevBtn && isNativeApp()) {
+        hubDevBtn.closest('.ios-card')?.style.setProperty('display', 'none');
         hubDevBtn.style.display = 'none';
       } else if (hubDevBtn) {
         hubDevBtn.addEventListener('click', () => this.open());

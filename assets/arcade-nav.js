@@ -9,6 +9,60 @@
 
   var PHONE_QUERY = '(max-width: 820px)';
 
+  function readPref(key) {
+    try { return window.localStorage.getItem(key) !== 'false'; } catch (e) { return true; }
+  }
+
+  var ArcadePrefs = {
+    isSoundEnabled: function () { return readPref('arcade_retro_sfx'); },
+    isHapticsEnabled: function () { return readPref('arcade_haptics_enabled'); },
+    haptic: function (style) {
+      if (!ArcadePrefs.isHapticsEnabled()) return;
+      var H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+      if (H) {
+        if ((style === 'SUCCESS' || style === 'ERROR' || style === 'WARNING') && typeof H.notification === 'function') {
+          H.notification({ type: style }).catch(function () {});
+        } else if (typeof H.impact === 'function') {
+          H.impact({ style: style || 'LIGHT' }).catch(function () {});
+        }
+      } else if (window.navigator && typeof window.navigator.vibrate === 'function') {
+        window.navigator.vibrate(style === 'MEDIUM' ? 30 : 18);
+      }
+    }
+  };
+  window.ArcadePrefs = ArcadePrefs;
+
+  (function patchDisabledHaptics() {
+    if (ArcadePrefs.isHapticsEnabled()) return;
+    var H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+    if (H) {
+      ['impact', 'notification', 'selectionStart', 'selectionChanged', 'selectionEnd'].forEach(function (fn) {
+        if (typeof H[fn] === 'function') {
+          H[fn] = function () { return Promise.resolve(); };
+        }
+      });
+    }
+    if (window.navigator && typeof window.navigator.vibrate === 'function') {
+      try { window.navigator.vibrate = function () { return false; }; } catch (e) {}
+    }
+  })();
+
+  function syncInitialPrefs() {
+    try {
+      var g = document.documentElement.getAttribute('data-arcade-game');
+      if (g) window.localStorage.setItem('arcade_last_played_game', g);
+    } catch (e) {}
+    if (!ArcadePrefs.isSoundEnabled() && window.SoundFX) {
+      var muted = typeof window.SoundFX.getMuted === 'function' ? window.SoundFX.getMuted()
+        : (typeof window.SoundFX.isMuted === 'function' ? window.SoundFX.isMuted() : false);
+      if (!muted && typeof window.SoundFX.toggleMute === 'function') {
+        window.SoundFX.toggleMute();
+      }
+      var btn = document.getElementById('sound-toggle-btn');
+      if (btn) btn.textContent = '🔇';
+    }
+  }
+
   function assetPrefix() {
     var inWww = window.location.pathname.includes('/www/');
     return inWww ? '../../assets/' : '../assets/';
@@ -112,6 +166,7 @@
 
   function initNav() {
     ensureSafe();
+    syncInitialPrefs();
 
     var phone = isPhone();
     var hasInHeaderHub = document.querySelector('.arcade-hub-btn, .btn--hub-return');
@@ -144,9 +199,7 @@
     hubBtn.setAttribute('aria-label', 'Return to Benchmark Arcade');
     hubBtn.innerHTML = '<svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Arcade</span>';
     hubBtn.addEventListener('click', function () {
-      const H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
-      if (H) H.impact({ style: 'LIGHT' }).catch(() => {});
-      else if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(20);
+      ArcadePrefs.haptic('LIGHT');
       window.location.href = getHubUrl();
     });
     row.appendChild(hubBtn);
@@ -191,6 +244,7 @@
     }
 
     document.body.appendChild(container);
+    syncInitialPrefs();
     loadSupportScripts();
   }
 

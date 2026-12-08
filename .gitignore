@@ -23,3 +23,6 @@ node_modules/
 
 # App Store marketing exports
 appstore_screenshots/
+
+# Local RevenueCat SDK keys; copied into generated native assets during sync.
+**/arcade-store-config.local.js

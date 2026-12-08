@@ -110,6 +110,10 @@
   }
 
   function shopLink(packId, gameId) {
+    const pack = PACKS[packId];
+    const store = root.ArcadeStore;
+    if (pack && store && typeof store.isProductAvailable === 'function' &&
+        !store.isProductAvailable(pack.productId)) return '';
     const href = (root.ArcadeStore && typeof root.ArcadeStore.shopHref === 'function')
       ? root.ArcadeStore.shopHref(packId, gameId)
       : 'shop.html';
@@ -322,12 +326,19 @@
     const packs = [];
     Object.keys(PACKS).forEach(function (key) {
       const pack = PACKS[key];
-      if (pack.game === game) packs.push(pack);
+      const store = root.ArcadeStore;
+      const available = !store || typeof store.isProductAvailable !== 'function' ||
+        store.isProductAvailable(pack.productId);
+      if (available && pack.game === game) packs.push(pack);
     });
+    const store = root.ArcadeStore;
+    const puzzlerAvailable = !store || typeof store.isProductAvailable !== 'function' ||
+      store.isProductAvailable(PACKS.puzzler.productId);
+    if (!packs.length && !(puzzlerAvailable && PACKS.puzzler.games.indexOf(game) !== -1)) return '';
     let html = '<div class="content-shelf"><div class="content-shelf__lead"><h2>More Puzzles</h2>' +
       '<p>Optional packs of extra puzzles. Everything in the game stays free.</p></div>';
     packs.forEach(function (pack) { html += renderPack(pack); });
-    if (PACKS.puzzler.games.indexOf(game) !== -1) html += renderPuzzler(game);
+    if (puzzlerAvailable && PACKS.puzzler.games.indexOf(game) !== -1) html += renderPuzzler(game);
     html += '</div>';
     return html;
   }
@@ -370,13 +381,18 @@
   function showLock(packId) {
     const pack = PACKS[packId] || PACKS.explorer;
     if (!root.document || !root.document.body) return;
+    const store = root.ArcadeStore;
+    const available = !store || typeof store.isProductAvailable !== 'function' ||
+      store.isProductAvailable(pack.productId);
     const existing = root.document.getElementById('content-lock-overlay');
     if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
     const overlay = root.document.createElement('div');
     overlay.id = 'content-lock-overlay';
     overlay.innerHTML = '<div class="content-lock-card"><h2>' + esc(pack.name) + '</h2><p>' + esc(pack.blurb) +
-      '</p><p>This puzzle is locked. Free boards are still open from the menu.</p>' +
-      buyButton(pack.productId, ownsPack(pack), pack.id, pack.game) +
+      '</p><p>' + (available
+        ? 'This puzzle is locked. Free boards are still open from the menu.'
+        : 'This optional pack is not available in this version. Free boards are still open from the menu.') + '</p>' +
+      (available ? buyButton(pack.productId, ownsPack(pack), pack.id, pack.game) : '') +
       '<a class="content-back" href="index.html">Back to the menu</a></div>';
     root.document.body.appendChild(overlay);
     bindBuys(overlay);
