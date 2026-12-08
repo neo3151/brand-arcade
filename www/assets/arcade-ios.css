@@ -304,3 +304,22 @@ body.ios {
   .ios-card { transition: border-color 180ms ease, box-shadow 180ms ease; }
   .ios-row:active { transition: background-color 140ms ease; }
 }
+
+/* Keep the phone-style navigation aligned with the app column on desktop. */
+@media (min-width: 681px) and (hover: hover) {
+  .ios-tabbar {
+    left: 50%;
+    right: auto;
+    width: min(100%, 640px);
+    transform: translateX(-50%);
+    border-left: 0.5px solid var(--ios-separator);
+    border-right: 0.5px solid var(--ios-separator);
+    border-top-left-radius: var(--ios-radius);
+    border-top-right-radius: var(--ios-radius);
+  }
+
+  #arcade-inspector-pill {
+    right: max(12px, calc((100vw - 640px) / 2 + 12px)) !important;
+    bottom: calc(var(--safe-bottom) + 72px) !important;
+  }
+}

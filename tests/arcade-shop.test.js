@@ -10,6 +10,7 @@ const path = require('path');
 const vm = require('vm');
 
 const root = path.join(__dirname, '..');
+const PATRON = 'com.gamingempire.benchmarkarcade.arcade.patron';
 const COMPLETE = 'com.gamingempire.benchmarkarcade.bundle.complete';
 const COFFEE = 'com.gamingempire.benchmarkarcade.tip.coffee';
 const LUNCH = 'com.gamingempire.benchmarkarcade.tip.lunch';
@@ -45,7 +46,7 @@ function packageFor(item, amount) {
   };
 }
 
-function load(storage) {
+function load(storage, keepConfiguredProducts) {
   const host = {
     id: 'arcade-shop',
     innerHTML: '',
@@ -66,6 +67,7 @@ function load(storage) {
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, 'assets/arcade-store-config.js'), 'utf8'), sandbox);
+  if (!keepConfiguredProducts) sandbox.ARCADE_STORE_CONFIG.enabledProductIds = null;
   sandbox.ARCADE_DEV_UNLOCK_ALL = false;
   vm.runInContext(fs.readFileSync(path.join(root, 'assets/arcade-store.js'), 'utf8'), sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, 'assets/arcade-shop.js'), 'utf8'), sandbox);
@@ -73,7 +75,22 @@ function load(storage) {
   return sandbox;
 }
 
+function testPatronOnlyReleaseCatalog() {
+  const page = load(createMemoryStorage(), true);
+  assert.deepStrictEqual(Array.from(page.ArcadeStore.availableCatalog(), item => item.productId), [PATRON]);
+  assert.strictEqual(page.ArcadeStore.isProductAvailable(PATRON), true);
+  assert.strictEqual(page.ArcadeStore.isProductAvailable(COFFEE), false);
+  page.ArcadeShop.boot();
+  const html = page.host.innerHTML;
+  assert.ok(html.includes('Arcade Patron'));
+  assert.ok(html.includes('shop-patron'));
+  ['Complete Collection', 'Card Room', 'Coffee', 'By Game', 'Tip Jar'].forEach(text => {
+    assert.strictEqual(html.includes(text), false, text + ' should be hidden');
+  });
+}
+
 async function main() {
+  testPatronOnlyReleaseCatalog();
   const ctx = load(createMemoryStorage());
   const catalog = ctx.ArcadeStore.CATALOG;
   assert.strictEqual(catalog.length, 28, 'final product count');
@@ -167,7 +184,11 @@ async function main() {
   const storage = createMemoryStorage();
   storage.setItem('arcade_passport_state', JSON.stringify({ xp: 12, theme: 'default', achievements: {} }));
   const native = load(storage);
-  native.ARCADE_STORE_CONFIG = { iosApiKey: 'test_ios_public_key', androidApiKey: 'test_android_public_key' };
+  native.ARCADE_STORE_CONFIG = {
+    iosApiKey: 'test_ios_public_key',
+    androidApiKey: 'test_android_public_key',
+    enabledProductIds: null
+  };
   native.ArcadeStoreNative = {
     Capacitor: {
       isNativePlatform() { return true; },
@@ -177,6 +198,13 @@ async function main() {
   };
   const store = native.ArcadeStore.createStore();
   await store.init();
+  native.ARCADE_STORE_CONFIG.enabledProductIds = [PATRON];
+  const disabledPurchase = await store.purchase(COFFEE);
+  assert.strictEqual(disabledPurchase.ok, false);
+  assert.strictEqual(disabledPurchase.reason, 'unavailable');
+  const allowedPurchase = await store.purchase(PATRON);
+  assert.strictEqual(allowedPurchase.ok, true);
+  native.ARCADE_STORE_CONFIG.enabledProductIds = null;
   assert.strictEqual(store.owns('bundle_complete'), true);
   assert.strictEqual(store.owns('arcade_patron'), true);
   assert.strictEqual(store.owns('cardroom_pack'), true);

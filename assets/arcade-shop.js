@@ -101,6 +101,7 @@
 
   function catalog() {
     const api = store();
+    if (api && typeof api.availableCatalog === 'function') return api.availableCatalog();
     return api && Array.isArray(api.CATALOG) ? api.CATALOG : [];
   }
 
@@ -210,10 +211,13 @@
   }
 
   function render() {
-    const patron = findId('patron');
-    const complete = findId('complete');
-    const bundles = catalog().filter(item => item.bundle && item.id !== 'complete');
-    const tips = catalog().filter(item => item.kind === 'tip');
+    const products = catalog();
+    const patron = products.find(item => item.id === 'patron') || null;
+    const complete = products.find(item => item.id === 'complete') || null;
+    const bundles = products.filter(item => item.bundle && item.id !== 'complete');
+    const tips = products.filter(item => item.kind === 'tip');
+    const gameProducts = products.filter(item => item.id !== 'patron' && item.id !== 'complete' &&
+      !item.bundle && item.kind !== 'tip');
     const api = store();
     const tier = api && typeof api.supporterTier === 'function' ? api.supporterTier() : null;
     const note = pendingNote || (api && typeof api.lastTipMessage === 'function' ? api.lastTipMessage() : '');
@@ -235,17 +239,23 @@
         card(patron, 'A one-time thank-you that adds a Patron badge to your Trophies.') +
         '</section>';
     }
-    html += '<h2 class="shop-heading">Bundles</h2><section class="shop-block shop-list">' +
-      bundles.map(item => card(item, item.id === 'cardroom'
-        ? 'Solitaire, Spider Solitaire and Spades table sets.'
-        : 'Holiday and animal pictures, Mahjong layouts and World Explorer words.')).join('') +
-      '</section>';
-    html += '<h2 class="shop-heading">By Game</h2><section class="shop-block shop-games">' + byGame() + '</section>';
-    html += '<h2 class="shop-heading">Tip Jar</h2><section class="shop-block shop-tips" id="shop-tips">' +
-      tips.map(item => card(item, 'A thank-you. Nothing functional.')).join('') +
-      '</section>' +
-      (tier ? '<p class="shop-stamp" data-supporter-stamp="' + esc(tier.id) + '">' + esc(tier.name) + ' · ' + count + (count === 1 ? ' tip' : ' tips') + '. Thank you!</p>' : '') +
-      '<p class="shop-fine">Tips add a supporter stamp to your Trophies. They unlock nothing functional: no hints, no scores, no easier rules.</p>';
+    if (bundles.length) {
+      html += '<h2 class="shop-heading">Bundles</h2><section class="shop-block shop-list">' +
+        bundles.map(item => card(item, item.id === 'cardroom'
+          ? 'Solitaire, Spider Solitaire and Spades table sets.'
+          : 'Holiday and animal pictures, Mahjong layouts and World Explorer words.')).join('') +
+        '</section>';
+    }
+    if (gameProducts.length) {
+      html += '<h2 class="shop-heading">By Game</h2><section class="shop-block shop-games">' + byGame() + '</section>';
+    }
+    if (tips.length) {
+      html += '<h2 class="shop-heading">Tip Jar</h2><section class="shop-block shop-tips" id="shop-tips">' +
+        tips.map(item => card(item, 'A thank-you. Nothing functional.')).join('') +
+        '</section>' +
+        (tier ? '<p class="shop-stamp" data-supporter-stamp="' + esc(tier.id) + '">' + esc(tier.name) + ' · ' + count + (count === 1 ? ' tip' : ' tips') + '. Thank you!</p>' : '') +
+        '<p class="shop-fine">Tips add a supporter stamp to your Trophies. They unlock nothing functional: no hints, no scores, no easier rules.</p>';
+    }
     html += '<section class="shop-block shop-list"><button type="button" id="btn-restore-purchases" class="shop-restore">Restore Purchases</button></section>';
     html += '<p class="shop-fine">Every game stays free and ad-free. Purchases are optional extras and never change the rules.</p>';
     return html;
